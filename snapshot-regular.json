@@ -6890,15 +6890,15 @@
    "raid": 35,
    "spawns": {
     "ZoneDormitory": {
-     "bossBully": 0
+     "bossBully": 7
     },
     "ZoneGasStation": {
-     "bossBully": 0
+     "bossBully": 9
     },
     "ZoneScavBase": {
-     "bossBully": 5,
-     "bossKnight": 5,
-     "sectantPriest": 5
+     "bossBully": 13,
+     "bossKnight": 13,
+     "sectantPriest": 13
     }
    },
    "transits": [
@@ -7142,47 +7142,47 @@
    "raid": 50,
    "spawns": {
     "BotZoneEngineHide": {
-     "bossBullyBlackDiv": 11
+     "bossBullyBlackDiv": 10
     },
     "BotZoneFront": {
-     "ExUsec": 0
+     "ExUsec": 2
     },
     "BotZoneFront2": {
-     "ExUsec": 3
+     "ExUsec": 2
     },
     "BotZoneInside_t4": {
-     "pmcBotBlackDiv": 4
+     "pmcBotBlackDiv": 2
     },
     "BotZoneKitchen": {
-     "ExUsec": 0
+     "ExUsec": 2
     },
     "BotZoneKorrDown1": {
-     "ExUsec": 7
+     "ExUsec": 2
     },
     "BotZoneMash_t1": {
-     "bossKnight": 0
+     "bossKnight": 2
     },
     "BotZoneOutside_t3": {
      "pmcBotBlackDiv": 2
     },
     "BotZoneRoom_Eng": {
-     "ExUsec": 4
+     "ExUsec": 2
     },
     "BotZoneRoom_Eng2": {
-     "ExUsec": 0
+     "ExUsec": 2
     },
     "BotZoneRoomsFour": {
-     "bossWedge": 4
+     "bossWedge": 3
     },
     "BotZoneRoomsThird": {
-     "bossWedge": 0
+     "bossWedge": 1
     },
     "BotZoneRoomsThirdKitchen": {
-     "bossWedge": 0
+     "bossWedge": 3
     },
     "BotZoneStern": {
-     "bossBullyBlackDiv": 5,
-     "pmcBotBlackDiv": 5
+     "bossBullyBlackDiv": 3,
+     "pmcBotBlackDiv": 3
     },
     "BotZoneSternTop": {
      "pmcBotBlackDiv": 2
@@ -7248,7 +7248,7 @@
    "raid": 40,
    "spawns": {
     "ZoneCenterBot": {
-     "bossKilla": 2
+     "bossKilla": 3
     },
     "ZoneGoshan": {
      "bossKilla": 3
@@ -7492,17 +7492,17 @@
      "bossGluhar": 2
     },
     "ZonePTOR2": {
-     "bossGluhar": 5
+     "bossGluhar": 1
     },
     "ZoneRailStrorage": {
-     "PmcBot": 18,
-     "bossGluhar": 18
+     "PmcBot": 1,
+     "bossGluhar": 1
     },
     "ZoneSubCommand": {
      "PmcBot": 11
     },
     "ZoneSubStorage": {
-     "bossGluhar": 2
+     "bossGluhar": 1
     }
    },
    "transits": [
@@ -7606,28 +7606,28 @@
    "raid": 45,
    "spawns": {
     "ZoneForestSpawn": {
-     "sectantPriest": 0
+     "sectantPriest": 4
     },
     "ZoneGateTowerLeft": {
-     "Sentry": 6
+     "Sentry": 3
     },
     "ZoneGateTowerRight": {
-     "Sentry": 0
+     "Sentry": 3
     },
     "ZoneGreenHouses": {
-     "bossSanitar": 6
+     "bossSanitar": 4
     },
     "ZoneMeteoStation": {
-     "bossKnight": 10
+     "bossKnight": 3
     },
     "ZonePort": {
-     "bossSanitar": 0
+     "bossSanitar": 5
     },
     "ZoneSanatorium1": {
-     "sectantPriest": 2
+     "sectantPriest": 6
     },
     "ZoneSanatorium2": {
-     "sectantPriest": 10
+     "sectantPriest": 6
     }
    },
    "transits": [
@@ -7739,7 +7739,7 @@
    "raid": 40,
    "spawns": {
     "ZoneCarShowroom": {
-     "bossBoar": 11
+     "bossBoar": 12
     },
     "ZoneClimova": {
      "bossKolontay": 5
@@ -7795,62 +7795,62 @@
    "raid": 50,
    "spawns": {
     "Zone1BD1HangarAmbush11": {
-     "blackDivision": 9
+     "blackDivision": 4
     },
     "Zone1BD1HangarBD11": {
-     "blackDivision": 0
+     "blackDivision": 2
     },
     "Zone1BD1PortAmbush1": {
      "blackDivision": 4
     },
     "Zone1BDGateAmbush13": {
-     "blackDivision": 0
+     "blackDivision": 3
     },
     "Zone1VSRF1Spawn3": {
-     "vsRF": 4
+     "vsRF": 3
     },
     "Zone1VSRFSnipeRoofPort2": {
      "vsRFSniper": 2
     },
     "Zone1VSRFStoreAmbush10": {
-     "vsRF": 2
+     "vsRF": 4
     },
     "Zone2BDColumns23": {
-     "blackDivision": 0
+     "blackDivision": 3
     },
     "Zone2BDPort28": {
-     "blackDivision": 6
+     "blackDivision": 3
     },
     "Zone2BDPort30": {
      "blackDivision": 3
     },
     "Zone2BDPort31": {
-     "blackDivision": 5
+     "blackDivision": 2
     },
     "Zone2BDPort32": {
      "blackDivision": 3
     },
     "Zone2BDWarehouse18": {
-     "blackDivision": 6
+     "blackDivision": 3
     },
     "Zone2BDWarehouse19": {
-     "blackDivision": 0
+     "blackDivision": 3
     },
     "Zone2ScavPort29": {
-     "bossBully": 0,
-     "bossGluhar": 0,
-     "bossKilla": 0,
-     "bossSanitar": 0,
-     "bossTagilla": 0
+     "bossBully": 3,
+     "bossGluhar": 3,
+     "bossKilla": 3,
+     "bossSanitar": 3,
+     "bossTagilla": 3
     },
     "Zone2VSRFColumns22": {
-     "vsRF": 10
+     "vsRF": 3
     },
     "Zone2VSRFContainers24": {
-     "vsRF": 0
+     "vsRF": 3
     },
     "Zone2VSRFExit33": {
-     "vsRF": 6
+     "vsRF": 3
     },
     "Zone2VSRFPassMiddle15": {
      "vsRF": 2
@@ -7907,19 +7907,19 @@
    "raid": 30,
    "spawns": {
     "BotZoneBasement": {
-     "PmcBot": 18
+     "PmcBot": 4
     },
     "BotZoneFloor1": {
-     "PmcBot": 10
+     "PmcBot": 17
     },
     "BotZoneFloor2": {
-     "PmcBot": 11
+     "PmcBot": 7
     },
     "BotZoneGate1": {
-     "PmcBot": 0
+     "PmcBot": 4
     },
     "BotZoneGate2": {
-     "PmcBot": 0
+     "PmcBot": 4
     }
    },
    "transits": [
@@ -8131,7 +8131,7 @@
      "bossKnight": 4
     },
     "ZoneWoodCutter": {
-     "bossKojaniy": 4
+     "bossKojaniy": 6
     }
    },
    "transits": [
