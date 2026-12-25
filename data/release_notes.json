@@ -417,5 +417,20 @@
       "Quinni now shows up at the end of each tab, in empty lists, error messages and the What's new window",
       "Settings: folder-style tabs and an About · Report tab with four report buttons. Update history opens only the current version"
     ]
+  },
+  "2.1.1": {
+    "date": "2026-12-25",
+    "ko": [
+      "Terminal의 적·보스 위치에 최신 dev 데이터를 적용하고, 01번 Black Division 인원을 2명으로 수정했어요",
+      "Icebreaker 지도를 최신 dev 지도와 층 이름·순서에 맞췄어요. 지도 그림을 불러오지 못하면 알려 드려요",
+      "지도 핀을 옮긴 뒤 보정 설명과 저장 형식이 올바르게 갱신돼요",
+      "Boreas 탈출 비용을 2,400유로로 수정하고, The Ticket에 Mechanic 우호도 2 달성 목표를 추가했어요"
+    ],
+    "en": [
+      "Terminal enemy and boss positions now follow current dev data; Black Division group 01 is corrected to two members",
+      "Icebreaker uses current dev maps with matching floor labels and order, and reports map image loading failures",
+      "Moving a map pin now updates its correction note and saved format consistently",
+      "Boreas evacuation costs 2,400 Euros; The Ticket now includes reaching Mechanic Loyalty Level 2"
+    ]
   }
 }
