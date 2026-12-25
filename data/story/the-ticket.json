@@ -183,6 +183,13 @@
           "map": null
         },
         {
+          "id": "the-ticket-c-10",
+          "ko": "Mechanic 우호도 2 달성하기",
+          "en": "Reach Loyalty Level 2 with Mechanic",
+          "optional": false,
+          "map": null
+        },
+        {
           "id": "the-ticket-c-03",
           "ko": "메카닉에게 도움 요청하기",
           "en": "Ask Mechanic for help",

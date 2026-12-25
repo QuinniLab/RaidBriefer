@@ -216,7 +216,14 @@ def manual_enemy_spawns(map_key: str) -> dict:
                 continue
         except ValueError:
             continue
-        if not all(type(entry.get(k)) in (int, float) and math.isfinite(entry[k]) for k in ("x", "y", "z")):
+        count_only = entry.get("count_only") is True
+        if "count_only" in entry and type(entry["count_only"]) is not bool:
+            continue
+        if count_only:
+            # 인원만 보정할 때는 dev 위치를 유지하고 새 구역·병합은 허용하지 않는다.
+            if entry["from"] != "game" or entry.get("manual") is True or entry.get("merge_into") is not None:
+                continue
+        elif not all(type(entry.get(k)) in (int, float) and math.isfinite(entry[k]) for k in ("x", "y", "z")):
             continue
         counts = entry.get("count")
         if not isinstance(counts, list) or len(counts) != 2 or not all(type(n) is int and n >= 1 for n in counts) or counts[0] > counts[1]:
@@ -232,4 +239,5 @@ def manual_enemy_spawns(map_key: str) -> dict:
     # 다단계·순환 병합은 허용하지 않는다. 잘못된 보정 때문에 dev 구역을 잃지 않게 한다.
     return {name: entry for name, entry in result.items()
             if not entry.get("merge_into") or (entry["merge_into"] in result
-                                               and not result[entry["merge_into"]].get("merge_into"))}
+                                               and not result[entry["merge_into"]].get("merge_into")
+                                                 and result[entry["merge_into"]].get("count_only") is not True)}

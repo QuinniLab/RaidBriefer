@@ -2106,6 +2106,7 @@ async function drawMap() {
   mapUI.floorItems = [];    // [{ layer, floor }] 다른 층이면 반투명
   mapUI.svgGroups = {};     // SVG 안의 층 그림 (id → g)
   mapUI.floorTile = null;
+  mapUI.baseTile = null;
   // 표시 켜기/끄기 묶음 (왼쪽 서랍)
   mapUI.groups = {};
   LAYER_KEYS.forEach((k) => {
@@ -2157,13 +2158,14 @@ async function drawMap() {
       box.append(el("p", "map-error", t("map.imageFailed")));
     }
   } else if (view.tiles) {
-    L.tileLayer(view.tiles, {
+    mapUI.baseTile = watchIcebreakerTiles(L.tileLayer(view.tiles, {
       tileSize: view.tile_size,
       bounds,
       minNativeZoom: Number(view.min_zoom) || 1,
       maxNativeZoom: maxZoom,
       maxZoom,
-    }).addTo(leaf);
+    }), leaf);
+    mapUI.baseTile.addTo(leaf);
   }
 
   if (generation !== mapGeneration) return;
@@ -3815,6 +3817,12 @@ function floorLabel(name) {
 
 // 높은 층이 위로 오게 (지하는 1층 아래)
 function floorRank(name) {
+  // dev가 이름 끝에 붙인 층 번호를 우선한다 (예: Infirmary (0), Engine Room (-3)).
+  const numbered = /\(([+-]?\d+)\)\s*$/.exec(name || "");
+  if (numbered) {
+    const rank = Number(numbered[1]);
+    if (Number.isFinite(rank)) return rank;
+  }
   const m = /^(\d+)(st|nd|rd|th) Floor$/i.exec(name || "");
   if (m) return Number(m[1]);
   if (name === "Second Level") return 2;
@@ -3822,9 +3830,64 @@ function floorRank(name) {
   return 1.5;
 }
 
+// 쇄빙선 타일의 실패를 현재 층에서만 알린다. 지도 테두리에 닿기만 하는 바깥 타일은 제외한다.
+function watchIcebreakerTiles(tile, leaf) {
+  if (mapUI.current?.key !== "icebreaker") return tile;
+  const states = new Map();
+  const key = (coords) => `${coords.x}:${coords.y}:${coords.z}`;
+  const inside = (coords) => {
+    const size = tile.getTileSize();
+    const bounds = mapUI.bounds;
+    if (!bounds) return false;
+    const corners = [bounds.getNorthWest(), bounds.getNorthEast(), bounds.getSouthWest(), bounds.getSouthEast()]
+      .map((point) => leaf.project(point, coords.z));
+    const xs = corners.map((point) => point.x), ys = corners.map((point) => point.y);
+    // 회전 변환의 부동소수점 오차가 경계 밖 타일을 안쪽으로 판정하지 않게 한다.
+    const width = Math.min((coords.x + 1) * size.x, Math.max(...xs)) - Math.max(coords.x * size.x, Math.min(...xs));
+    const height = Math.min((coords.y + 1) * size.y, Math.max(...ys)) - Math.max(coords.y * size.y, Math.min(...ys));
+    return width > 1e-6 && height > 1e-6;
+  };
+  const refresh = () => {
+    if (mapUI.leaflet !== leaf || (mapUI.floorTile || mapUI.baseTile) !== tile) return;
+    const box = leaf.getContainer();
+    let notice = box.querySelector(".map-tile-error");
+    const failed = [...states.values()].some((value) => value === false);
+    if (failed && !notice) {
+      notice = el("p", "map-error map-tile-error", t("map.tileFailed"));
+      notice.setAttribute("role", "status");
+      notice.style.right = "12px";
+      box.append(notice);
+    } else if (!failed && notice) notice.remove();
+  };
+  tile.on("tileloadstart", (event) => {
+    if (inside(event.coords)) states.set(key(event.coords), null);
+  });
+  tile.on("tileload", (event) => {
+    if (inside(event.coords)) states.set(key(event.coords), true);
+    refresh();
+  });
+  tile.on("tileerror", (event) => {
+    if (inside(event.coords)) states.set(key(event.coords), false);
+    refresh();
+  });
+  tile.on("tileunload", (event) => { states.delete(key(event.coords)); refresh(); });
+  tile.on("load", refresh);
+  tile.retryFailed = () => {
+    if (![...states.values()].some((value) => value === false)) return;
+    states.clear();
+    // redraw는 소수 확대단계를 URL에 넣을 수 있어 재등록으로 정수 타일 단계를 다시 계산한다.
+    tile.remove();
+    tile.addTo(leaf);
+    refresh();
+  };
+  tile.refreshNotice = refresh;
+  return tile;
+}
+
 function setFloor(index) {
   const view = mapUI.view;
   if (!view || !mapUI.leaflet) return;
+  mapUI.leaflet.getContainer().querySelector(".map-tile-error")?.remove();
   mapUI.floor = index;
   const layer = index === null ? null : view.layers[index];
   // SVG: 고른 층 그림만 보이고, 1층 그림은 흐리게
@@ -3836,14 +3899,21 @@ function setFloor(index) {
       g.style.display = layer && layer.svg_layer === g.id ? "" : "none";
     }
   });
+  // 쇄빙선의 투명한 층 그림 아래에 기본층이 섞여 보이지 않게 한다.
+  if (mapUI.current?.key === "icebreaker" && mapUI.baseTile) {
+    mapUI.baseTile.setOpacity(layer && layer.tiles ? 0 : 1);
+  }
   // 그림이 타일로만 있는 층
   if (mapUI.floorTile) { mapUI.floorTile.remove(); mapUI.floorTile = null; }
   if (layer && !layer.svg_layer && layer.tiles) {
     const maxZoom = Number(view.max_zoom) || 5;
-    mapUI.floorTile = L.tileLayer(layer.tiles, {
-      tileSize: view.tile_size, bounds: mapUI.bounds, maxNativeZoom: maxZoom, maxZoom,
-    }).addTo(mapUI.leaflet);
+    mapUI.floorTile = watchIcebreakerTiles(L.tileLayer(layer.tiles, {
+      tileSize: view.tile_size, bounds: mapUI.bounds, minNativeZoom: mapUI.current?.key === "icebreaker" ? Number(view.min_zoom) || 1 : 0, maxNativeZoom: maxZoom, maxZoom,
+    }), mapUI.leaflet);
+    mapUI.floorTile.addTo(mapUI.leaflet);
   }
+  if (!mapUI.floorTile) mapUI.baseTile?.retryFailed?.();
+  (mapUI.floorTile || mapUI.baseTile)?.refreshNotice?.();
   updateFloorNav();
   applyFloor();
 }
@@ -3859,7 +3929,9 @@ function drawFloorControl(box, view) {
   const rows = view.layers.map((l, i) => ({ index: i, name: l.name, rank: floorRank(l.name), hidden: !!l.hidden }))
     .filter((row) => !row.hidden);
   if (!rows.length) return;
-  rows.push({ index: null, name: "1st Floor", rank: 1 });
+  const baseName = typeof view.base_name === "string" && view.base_name.trim()
+    ? view.base_name : "1st Floor";
+  rows.push({ index: null, name: baseName, rank: floorRank(baseName) });
   rows.sort((a, b) => a.rank - b.rank); // 아래층부터
   mapUI.floorRows = rows;
 

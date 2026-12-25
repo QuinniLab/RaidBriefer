@@ -399,8 +399,8 @@
       "title": "쇄빙선 첫 방문 · 엔진실",
       "title_en": "First Icebreaker visit · Engine room",
       "map": "icebreaker",
-      "tip": "해안선 또는 등대 부두의 밀수꾼 호버크래프트에 Sudak-Tudak 선박 수리 키트를 들고 타기. 쇄빙선에서 나오려면 초록 신호탄과 2,500유로 필요. 1층 동쪽 인터폰으로 생존 과학자와 대화. 1층 가운데 의무실 기술자 시신 옆 엔진실 키카드 → 0층 동쪽 제어실 옆 문 → 1층 엔진실 문 열고 -2층(중간쯤 블랙 디비전 등장).",
-      "tip_en": "Board the Smugglers' hovercraft at the pier on Shoreline or Lighthouse with a Sudak-Tudak marine repair kit. You need a green flare and 2,500 Euros to leave Icebreaker. Talk to the surviving scientist through the intercom on the east side of floor 1. Take the engine room keycard beside the technician's body in the central infirmary on floor 1. Go through the door beside the eastern control room on floor 0, open the engine room door on floor 1, then head to floor -2. Black Division appears partway along the route.",
+      "tip": "해안선 또는 등대 부두의 밀수꾼 호버크래프트에 Sudak-Tudak 선박 수리 키트를 들고 타기. 쇄빙선에서 나오려면 초록 신호탄과 2,400유로 필요. 1층 동쪽 인터폰으로 생존 과학자와 대화. 1층 가운데 의무실 기술자 시신 옆 엔진실 키카드 → 0층 동쪽 제어실 옆 문 → 1층 엔진실 문 열고 -2층(중간쯤 블랙 디비전 등장).",
+      "tip_en": "Board the Smugglers' hovercraft at the pier on Shoreline or Lighthouse with a Sudak-Tudak marine repair kit. You need a green flare and 2,400 Euros to leave Icebreaker. Talk to the surviving scientist through the intercom on the east side of floor 1. Take the engine room keycard beside the technician's body in the central infirmary on floor 1. Go through the door beside the eastern control room on floor 0, open the engine room door on floor 1, then head to floor -2. Black Division appears partway along the route.",
       "steps": [
         {
           "id": "boreas-27",
@@ -428,8 +428,8 @@
         },
         {
           "id": "boreas-30",
-          "ko": "쇄빙선 탈출 비용 2,500유로 챙겨 가기",
-          "en": "(Optional) Bring 2,500 Euros to pay for the evacuation from the icebreaker",
+          "ko": "쇄빙선 탈출 비용 2,400유로 챙겨 가기",
+          "en": "(Optional) Bring 2,400 Euros to pay for the evacuation from the icebreaker",
           "optional": true,
           "map": null
         },
@@ -488,7 +488,7 @@
           "kind": "가져가기",
           "text": "유로 - 쇄빙선에서 나올 때",
           "text_en": "Euros - when leaving Icebreaker",
-          "count": 2500,
+          "count": 2400,
           "fir": false
         }
       ],
