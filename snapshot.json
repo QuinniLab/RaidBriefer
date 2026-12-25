@@ -6771,6 +6771,7 @@
  "maps": {
   "customs": {
    "access": [],
+   "bd_counts": {},
    "bosses": [
     "bossBully",
     "bossKnight",
@@ -6930,6 +6931,7 @@
   },
   "factory": {
    "access": [],
+   "bd_counts": {},
    "bosses": [
     "bossTagilla"
    ],
@@ -7000,6 +7002,7 @@
   },
   "ground-zero": {
    "access": [],
+   "bd_counts": {},
    "bosses": [],
    "btr": [],
    "extract_ids": [
@@ -7057,6 +7060,7 @@
   },
   "ground-zero-21": {
    "access": [],
+   "bd_counts": {},
    "bosses": [
     "sectantPriest"
    ],
@@ -7112,6 +7116,7 @@
   },
   "ground-zero-tutorial": {
    "access": [],
+   "bd_counts": {},
    "bosses": [],
    "btr": [],
    "extract_ids": [],
@@ -7135,6 +7140,7 @@
    "access": [
     "6a8c4c7999baf8bd5802f7fe"
    ],
+   "bd_counts": {},
    "bosses": [
     "bossBullyBlackDiv",
     "bossKnight",
@@ -7219,6 +7225,7 @@
   },
   "interchange": {
    "access": [],
+   "bd_counts": {},
    "bosses": [
     "bossKilla",
     "bossTagilla"
@@ -7317,6 +7324,7 @@
   },
   "lighthouse": {
    "access": [],
+   "bd_counts": {},
    "bosses": [
     "bossKnight",
     "bossPartisan",
@@ -7416,6 +7424,7 @@
   },
   "night-factory": {
    "access": [],
+   "bd_counts": {},
    "bosses": [
     "bossTagilla",
     "sectantPriest"
@@ -7486,6 +7495,7 @@
   },
   "reserve": {
    "access": [],
+   "bd_counts": {},
    "bosses": [
     "bossGluhar"
    ],
@@ -7583,6 +7593,7 @@
   },
   "shoreline": {
    "access": [],
+   "bd_counts": {},
    "bosses": [
     "bossKnight",
     "bossPartisan",
@@ -7731,6 +7742,7 @@
   },
   "streets-of-tarkov": {
    "access": [],
+   "bd_counts": {},
    "bosses": [
     "bossBoar",
     "bossKolontay"
@@ -7850,6 +7862,52 @@
   },
   "terminal": {
    "access": [],
+   "bd_counts": {
+    "Zone1BD1HangarAmbush11": [
+     8,
+     8
+    ],
+    "Zone1BD1HangarBD11": [
+     4,
+     4
+    ],
+    "Zone1BD1PortAmbush1": [
+     5,
+     5
+    ],
+    "Zone1BDGateAmbush13": [
+     2,
+     2
+    ],
+    "Zone2BDColumns23": [
+     2,
+     2
+    ],
+    "Zone2BDPort28": [
+     3,
+     3
+    ],
+    "Zone2BDPort30": [
+     4,
+     4
+    ],
+    "Zone2BDPort31": [
+     4,
+     4
+    ],
+    "Zone2BDPort32": [
+     3,
+     3
+    ],
+    "Zone2BDWarehouse18": [
+     2,
+     2
+    ],
+    "Zone2BDWarehouse19": [
+     2,
+     2
+    ]
+   },
    "bosses": [
     "bossBully",
     "bossGluhar",
@@ -7950,6 +8008,7 @@
    "access": [
     "5c94bbff86f7747ee735c08f"
    ],
+   "bd_counts": {},
    "bosses": [],
    "btr": [],
    "extract_ids": [
@@ -8022,6 +8081,7 @@
   },
   "the-lab-dark": {
    "access": [],
+   "bd_counts": {},
    "bosses": [
     "bossWedgeLab"
    ],
@@ -8078,6 +8138,7 @@
    "access": [
     "679b9819a2f2dd4da9023512"
    ],
+   "bd_counts": {},
    "bosses": [
     "bossTagillaAgro"
    ],
@@ -8114,6 +8175,7 @@
   },
   "woods": {
    "access": [],
+   "bd_counts": {},
    "bosses": [
     "bossKnight",
     "bossKojaniy",
