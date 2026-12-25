@@ -264,6 +264,38 @@ def _views(views):
     return result or None
 
 
+def _bd_counts(bosses):
+    """앱과 같은 방식으로 구역별 인원 범위를 합산한다. 위치 개수와는 별개다."""
+    totals = {}
+    for boss in _list(bosses):
+        if not isinstance(boss, dict) or boss.get("mob") != "blackDivision":
+            continue
+        low = high = 1
+        known = isinstance(boss.get("escorts"), list)
+        for escort in _list(boss.get("escorts")):
+            amounts = _list(escort.get("amount")) if isinstance(escort, dict) else []
+            counts = [a["count"] for a in amounts if isinstance(a, dict) and type(a.get("count")) is int and a["count"] >= 0]
+            if not counts or len(counts) != len(amounts):
+                known = False
+                continue
+            low += min(counts)
+            high += max(counts)
+        names = {loc["name"] for loc in _list(boss.get("spawnLocations"))
+                 if isinstance(loc, dict) and isinstance(loc.get("name"), str) and loc["name"]}
+        for name in names:
+            row = totals.setdefault(name, [0, 0, True])
+            row[0] += low
+            row[1] += high
+            row[2] &= known
+    return {name: row[:2] if row[2] else None for name, row in totals.items()}
+
+
+def _bd_count_text(value):
+    if value is None:
+        return "미확인"
+    return str(value[0]) if value[0] == value[1] else f"{value[0]}~{value[1]}"
+
+
 def build_snapshot(data):
     tasks = data["tasks"].get("tasks") if isinstance(data["tasks"], dict) else None
     maps = data["maps"].get("maps") if isinstance(data["maps"], dict) else None
@@ -347,6 +379,7 @@ def build_snapshot(data):
             "extract_ids": sorted({e["name"].strip() for e in _list(m.get("extracts"))
                                    if isinstance(e, dict) and isinstance(e.get("name"), str) and e["name"].strip()}),
             "spawns": {name: {mob: len(spots) for mob, spots in mobs.items()} for name, mobs in spawns.items()},
+            "bd_counts": _bd_counts(m.get("bosses")),
             "extracts": sorted(f"{_text(map_en, e.get('name')) or '?'} ({e.get('faction') or '?'})" for e in _list(m.get("extracts")) if isinstance(e, dict)),
             "transits": sorted(_text(map_en, t.get("description")) for t in _list(m.get("transits")) if isinstance(t, dict)),
             "btr": sorted(_text(map_en, s.get("name")) for s in _list(m.get("btrStops")) if isinstance(s, dict)),
@@ -713,6 +746,12 @@ def diff_positions(old_m, new_m):
 def diff_black_division(old_m, new_m):
     lines = []
     for key in sorted(set(old_m) & set(new_m)):
+        # 옛 요약본에는 인원이 없다. 첫 수집은 기준만 만들고 허위 변경은 알리지 않는다.
+        if _both(old_m[key], new_m[key], "bd_counts"):
+            counts_before, counts_after = old_m[key]["bd_counts"], new_m[key]["bd_counts"]
+            for zone in sorted(set(counts_before) & set(counts_after)):
+                if counts_before[zone] != counts_after[zone]:
+                    lines.append((new_m[key]["name"], f"{zone}: 인원 {_bd_count_text(counts_before[zone])}→{_bd_count_text(counts_after[zone])}"))
         before = {zone: mobs.get("blackDivision") for zone, mobs in (old_m[key].get("spawns") or {}).items() if "blackDivision" in mobs}
         after = {zone: mobs.get("blackDivision") for zone, mobs in (new_m[key].get("spawns") or {}).items() if "blackDivision" in mobs}
         if "spawns" not in old_m[key] or before == after:
@@ -949,13 +988,22 @@ def overlap(old, new, corrections):
                 elif now and not was:
                     lines.append(f"{pair[1]['name']} 보스 구역 {zone}({kind}): dev 에 다시 생김 → 옮긴 자리가 다시 쓰임, 맞는지 확인")
                 continue
+            if _both(pair[0], pair[1], "bd_counts"):
+                before_counts, after_counts = pair[0]["bd_counts"], pair[1]["bd_counts"]
+                if name in after_counts and (name not in before_counts or before_counts[name] != after_counts[name]):
+                    latest = after_counts[name]
+                    action = "우리 인원 보정과 비교 필요"
+                    if latest is not None and latest == entry.get("count"):
+                        action = "우리 인원 보정과 같음 → 임시 보정을 빼도 되는지 확인" if entry.get("count_only") is True else "우리 인원 보정과 같음, 위치 보정은 별도 확인"
+                    previous = _bd_count_text(before_counts[name]) if name in before_counts else "없음"
+                    lines.append(f"{pair[1]['name']} 적 등장 {name}: dev 인원 {previous}→{_bd_count_text(latest)} ({action})")
             before, after = bd_spots(pair[0], name), bd_spots(pair[1], name)
             if before is None:
                 continue
             if after is None:
                 lines.append(f"{pair[1]['name']} 적 등장 {name}: dev 에서 사라짐 → 보정을 지우거나 옮김")
             elif before != after:
-                kept = "우리 값이 계속 쓰임" if entry.get("from") == "game" else "dev 자리가 있으면 dev 가 쓰임"
+                kept = "dev 위치 사용, 인원만 우리 보정 유지" if entry.get("count_only") is True else "우리 값이 계속 쓰임" if entry.get("from") == "game" else "dev 자리가 있으면 dev 가 쓰임"
                 lines.append(f"{pair[1]['name']} 적 등장 {name}: dev 자리 수 {before}→{after} ({kept})")
     return lines
 
@@ -1293,6 +1341,11 @@ def _valid(snapshot):
         if "spawns" in row and (not isinstance(row["spawns"], dict) or any(
                 not isinstance(mobs, dict) or any(not isinstance(mob, str) or type(n) is not int for mob, n in mobs.items())
                 for mobs in row["spawns"].values())):
+            return False
+        if "bd_counts" in row and (not isinstance(row["bd_counts"], dict) or any(
+                not isinstance(name, str) or (count is not None and (not isinstance(count, list) or len(count) != 2
+                or any(type(n) is not int or n < 0 for n in count) or count[0] > count[1]))
+                for name, count in row["bd_counts"].items())):
             return False
     # 맨 위 덧붙인 칸 (없거나 None 이면 괜찮음)
     for field in ("items", "traders", "views"):
