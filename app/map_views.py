@@ -143,6 +143,8 @@ def view_for(normalized_name: str) -> dict | None:
                     "tiles": None if svg_name else m["tilePath"],
                     "tile_size": int(m.get("tileSize") or 256),
                     "svg_layer": m.get("svgLayer"),
+                    # dev 기본층 이름이 없으면 화면의 기존 1층 이름을 사용한다.
+                    "base_name": m.get("layerLabel") if isinstance(m.get("layerLabel"), str) else None,
                     "transform": m.get("transform"),
                     "rotation": m.get("coordinateRotation") or 0,
                     "bounds": m.get("bounds"),
@@ -352,6 +354,12 @@ def _enemy_features(map_key: str, bosses, translate) -> dict:
     applied = {}
     for name, override in overrides.items():
         group = bd.get(name)
+        if override.get("count_only") is True:
+            # 위치·자리 수는 dev 그대로 두고, 확인된 인원만 바꾼다.
+            if group is not None and group["positions"]:
+                group.update(low=override["count"][0], high=override["count"][1],
+                             known=True, source=override["from"])
+            continue
         if group is None and override.get("manual") is True:
             group = bd.setdefault(name, {"positions": {}})
         if group is None:

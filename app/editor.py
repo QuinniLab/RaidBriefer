@@ -148,7 +148,14 @@ def _attach(item, file, route, snapshot, seed=None):
     _target(file, route)
     raw, data = snapshot
     entry = _entry(data, route)
-    if entry is not None:
+    count_only = (file == "corrections.json" and route[:1] == ["enemy_spawns"]
+                  and isinstance(entry, dict) and entry.get("count_only") is True
+                  and "zone" not in entry)
+    if count_only:
+        # 인원 전용 보정은 dev 위치와 높이를 편집 시작점으로 사용한다.
+        if not isinstance(seed, dict) or not _number(seed.get("y")):
+            return
+    elif entry is not None:
         if not isinstance(entry, dict) or not all(_number(entry.get(k)) for k in ("x", "z")) or not _number(entry.get("y", 0)):
             return
         item["pos"] = [entry["x"], entry["z"], entry.get("y", 0)]
@@ -544,9 +551,11 @@ def _patch(raw, updates, pretty=()):
             separator = newline + prefix if multiline else " "
             entries = ((json.dumps(key, ensure_ascii=False) + ": " if text[start] == "{" else "") + dump(value, prefix, multiline)
                        for key, value in missing.items())
-            pos = end - 1 if deleted else next(reversed(children.values()))[1] if children else start + 1
+            # 삭제 후 남는 마지막 값 뒤에 붙여 쉼표와 닫는 괄호의 기존 줄을 유지한다.
+            remaining = [key for key in keys if key not in deleted]
+            pos = children[remaining[-1]][1] if remaining else start + 1
             added = ("," if len(children) > len(deleted) else "") + separator + ("," + separator).join(entries)
-            if not children and multiline:
+            if not remaining and multiline:
                 added += newline + parent_indent
             patches.append((pos, pos, added))
 
@@ -1086,6 +1095,17 @@ def save(changes):
                 if key["file"] != "corrections.json" or key["path"][0] != "enemy_spawns" or not isinstance(key["seed"], dict):
                     raise ValueError("missing")
                 updates = {**key["seed"], **updates}
+            elif (key["file"] == "corrections.json" and key["path"][:1] == ["enemy_spawns"]
+                  and isinstance(entry, dict) and entry.get("count_only") is True
+                  and "zone" not in entry):
+                # 사용자가 실제로 옮긴 뒤에는 인원을 유지한 일반 위치 보정으로 전환한다.
+                if not isinstance(key["seed"], dict) or not _number(key["seed"].get("y")):
+                    raise ValueError("position")
+                updates.update(y=key["seed"]["y"], count_only=_DELETE)
+                note = entry.get("note", "")
+                old_note = "Override count only; keep dev positions."
+                moved_note = "Count retained; position set in editor."
+                updates["note"] = note.replace(old_note, moved_note) if old_note in note else (note + " " + moved_note).strip()
             elif not isinstance(entry, dict) or not all(_number(entry.get(k)) for k in ("x", "z")) or not _number(entry.get("y", 0)):
                 raise ValueError("position")
             # Existing y, count, merge_into, descriptions and file-level metadata stay byte-for-byte intact.
