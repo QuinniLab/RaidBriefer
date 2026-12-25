@@ -391,10 +391,17 @@ def check_enemy_spawns(data, maps) -> int:
             if not isinstance(entry, dict):
                 problems.append(f"{where}: 객체 필요")
                 continue
-            for field in ("x", "y", "z"):
-                number = entry.get(field)
-                if type(number) not in (int, float) or not math.isfinite(number):
-                    problems.append(f"{where}/{field}: 유한한 숫자 좌표 필요")
+            count_only = entry.get("count_only") is True
+            if count_only:
+                if entry.get("from") != "game":
+                    problems.append(f"{where}/from: 인원 전용 보정은 game 필요")
+                if entry.get("manual") is True or entry.get("merge_into") is not None:
+                    problems.append(f"{where}/count_only: 새 구역 추가·병합과 함께 사용 금지")
+            else:
+                for field in ("x", "y", "z"):
+                    number = entry.get(field)
+                    if type(number) not in (int, float) or not math.isfinite(number):
+                        problems.append(f"{where}/{field}: 유한한 숫자 좌표 필요")
             counts = entry.get("count")
             if not isinstance(counts, list) or len(counts) != 2 or not all(type(n) is int and n >= 1 for n in counts) or counts[0] > counts[1]:
                 problems.append(f"{where}/count: 양의 정수 [최소, 최대] 필요")
@@ -409,7 +416,7 @@ def check_enemy_spawns(data, maps) -> int:
                 datetime.strptime(checked, "%Y-%m-%d")
             except ValueError:
                 problems.append(f"{where}/checked: 실제 날짜 YYYY-MM-DD 필요")
-            for flag in ("inside", "estimated", "manual"):
+            for flag in ("inside", "estimated", "manual", "count_only"):
                 if flag in entry and type(entry[flag]) is not bool:
                     problems.append(f"{where}/{flag}: 참/거짓 필요")
             if "merge_into" in entry:
@@ -418,6 +425,8 @@ def check_enemy_spawns(data, maps) -> int:
                     problems.append(f"{where}/merge_into: 같은 맵의 다른 보정·dev 구역 이름 필요")
                 elif groups[target].get("merge_into"):
                     problems.append(f"{where}/merge_into: 다단계·순환 병합 금지")
+                elif groups[target].get("count_only") is True:
+                    problems.append(f"{where}/merge_into: 인원 전용 보정을 병합 대상으로 사용 금지")
     print(f"\n적 등장 보완 데이터: 문제 {len(problems)}개")
     for problem in problems:
         print(f"  {problem}")
