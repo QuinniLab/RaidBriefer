@@ -6823,6 +6823,7 @@
   "6b1054ec890e372afd0ae56f": "Povodyr's map",
   "6b107659bb418733390b35a5": "NODE-3 patient medical records",
   "6b1079cff4aa126ae405f8f4": "HM-v2 suit kit",
+  "6b129273f9ccb1363304efcb": "\"Corsair >9000\" firecracker",
   "6b1426fddf520981c70df751": "Recording of Boris's capture",
   "6b142deb0e79503de90ea277": "Recording of Povodyr's rituals",
   "6b142e7ff4af5a7adb04ba95": "Boris's final recording",
@@ -7007,11 +7008,14 @@
   "707265736574000000000008": "Colt M4A1 5.56x45 assault rifle ECHO1",
   "707265736574000000000009": "Colt M4A1 5.56x45 assault rifle KAC RIS",
   "70726573657400000000000a": "Colt M4A1 5.56x45 assault rifle REAP-IR",
+  "70726573657400000000000b": "GIAT FAMAS G2 5.56x45 assault rifle DP",
   "70726573657400000000000c": "RSh-12 12.7x55 revolver TAC30",
   "70726573657400000000000d": "Degtyarev RPDN 7.62x39 machine gun OKP-7 DT",
   "70726573657400000000000e": "Desert Tech MDR 5.56x45 assault rifle HHS-1 Tan",
+  "70726573657400000000000f": "HK G3 SEF 7.62x51 battle rifle HHS-1",
   "707265736574000000000010": "TKPD 9.3x64 carbine XPS3-2",
   "707265736574000000000011": "DS Arms SA58 7.62x51 assault rifle SPR",
+  "707265736574000000000012": "HK 417A2 7.62x51 battle rifle HHS-1",
   "707265736574000000000013": "Custom Guns NL545 (GP) 5.45x39 assault rifle Vudu 1-6",
   "707265736574000000000014": "DS Arms SA58 7.62x51 assault rifle X-FAL",
   "707265736574000000000015": "FN SCAR-H 7.62x51 assault rifle FLIR RS-32",
@@ -7145,7 +7149,6 @@
    "extracts": [
     "Administration Gate (scav)",
     "Boiler Room Basement (Co-op) (shared)",
-    "Crossroads (pmc)",
     "Crossroads (scav)",
     "Dorms V-Ex (pmc)",
     "Factory Shacks (scav)",
@@ -7167,6 +7170,7 @@
     "Sniper Roadblock (scav)",
     "Trailer Park (pmc)",
     "Trailer Park (scav)",
+    "UN Checkpoint (pmc)",
     "Warehouse 4 (scav)",
     "ZB-1011 (pmc)",
     "ZB-1011 (scav)",
@@ -7184,6 +7188,7 @@
     "bossBully",
     "bossKnight",
     "bossPartisan",
+    "gifter",
     "pmcBEAR",
     "pmcUSEC",
     "sectantPriest"
@@ -7192,7 +7197,6 @@
    "pos": {
     "Administration Gate (scav)": "7165bbb6e3",
     "Boiler Room Basement (Co-op) (shared)": "ecedf5c25b",
-    "Crossroads (pmc)": "9d52b5d119",
     "Crossroads (scav)": "82d257ff50",
     "Dorms V-Ex (pmc)": "b47a799c90",
     "Factory Shacks (scav)": "ce7dec680f",
@@ -7214,6 +7218,7 @@
     "Sniper Roadblock (scav)": "63846d4bce",
     "Trailer Park (pmc)": "d7ace4a773",
     "Trailer Park (scav)": "409b414615",
+    "UN Checkpoint (pmc)": "9d52b5d119",
     "Warehouse 4 (scav)": "ee68660538",
     "ZB-1011 (pmc)": "5003f9b834",
     "ZB-1011 (scav)": "280489a6ee",
@@ -7232,8 +7237,8 @@
      "pmcUSEC": 3
     },
     "ZoneDormitory": {
-     "bossBully": 7,
-     "pmcBEAR": 7
+     "bossBully": 8,
+     "pmcBEAR": 8
     },
     "ZoneFactorySide": {
      "pmcUSEC": 5
@@ -7246,13 +7251,13 @@
      "pmcBEAR": 6
     },
     "ZoneScavBase": {
-     "bossBully": 13,
-     "bossKnight": 13,
-     "pmcBEAR": 13,
-     "sectantPriest": 13
+     "bossBully": 15,
+     "bossKnight": 15,
+     "pmcBEAR": 15,
+     "sectantPriest": 15
     },
     "ZoneWade": {
-     "pmcUSEC": 6
+     "pmcUSEC": 9
     }
    },
    "transits": [
@@ -7261,6 +7266,86 @@
     "Transit to Reserve",
     "Transit to Shoreline"
    ]
+  },
+  "end-of-the-line": {
+   "access": [
+    "6b0845d2e75ad38c4d093c41"
+   ],
+   "bd_counts": {},
+   "bosses": [
+    "bossPovadyr"
+   ],
+   "btr": [],
+   "extract_ids": [],
+   "extracts": [],
+   "locks": [
+    0,
+    "97d170e155"
+   ],
+   "loot": [
+    0,
+    "97d170e155"
+   ],
+   "mobs": [
+    "bossPovadyr",
+    "followerPovadyr",
+    "pmcBEAR",
+    "pmcUSEC"
+   ],
+   "name": "End of the Line",
+   "pos": {},
+   "raid": 40,
+   "spawns": {
+    "BotZoneDepotAmbushCrate": {
+     "followerPovadyr": 5
+    },
+    "BotZoneDepotEnter3": {
+     "followerPovadyr": 2
+    },
+    "BotZoneDepotLadderGuard": {
+     "followerPovadyr": 1
+    },
+    "BotZoneDepotTopLadder1": {
+     "followerPovadyr": 1
+    },
+    "BotZoneEol_spawn1": {
+     "followerPovadyr": 10
+    },
+    "BotZoneEol_spawn2": {
+     "followerPovadyr": 6
+    },
+    "BotZoneEol_spawn3": {
+     "followerPovadyr": 4
+    },
+    "BotZoneEol_spawn4": {
+     "followerPovadyr": 2
+    },
+    "BotZoneEol_spawn5": {
+     "followerPovadyr": 3
+    },
+    "BotZonePmc1": {
+     "pmcUSEC": 1
+    },
+    "BotZonePmc2": {
+     "pmcBEAR": 1
+    },
+    "BotZonePmc3": {
+     "pmcUSEC": 1
+    },
+    "BotZonePmc4": {
+     "pmcBEAR": 1
+    },
+    "BotZonePmc5": {
+     "pmcUSEC": 1
+    },
+    "BotZonePmc6": {
+     "pmcBEAR": 1
+    },
+    "BotZoneUpper": {
+     "bossPovadyr": 4
+    }
+   },
+   "transits": []
   },
   "factory": {
    "access": [],
@@ -7302,6 +7387,7 @@
    ],
    "mobs": [
     "bossTagilla",
+    "gifter",
     "pmcBEAR",
     "pmcUSEC"
    ],
@@ -7358,7 +7444,7 @@
     "Scav Bunker (scav)",
     "Scav Checkpoint (Co-op) (shared)",
     "Tartowers Sales Office (pmc)",
-    "UN Roadblock (pmc)"
+    "UN Roadblock South (pmc)"
    ],
    "locks": [
     6,
@@ -7382,7 +7468,7 @@
     "Scav Bunker (scav)": "d3c2b7e24c",
     "Scav Checkpoint (Co-op) (shared)": "3b013b44fc",
     "Tartowers Sales Office (pmc)": "8e8ea4b378",
-    "UN Roadblock (pmc)": "e63eace025",
+    "UN Roadblock South (pmc)": "e63eace025",
     "transit: Transit to Streets of Tarkov": "a8e4d19e2e"
    },
    "raid": 30,
@@ -7423,6 +7509,7 @@
     "cad4ab8474"
    ],
    "mobs": [
+    "gifter",
     "pmcBEAR",
     "pmcUSEC",
     "sectantPriest"
@@ -7576,7 +7663,6 @@
     "ex_interchange_scav_railway"
    ],
    "extracts": [
-    "Emercom Checkpoint (pmc)",
     "Emercom Checkpoint (scav)",
     "Hole in the Fence (pmc)",
     "Path to River (Flare) (pmc)",
@@ -7584,7 +7670,8 @@
     "Railway Exfil (pmc)",
     "Railway Exfil (scav)",
     "Saferoom Exfil (pmc)",
-    "Scav Camp (Co-Op) (shared)"
+    "Scav Camp (Co-Op) (shared)",
+    "UN Checkpoint (pmc)"
    ],
    "locks": [
     15,
@@ -7597,12 +7684,12 @@
    "mobs": [
     "bossKilla",
     "bossTagilla",
+    "gifter",
     "pmcBEAR",
     "pmcUSEC"
    ],
    "name": "Interchange",
    "pos": {
-    "Emercom Checkpoint (pmc)": "56a2b95edd",
     "Emercom Checkpoint (scav)": "0dc0d744f5",
     "Hole in the Fence (pmc)": "44159c46c3",
     "Path to River (Flare) (pmc)": "ca40039f0a",
@@ -7611,13 +7698,14 @@
     "Railway Exfil (scav)": "53d9788d4c",
     "Saferoom Exfil (pmc)": "edec42e56f",
     "Scav Camp (Co-Op) (shared)": "25b10d533e",
+    "UN Checkpoint (pmc)": "56a2b95edd",
     "transit: Transit to Customs": "913111c259",
     "transit: Transit to Streets of Tarkov": "4bdbf83dfb"
    },
    "raid": 40,
    "spawns": {
     "ZoneBearCamp": {
-     "pmcUSEC": 15
+     "pmcUSEC": 18
     },
     "ZoneCenter": {
      "pmcBEAR": 3
@@ -7683,14 +7771,14 @@
     "Hideout Under the Landing Stage (scav)",
     "Industrial Zone Gates (scav)",
     "Mountain Pass (pmc)",
-    "Northern Checkpoint (pmc)",
     "Passage by the Lake (pmc)",
     "Path to Shoreline (pmc)",
     "Path to Shoreline (scav)",
     "Scav Hideout at the Grotto (scav)",
     "Side Tunnel (Co-Op) (shared)",
     "Southern Road (pmc)",
-    "Southern Road Landslide (scav)"
+    "Southern Road Landslide (scav)",
+    "UN Checkpoint North (pmc)"
    ],
    "locks": [
     26,
@@ -7705,6 +7793,7 @@
     "bossPartisan",
     "bossZryachiy",
     "exUsecFree",
+    "gifter",
     "pmcBEAR",
     "pmcUSEC"
    ],
@@ -7714,7 +7803,6 @@
     "Hideout Under the Landing Stage (scav)": "fa6a7758fb",
     "Industrial Zone Gates (scav)": "67ee8a7d4e",
     "Mountain Pass (pmc)": "6a6ffdd4b1",
-    "Northern Checkpoint (pmc)": "9cd3576d6b",
     "Passage by the Lake (pmc)": "52e8283fef",
     "Path to Shoreline (pmc)": "48aeedd6cd",
     "Path to Shoreline (scav)": "1b37153375",
@@ -7722,6 +7810,7 @@
     "Side Tunnel (Co-Op) (shared)": "4dd0a6f3bf",
     "Southern Road (pmc)": "61078921d6",
     "Southern Road Landslide (scav)": "95172f70a5",
+    "UN Checkpoint North (pmc)": "9cd3576d6b",
     "transit: Transit to Icebreaker": "f4477b8ee0",
     "transit: Transit to Reserve": "3ca9264578",
     "transit: Transit to Shoreline": "d4e7ef3453",
@@ -7741,8 +7830,8 @@
      "bossZryachiy": 6
     },
     "Zone_LongRoad": {
-     "pmcBEAR": 17,
-     "pmcUSEC": 17
+     "pmcBEAR": 18,
+     "pmcUSEC": 18
     },
     "Zone_Rocks": {
      "exUsecFree": 2
@@ -7794,6 +7883,7 @@
    ],
    "mobs": [
     "bossTagilla",
+    "gifter",
     "pmcBEAR",
     "pmcUSEC",
     "sectantPriest"
@@ -7816,8 +7906,8 @@
    "raid": 25,
    "spawns": {
     "BotZone": {
-     "bossTagilla": 5,
-     "sectantPriest": 5
+     "bossTagilla": 3,
+     "sectantPriest": 3
     }
    },
    "transits": [
@@ -7870,6 +7960,7 @@
    "mobs": [
     "PmcBot",
     "bossGluhar",
+    "gifter",
     "pmcBEAR",
     "pmcUSEC"
    ],
@@ -7966,7 +8057,6 @@
     "Path to Lighthouse (pmc)",
     "Pier Boat (pmc)",
     "Railway Bridge (pmc)",
-    "Road to Customs (pmc)",
     "Road to Customs (scav)",
     "Road to North V-Ex (pmc)",
     "Rock Passage (pmc)",
@@ -7974,7 +8064,8 @@
     "Ruined Road (scav)",
     "Smugglers' Path (Co-op) (shared)",
     "Svetliy Dead End (scav)",
-    "Tunnel (pmc)"
+    "Tunnel (pmc)",
+    "UN Checkpoint (pmc)"
    ],
    "locks": [
     34,
@@ -7989,6 +8080,7 @@
     "bossKnight",
     "bossPartisan",
     "bossSanitar",
+    "gifter",
     "pmcBEAR",
     "pmcUSEC",
     "sectantPriest"
@@ -8005,7 +8097,6 @@
     "Path to Lighthouse (pmc)": "1e4f01d762",
     "Pier Boat (pmc)": "c57c23b3e2",
     "Railway Bridge (pmc)": "47cc81175d",
-    "Road to Customs (pmc)": "1cd9422042",
     "Road to Customs (scav)": "1cd9422042",
     "Road to North V-Ex (pmc)": "453c0a320c",
     "Rock Passage (pmc)": "e780efb429",
@@ -8014,6 +8105,7 @@
     "Smugglers' Path (Co-op) (shared)": "1c00005760",
     "Svetliy Dead End (scav)": "a11a66773f",
     "Tunnel (pmc)": "8d4ad7fb98",
+    "UN Checkpoint (pmc)": "1cd9422042",
     "transit: Transit to Icebreaker": "2655ce459b",
     "transit: Transit to Labyrinth?": "28a253250e",
     "transit: Transit to Lighthouse": "7adc129898",
@@ -8035,8 +8127,8 @@
      "bossSanitar": 4
     },
     "ZoneMeteoStation": {
-     "bossKnight": 3,
-     "pmcBEAR": 3
+     "bossKnight": 9,
+     "pmcBEAR": 9
     },
     "ZonePassClose": {
      "pmcBEAR": 10,
@@ -8050,9 +8142,9 @@
      "pmcUSEC": 8
     },
     "ZoneSanatorium1": {
-     "pmcBEAR": 6,
-     "pmcUSEC": 6,
-     "sectantPriest": 6
+     "pmcBEAR": 7,
+     "pmcUSEC": 7,
+     "sectantPriest": 7
     },
     "ZoneSanatorium2": {
      "pmcBEAR": 6,
@@ -8111,13 +8203,12 @@
    ],
    "extracts": [
     "Basement Entrance (scav)",
-    "Cardinal Apartment Complex Parking (scav)",
+    "Cardinal Parking (scav)",
     "Collapsed Crane (pmc)",
     "Courtyard (pmc)",
     "Crash Site (pmc)",
     "Damaged House (pmc)",
     "Entrance to Catacombs (scav)",
-    "Expo Checkpoint (pmc)",
     "Klimov Shopping Mall Exfil (scav)",
     "Klimov Street (Flare) (pmc)",
     "Near Kamchatskaya Arch (scav)",
@@ -8128,6 +8219,7 @@
     "Sewer River (pmc)",
     "Smugglers' Basement (pmc)",
     "Stylobate Building Elevator (pmc)",
+    "UN Expo Checkpoint (pmc)",
     "Ventilation Shaft (scav)"
    ],
    "locks": [
@@ -8141,6 +8233,7 @@
    "mobs": [
     "bossBoar",
     "bossKolontay",
+    "gifter",
     "pmcBEAR",
     "pmcUSEC"
    ],
@@ -8153,13 +8246,12 @@
     "BTR: Rodina Cinema": "03efc30283",
     "BTR: Tram": "0a16a4980e",
     "Basement Entrance (scav)": "da4edc1412",
-    "Cardinal Apartment Complex Parking (scav)": "7437ae4579",
+    "Cardinal Parking (scav)": "7437ae4579",
     "Collapsed Crane (pmc)": "5a00cee3be",
     "Courtyard (pmc)": "951ddb152d",
     "Crash Site (pmc)": "a5d2423fd9",
     "Damaged House (pmc)": "a454b752fa",
     "Entrance to Catacombs (scav)": "3bac49c145",
-    "Expo Checkpoint (pmc)": "ee859b86cf",
     "Klimov Shopping Mall Exfil (scav)": "063050af03",
     "Klimov Street (Flare) (pmc)": "bbc588999b",
     "Near Kamchatskaya Arch (scav)": "9858bd55b5",
@@ -8170,6 +8262,7 @@
     "Sewer River (pmc)": "b5ecd0f5b0",
     "Smugglers' Basement (pmc)": "5e5a798e6d",
     "Stylobate Building Elevator (pmc)": "1c7167697d",
+    "UN Expo Checkpoint (pmc)": "ee859b86cf",
     "Ventilation Shaft (scav)": "2460b86c77",
     "transit: Transit to Ground Zero": "cbe6962c08",
     "transit: Transit to Interchange": "17b8ba9c64",
@@ -8389,23 +8482,23 @@
    "raid": 30,
    "spawns": {
     "BotZoneBasement": {
-     "PmcBot": 4
+     "PmcBot": 5
     },
     "BotZoneFloor1": {
-     "PmcBot": 17,
-     "pmcBEAR": 17,
-     "pmcUSEC": 17
+     "PmcBot": 19,
+     "pmcBEAR": 19,
+     "pmcUSEC": 19
     },
     "BotZoneFloor2": {
-     "PmcBot": 7,
-     "pmcBEAR": 7,
-     "pmcUSEC": 7
+     "PmcBot": 9,
+     "pmcBEAR": 9,
+     "pmcUSEC": 9
     },
     "BotZoneGate1": {
      "PmcBot": 4
     },
     "BotZoneGate2": {
-     "PmcBot": 4
+     "PmcBot": 5
     }
    },
    "transits": [
@@ -8516,14 +8609,11 @@
     "sectantPriest"
    ],
    "btr": [
-    "Emercom Base",
     "Junction",
     "Old Sawmill",
-    "Sawmill",
     "Scav Bunker",
     "Sunken Village",
-    "Train Depot",
-    "USEC Checkpoint"
+    "Train Depot"
    ],
    "extract_ids": [
     "Dead Man's Place",
@@ -8552,7 +8642,6 @@
     "Eastern Rocks (scav)",
     "Friendship Bridge (Co-Op) (shared)",
     "Mountain Stash (scav)",
-    "Northern UN Roadblock (pmc)",
     "Old Railway Depot (scav)",
     "Outskirts (pmc)",
     "Outskirts (scav)",
@@ -8562,8 +8651,9 @@
     "Railway Bridge to Tarkov (pmc)",
     "Scav Bunker (scav)",
     "Scav House (scav)",
-    "UN Roadblock (pmc)",
-    "UN Roadblock (scav)",
+    "UN Roadblock North (pmc)",
+    "UN Roadblock South (pmc)",
+    "UN Roadblock South (scav)",
     "ZB-014 (pmc)",
     "ZB-016 (pmc)"
    ],
@@ -8579,27 +8669,24 @@
     "bossKnight",
     "bossKojaniy",
     "bossPartisan",
+    "gifter",
     "pmcBEAR",
     "pmcUSEC",
     "sectantPriest"
    ],
    "name": "Woods",
    "pos": {
-    "BTR: Emercom Base": "58b5751a47",
     "BTR: Junction": "cb9e240cd3",
     "BTR: Old Sawmill": "fecd6dc5e6",
-    "BTR: Sawmill": "375b361e55",
     "BTR: Scav Bunker": "7a54c6b13b",
     "BTR: Sunken Village": "3b5b51f171",
     "BTR: Train Depot": "8ffc598b53",
-    "BTR: USEC Checkpoint": "a86ead07ba",
     "Boat (scav)": "3432563485",
     "Bridge V-Ex (pmc)": "822aaedcc9",
     "Dead Man's Place (scav)": "33f5dfcb2f",
     "Eastern Rocks (scav)": "865314b779",
     "Friendship Bridge (Co-Op) (shared)": "e5e9122327",
     "Mountain Stash (scav)": "d4fd72e063",
-    "Northern UN Roadblock (pmc)": "def7832dfc",
     "Old Railway Depot (scav)": "352bcc05d9",
     "Outskirts (pmc)": "06a3ade995",
     "Outskirts (scav)": "6790ab0e9f",
@@ -8609,8 +8696,9 @@
     "Railway Bridge to Tarkov (pmc)": "0fea92f19e",
     "Scav Bunker (scav)": "e8af1d54c2",
     "Scav House (scav)": "8abafc94bf",
-    "UN Roadblock (pmc)": "2509ab9dff",
-    "UN Roadblock (scav)": "a2dd6fe36a",
+    "UN Roadblock North (pmc)": "def7832dfc",
+    "UN Roadblock South (pmc)": "2509ab9dff",
+    "UN Roadblock South (scav)": "a2dd6fe36a",
     "ZB-014 (pmc)": "c305cfb66a",
     "ZB-016 (pmc)": "69a248c0e7",
     "transit: Transit to Customs": "dd3c34323f",
