@@ -63,6 +63,99 @@
     }
   },
   "quests": {
+    "6afff81825e7cd0e1237ebbb": {
+        "name": "The Guiding Hand - Trails",
+        "name_en": "The Guiding Hand - Trails",
+        "trader": "예거",
+        "maps": [
+            "lighthouse",
+            "woods",
+            "customs"
+        ],
+        "objectives": [
+            {
+                "text": "등대(Lighthouse)와 해안선(Shoreline) 사이 트랜짓 구역에서 Povodoyr의 흔적 찾기",
+                "original": "Find traces of Povodoyr at the transition areas between Lighthouse and Shoreline"
+            },
+            {
+                "text": "등대(Lighthouse)와 삼림(Woods) 사이 트랜짓 구역에서 Povodoyr의 흔적 찾기",
+                "original": "Find traces of Povodoyr at the transition areas between Lighthouse and Woods"
+            },
+            {
+                "text": "세관(Customs)과 리저브(Reserve) 사이 트랜짓 구역에서 Povodoyr의 흔적 찾기",
+                "original": "Find traces of Povodoyr at the transition areas between Customs and Reserve"
+            }
+        ],
+        "link": "https://escapefromtarkov.fandom.com/wiki/The_Guiding_Hand_-_Trails",
+        "from": "wiki",
+        "checked": "2026-12-27"
+    },
+    "6afff81825e7cd0e1237ebb5": {
+        "name": "The Guiding Hand - Failed Retreat",
+        "name_en": "The Guiding Hand - Failed Retreat",
+        "trader": "예거",
+        "maps": [
+            "reserve"
+        ],
+        "objectives": [
+            {
+                "text": "리저브(Reserve)에서 삼림(Woods)행 트랜짓 구역 조사하기",
+                "original": "Investigate the Woods transit area on Reserve"
+            },
+            {
+                "text": "리저브(Reserve)의 첫 번째 경비 막사 조사하기",
+                "original": "Investigate the first guard barracks on Reserve"
+            },
+            {
+                "text": "리저브(Reserve)의 두 번째 경비 막사 조사하기",
+                "original": "Investigate the second guard barracks on Reserve"
+            }
+        ],
+        "link": "https://escapefromtarkov.fandom.com/wiki/The_Guiding_Hand_-_Failed_Retreat",
+        "from": "wiki",
+        "checked": "2026-12-27"
+    },
+    "6b23950e626dbe7e720e00a7": {
+        "name": "Christmas Dinner",
+        "name_en": "Christmas Dinner",
+        "trader": "프라퍼",
+        "objectives": [
+            {
+                "text": "레이드에서 발견한 [Salty Dog beef sausage] 5개 건네주기",
+                "original": "Hand over the 5 found in raid Salty Dog beef sausage"
+            },
+            {
+                "text": "레이드에서 발견한 [녹색 완두콩 통조림] 5개 건네주기",
+                "original": "Hand over the 5 found in raid Can of green peas"
+            },
+            {
+                "text": "레이드에서 발견한 [DevilDog 마요네즈] 5개 건네주기",
+                "original": "Hand over the 5 found in raid Jar of DevilDog mayo"
+            },
+            {
+                "text": "레이드에서 발견한 [타르코프스카야 보드카] 건네주기",
+                "original": "Hand over the found in raid Bottle of Tarkovskaya vodka"
+            },
+            {
+                "text": "레이드에서 발견한 [댄 잭키엘 위스키] 건네주기",
+                "original": "Hand over the found in raid Bottle of Dan Jackiel whiskey"
+            },
+            {
+                "text": "레이드에서 발견한 [Jar of pickles] 3개 건네주기",
+                "original": "Hand over the 3 found in raid Jar of pickles"
+            }
+        ],
+        "link": "https://escapefromtarkov.fandom.com/wiki/Christmas_Dinner_(2026)",
+        "from": "wiki",
+        "checked": "2026-12-27"
+    },
+    "6afff81825e7cd0e1237ed7f": {
+        "name": "No One Walks Away from This Business",
+        "name_en": "No One Walks Away from This Business",
+        "trader": "래그맨",
+        "from": "game",
+        "checked": "2026-12-27"
+    },
     "64f5deac39e45b527a7c4232": {
       "objective_patch": {
         "64f5deac39e45b527a7c4235": {
