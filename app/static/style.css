@@ -2875,6 +2875,24 @@ button.goal-check:hover { border-color: var(--ok); }
 /* 빈 목록·오류 안내: 목록 자리 맨 위 왼쪽에 (안내 글이 말풍선) */
 .empty.quinni-note { display: flex; align-items: center; justify-content: flex-start; gap: 12px; padding: 16px 8px; list-style: none; }
 .quinni-note .quinni-img { height: 130px; }
+/* 넓은 빈자리만: 말풍선을 머리 위에 놓고 가운데 정렬. 작은 안내는 기존 모양 유지 */
+:is(#map-view, #quest-list, #story-list, #story-endings, #home-maps, #ho-summary) > .empty.quinni-note {
+  flex-direction: column; justify-content: center; gap: 16px;
+  min-width: 0; margin: 0; padding: 32px 16px; box-sizing: border-box;
+}
+:is(#map-view, #quest-list, #story-list, #story-endings, #home-maps, #ho-summary) > .quinni-note .quinni-img {
+  height: 200px; max-width: 100%; object-fit: contain;
+}
+:is(#map-view, #quest-list, #story-list, #story-endings, #home-maps, #ho-summary) > .quinni-note .quinni-bubble {
+  order: -1; flex: none; min-width: 0; max-width: min(360px, 100%); box-sizing: border-box;
+}
+:is(#map-view, #quest-list, #story-list, #story-endings, #home-maps, #ho-summary) > .quinni-note .quinni-bubble::before {
+  left: 50%; top: auto; bottom: -6px; margin: 0 0 0 -5px; transform: rotate(-45deg);
+}
+/* 높이가 정해진 지도 칸은 세로도 가운데. 작은 창에서는 안내 전체를 스크롤 가능하게 */
+#map-view > .empty.quinni-note {
+  position: absolute; inset: 0; overflow: auto; justify-content: safe center;
+}
 .drawer-list > .empty.quinni-note { flex-direction: column; align-items: center; gap: 10px; padding: 16px 12px; }
 .drawer-list > .quinni-note .quinni-img { height: 100px; }
 .drawer-list > .quinni-note .quinni-bubble::before { left: 50%; top: -6px; margin: 0 0 0 -5px; transform: rotate(135deg); }
