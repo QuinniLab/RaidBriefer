@@ -81,6 +81,8 @@ MOB_NAMES = {
     "bossKilla": "Killa", "bossKojaniy": "Shturman", "bossSanitar": "Sanitar", "bossTagilla": "Tagilla",
     "bossZryachiy": "Zryachiy", "bossBoar": "Kaban", "bossPartisan": "Partisan", "sectantPriest": "컬티스트 사제",
     "blackDivision": "블랙 디비전", "PmcBot": "레이더", "ExUsec": "로그",
+    "bossPovadyr": "Povodyr", "followerPovadyr": "Povodyr 추종자",
+    "followerPovadyrPhantom": "Povodyr 추종자", "gifter": "Santa Claus",
 }
 # '처음 보는 적'에서 빼는 이미 아는 이름 (감염자·PMC)
 KNOWN_MOB_PREFIXES = ("infected",)
