@@ -16,7 +16,7 @@ import uuid
 import urllib.request
 from pathlib import Path
 
-from app import corrections, i18n, paths, tarkov_api
+from app import corrections, i18n, paths, tarkov_api, view_mode
 
 VIEWS_URL = "https://raw.githubusercontent.com/the-hideout/tarkov-dev/main/src/data/maps.json"
 SVG_HOST = "https://assets.tarkov.dev/maps/svg/"
@@ -215,7 +215,7 @@ def map_list() -> list[dict]:
             mob = boss.get("mob") or ""
             if not (mob.startswith("boss") or mob == "sectantPriest"):
                 continue
-            name = tr(mob)
+            name = corrections.mob_name(mob, tr(mob))
             # 군즈: Knight 가 Big Pipe·Birdeye 와 같이 나오면 한 팀으로 (쇄빙선 Knight 는 혼자라 그대로)
             escorts = {e.get("mob") for e in boss.get("escorts") or [] if isinstance(e, dict)}
             if mob == "bossKnight" and GOONS_ESCORTS <= escorts:
@@ -441,7 +441,7 @@ def _enemy_features(map_key: str, bosses, translate) -> dict:
         return mob in touched or not missing
 
     def label(mob):
-        return i18n.t("home.goons") if mob == "bossKnight" else translate(mob)
+        return i18n.t("home.goons") if mob == "bossKnight" else corrections.mob_name(mob, translate(mob))
 
     for base, mobs in zones:
         for kind in ("boss", "goons", "cultist"):
@@ -502,21 +502,27 @@ def features(map_key: str) -> dict:
         if stop.get("from") == "game" and stop.get("name") not in known_stops:
             result["btrStops"].append({"name": stop["name"], "pos": _xzy(stop), "source": "game"})
             known_stops.add(stop["name"])
-    for e in m.get("extracts") or []:
-        if e.get("position"):
-            result["extracts"].append({
-                "name": en.get(e.get("name"), e.get("name")),
-                "faction": e.get("faction", "shared"),
-                "pos": _xzy(e["position"]),
-            })
-    # tarkov.dev 에 아직 없는 탈출구 (등대 V-Ex 등, 위키 기준). dev 에 생기면 dev 가 이김
-    for e in corrections.manual_extracts(map_key, m.get("extracts")):
-        result["extracts"].append({
-            "name": e["name_en"],
-            "faction": e["faction"],
+    # 퀘스트가 참조하는 원본은 보존하고, 지도 핀에서만 같은 맵의 차량 탈출구 짝을 고른다.
+    mode = view_mode.get()
+    extracts = list(m.get("extracts") or [])
+    extracts += corrections.manual_extracts(map_key, extracts)
+    extract_ids = {e.get("name") for e in extracts}
+    paired = {name[:-3] for name in extract_ids
+              if isinstance(name, str) and name.endswith("_UN") and name[:-3] in extract_ids}
+    hidden = paired if mode == "season" else {name + "_UN" for name in paired}
+    for e in extracts:
+        extract_id = e.get("name")
+        if extract_id in hidden or not e.get("position"):
+            continue
+        dev_name = e.get("name_en") or en.get(extract_id, extract_id)
+        item = {
+            "name": corrections.extract_name(map_key, extract_id, dev_name, mode),
+            "faction": e.get("faction", "shared"),
             "pos": _xzy(e["position"]),
-            "source": e["source"],
-        })
+        }
+        if "source" in e:
+            item["source"] = e["source"]
+        result["extracts"].append(item)
     # 트랜짓: 도착 맵(id·이름)도 같이 → 지도에는 도착 맵 이름, 서랍에는 '트랜짓으로 갈 수 있는 맵'
     by_id = {x["id"]: x for x in maps.values()}
     for tr in m.get("transits") or []:

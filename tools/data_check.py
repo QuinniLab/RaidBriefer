@@ -12,6 +12,63 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 
+def check_names(data) -> int:
+    """보스 이름과 모드별 탈출구 이름의 형식·출처를 검사한다. 없는 칸은 허용한다."""
+    problems = []
+
+    def check_entry(entry, where, source, extract=False):
+        if not isinstance(entry, dict):
+            problems.append(f"{where}: 객체 필요")
+            return
+        for field in (("name", "dev_name") if extract else ("name",)):
+            if not isinstance(entry.get(field), str) or not entry[field].strip():
+                problems.append(f"{where}/{field}: 비어 있지 않은 이름 필요")
+        if entry.get("from") != source:
+            problems.append(f"{where}/from: {source} 필요")
+        link = entry.get("link")
+        if not isinstance(link, str) or not re.fullmatch(r"https?://[^\s/]+/\S*", link):
+            problems.append(f"{where}/link: 출처 URL 필요")
+        checked = entry.get("checked")
+        try:
+            if not isinstance(checked, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", checked):
+                raise ValueError
+            datetime.strptime(checked, "%Y-%m-%d")
+        except ValueError:
+            problems.append(f"{where}/checked: 실제 날짜 YYYY-MM-DD 필요")
+        if extract:
+            modes = entry.get("modes")
+            if (not isinstance(modes, list) or not modes
+                    or any(m not in ("pve", "pvp", "season") for m in modes)):
+                problems.append(f"{where}/modes: pve·pvp·season 목록 필요")
+
+    for section in ("mob_names", "extract_names"):
+        entries = data.get(section, {})
+        if not isinstance(entries, dict):
+            problems.append(f"{section}: 객체 필요")
+            continue
+        for key, entry in entries.items():
+            if key.startswith("_"):
+                continue
+            where = f"{section}/{key}"
+            if not key.strip():
+                problems.append(f"{where}: 비어 있지 않은 id·맵 이름 필요")
+            if section == "mob_names":
+                check_entry(entry, where, "wiki")
+            elif not isinstance(entry, dict):
+                problems.append(f"{where}: 탈출구 id별 객체 필요")
+            else:
+                for extract_id, fix in entry.items():
+                    if extract_id.startswith("_"):
+                        continue
+                    if not extract_id.strip():
+                        problems.append(f"{where}: 비어 있지 않은 탈출구 id 필요")
+                    check_entry(fix, f"{where}/{extract_id}", "tarkov.dev-pre-1.4", extract=True)
+    print(f"\n이름 보완 데이터: 문제 {len(problems)}개")
+    for problem in problems:
+        print(f"  {problem}")
+    return len(problems)
+
+
 def check_guides() -> int:
     """가이드만 읽어 검사한다. 캐시·게임 로그·사용자 설정은 필요하지 않다."""
     folder = ROOT / "data" / "guides"
@@ -510,7 +567,7 @@ def main() -> int:
 
     try:
         data = corrections.load()
-        boss_problems = check_boss_zones(data) + check_floors(data)
+        boss_problems = check_boss_zones(data) + check_floors(data) + check_names(data)
         if not all(isinstance(data.get(key), dict) for key in ("quests", "btr_stops")):
             raise ValueError("corrections.json이 없거나 읽을 수 없습니다")
         for section in ("quests", "btr_stops"):

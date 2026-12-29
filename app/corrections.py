@@ -41,6 +41,29 @@ def load() -> dict:
             return {}
 
 
+def mob_name(mob: str, dev_name: str) -> str:
+    """dev 번역이 없을 때만 보완 이름을 쓴다. 없거나 깨진 보정은 무시한다."""
+    if dev_name != mob:
+        return dev_name
+    name = section("mob_names").get(mob, {}).get("name")
+    return name if isinstance(name, str) and name.strip() else dev_name
+
+
+def extract_name(map_key: str, extract_id: str, dev_name: str, mode: str) -> str:
+    """지정한 모드·id·현재 dev 이름이 모두 맞을 때만 옛 이름을 표시한다."""
+    entry = section("extract_names").get(map_key, {}).get(extract_id)
+    if not isinstance(entry, dict):
+        return dev_name
+    modes = entry.get("modes")
+    name = entry.get("name")
+    if (not isinstance(modes, list) or not modes
+            or any(m not in ("pve", "pvp", "season") for m in modes)
+            or mode not in modes or entry.get("dev_name") != dev_name
+            or not isinstance(name, str) or not name.strip()):
+        return dev_name
+    return name
+
+
 def manual_extracts(map_key: str, dev_extracts: list) -> list[dict]:
     """tarkov.dev 에 없는 탈출구 (위키 표 기준으로 직접 적은 것). dev 모양 {name, faction, position} 으로.
     dev 에 같은 이름(게임 id 또는 영어 이름)이 생기면 dev 가 이김 → 빼고 돌려준다."""

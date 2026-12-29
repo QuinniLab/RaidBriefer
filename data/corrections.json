@@ -1,6 +1,238 @@
 {
   "_about": "퀘스트 id를 키로 적는 보완·수정 이름표이며, 필드별 우선순위는 수동(game: 다른 출처에 없거나 오류를 바로잡는 특수한 경우의 게임 직접 확인값) > tarkov.dev(same_as 포함) > SPT(이름·맵만) > 위키·블로그 > 미확인이다. same_as = 같은 퀘스트인데 tarkov.dev에는 다른 id로 있는 경우 그 id. 선택 항목: maps(맵 구분값 목록), objectives([{text, original, optional?}]), prep([{kind, text, count, fir}]), prep_add([{kind, text, text_en, count}] = tarkov.dev 준비물에 '더하는' 항목: dev 퀘스트에도 적용되며 dev 값을 바꾸지 않는다. 예: 신호탄을 쏴야 열리는 탈출구), objective_patch({dev 목표 id: {count·optional·targetNames·timeFromHour·timeUntilHour·maps·text·original 중 틀린 칸만, 또는 remove: true}} = game 일 때 dev 목표의 틀린 칸만 덮어써 목표 id·지도 자리·준비물 계산을 살림), objective_add([{id, type, count, optional, maps, text, original}] = game 일 때 dev 에 빠진 목표를 끝에 더함), level. from = 정보 출처(wiki: 공식 위키, blog: 공략 블로그, game: 게임 화면 직접 확인). link_blog = 위키로 출처를 변경하기 전의 블로그 주소. check = 사용자 검토 대기 표시(wiki/blog); 검토 완료 후 제거하며 from은 유지한다. replaced_by / replaced_by_en = 삭제·대체된 퀘스트의 후속 퀘스트 안내(한국어/영어). raid(true/false) = 레이드 안에서 하는 퀘스트인지 직접 지정 (tarkov.dev에 있는 퀘스트에도 쓸 수 있음). 영어 화면용(선택): name_en, objective_en, prep[].text_en (objectives 는 original 이 영어 문장). 필드별 우선순위: game > dev > SPT > wiki > blog > unknown. checked = 마지막 확인 날짜(YYYY-MM-DD). modes = 이 보정을 쓰는 게임 모드 목록(pve·pvp·season), 없으면 모든 모드(위키는 PvP 기준이고 모드마다 다른 것만 따로 적음). 모드마다 다른 퀘스트(예: PvE 에만 있는 프레스티지 퀘스트 번호)만 적는다. BTR 정류장 보완값은 btr_stops에 기록한다.",
+  "mob_names": {
+    "_note": "dev가 내부 id를 그대로 반환할 때만 쓰는 이름. dev 번역이 생기면 그 값을 우선한다.",
+    "bossPovadyr": {
+      "name": "Povodyr",
+      "from": "wiki",
+      "link": "https://escapefromtarkov.fandom.com/wiki/Povodyr",
+      "checked": "2026-12-27"
+    }
+  },
+  "extract_names": {
+    "_note": "1.4 패치 전 dev 이름(4188bb6 저장 기록). 사용자 결정으로 PvE·PvP에만 적용하며 게임 안 이름은 미확인. 같은 맵·id의 현재 영어 이름이 dev_name과 일치할 때만 사용한다. 시즌은 dev 그대로.",
+    "customs": {
+      "ex_customs_pmc_crossroads": {
+        "name": "Crossroads",
+        "dev_name": "UN Checkpoint",
+        "modes": ["pve", "pvp"],
+        "from": "tarkov.dev-pre-1.4",
+        "link": "https://github.com/QuinniLab/RaidBriefer/commit/4188bb6",
+        "checked": "2026-12-27"
+      }
+    },
+    "lighthouse": {
+      "Nothern_Checkpoint": {
+        "name": "Northern Checkpoint",
+        "dev_name": "UN Checkpoint North",
+        "modes": ["pve", "pvp"],
+        "from": "tarkov.dev-pre-1.4",
+        "link": "https://github.com/QuinniLab/RaidBriefer/commit/4188bb6",
+        "checked": "2026-12-27"
+      }
+    },
+    "shoreline": {
+      "Road to Customs": {
+        "name": "Road to Customs",
+        "dev_name": "UN Checkpoint",
+        "modes": ["pve", "pvp"],
+        "from": "tarkov.dev-pre-1.4",
+        "link": "https://github.com/QuinniLab/RaidBriefer/commit/4188bb6",
+        "checked": "2026-12-27"
+      }
+    },
+    "interchange": {
+      "ex_interchange_pmc_emercom": {
+        "name": "Emercom Checkpoint",
+        "dev_name": "UN Checkpoint",
+        "modes": ["pve", "pvp"],
+        "from": "tarkov.dev-pre-1.4",
+        "link": "https://github.com/QuinniLab/RaidBriefer/commit/4188bb6",
+        "checked": "2026-12-27"
+      }
+    },
+    "streets-of-tarkov": {
+      "E7": {
+        "name": "Expo Checkpoint",
+        "dev_name": "UN Expo Checkpoint",
+        "modes": ["pve", "pvp"],
+        "from": "tarkov.dev-pre-1.4",
+        "link": "https://github.com/QuinniLab/RaidBriefer/commit/4188bb6",
+        "checked": "2026-12-27"
+      }
+    }
+  },
   "quests": {
+    "6afff81825e7cd0e1237ebe4": {
+        "name": "The Guiding Hand - Master of The Dark",
+        "name_en": "The Guiding Hand - Master of The Dark",
+        "trader": "예거",
+        "maps": [
+            "woods",
+            "interchange",
+            "lighthouse",
+            "customs"
+        ],
+        "objectives": [
+            {
+                "text": "삼림(Woods)에서 22:00~06:00 사이에 아무 대상이나 3명 사살하기",
+                "original": "Eliminate 3 any target during 22:00 to 06:00 on Woods"
+            },
+            {
+                "text": "인터체인지(Interchange)에서 22:00~06:00 사이에 아무 대상이나 3명 사살하기",
+                "original": "Eliminate 3 any target during 22:00 to 06:00 on Interchange"
+            },
+            {
+                "text": "등대(Lighthouse)에서 22:00~06:00 사이에 아무 대상이나 3명 사살하기",
+                "original": "Eliminate 3 any target during 22:00 to 06:00 on Lighthouse"
+            },
+            {
+                "text": "세관(Customs)에서 22:00~06:00 사이에 아무 대상이나 3명 사살하기",
+                "original": "Eliminate 3 any target during 22:00 to 06:00 on Customs"
+            }
+        ],
+        "link": "https://escapefromtarkov.fandom.com/wiki/The_Guiding_Hand_-_Master_of_The_Dark",
+        "from": "wiki",
+        "checked": "2026-12-27"
+    },
+    "6afff81825e7cd0e1237ebe3": {
+        "name": "The Guiding Hand - Blind Ones",
+        "name_en": "The Guiding Hand - Blind Ones",
+        "trader": "예거",
+        "maps": [
+            "woods",
+            "lighthouse",
+            "reserve"
+        ],
+        "objectives": [
+            {
+                "text": "삼림(Woods), 등대(Lighthouse), 리저브(Reserve) 중에서 죽지 않고 PMC 2명 사살하기",
+                "original": "Eliminate 2 PMC operatives without dying on Woods, Lighthouse, or Reserve"
+            }
+        ],
+        "link": "https://escapefromtarkov.fandom.com/wiki/The_Guiding_Hand_-_Blind_Ones",
+        "from": "wiki",
+        "checked": "2026-12-27"
+    },
+    "6afff81825e7cd0e1237ebbb": {
+        "name": "The Guiding Hand - Trails",
+        "name_en": "The Guiding Hand - Trails",
+        "trader": "예거",
+        "maps": [
+            "lighthouse",
+            "woods",
+            "customs"
+        ],
+        "objectives": [
+            {
+                "text": "등대(Lighthouse)와 해안선(Shoreline) 사이 트랜짓 구역에서 Povodoyr의 흔적 찾기",
+                "original": "Find traces of Povodoyr at the transition areas between Lighthouse and Shoreline"
+            },
+            {
+                "text": "등대(Lighthouse)와 삼림(Woods) 사이 트랜짓 구역에서 Povodoyr의 흔적 찾기",
+                "original": "Find traces of Povodoyr at the transition areas between Lighthouse and Woods"
+            },
+            {
+                "text": "세관(Customs)과 리저브(Reserve) 사이 트랜짓 구역에서 Povodoyr의 흔적 찾기",
+                "original": "Find traces of Povodoyr at the transition areas between Customs and Reserve"
+            }
+        ],
+        "link": "https://escapefromtarkov.fandom.com/wiki/The_Guiding_Hand_-_Trails",
+        "from": "wiki",
+        "checked": "2026-12-27"
+    },
+    "6afff81825e7cd0e1237ebb5": {
+        "name": "The Guiding Hand - Failed Retreat",
+        "name_en": "The Guiding Hand - Failed Retreat",
+        "trader": "예거",
+        "maps": [
+            "reserve"
+        ],
+        "objectives": [
+            {
+                "text": "리저브(Reserve)에서 삼림(Woods)행 트랜짓 구역 조사하기",
+                "original": "Investigate the Woods transit area on Reserve"
+            },
+            {
+                "text": "리저브(Reserve)의 첫 번째 경비 막사 조사하기",
+                "original": "Investigate the first guard barracks on Reserve"
+            },
+            {
+                "text": "리저브(Reserve)의 두 번째 경비 막사 조사하기",
+                "original": "Investigate the second guard barracks on Reserve"
+            }
+        ],
+        "link": "https://escapefromtarkov.fandom.com/wiki/The_Guiding_Hand_-_Failed_Retreat",
+        "from": "wiki",
+        "checked": "2026-12-27"
+    },
+    "6b23950e626dbe7e720e00a7": {
+        "name": "Christmas Dinner",
+        "name_en": "Christmas Dinner",
+        "trader": "프라퍼",
+        "objectives": [
+            {
+                "text": "레이드에서 발견한 [Salty Dog beef sausage] 5개 건네주기",
+                "original": "Hand over the 5 found in raid Salty Dog beef sausage"
+            },
+            {
+                "text": "레이드에서 발견한 [녹색 완두콩 통조림] 5개 건네주기",
+                "original": "Hand over the 5 found in raid Can of green peas"
+            },
+            {
+                "text": "레이드에서 발견한 [DevilDog 마요네즈] 5개 건네주기",
+                "original": "Hand over the 5 found in raid Jar of DevilDog mayo"
+            },
+            {
+                "text": "레이드에서 발견한 [타르코프스카야 보드카] 건네주기",
+                "original": "Hand over the found in raid Bottle of Tarkovskaya vodka"
+            },
+            {
+                "text": "레이드에서 발견한 [댄 잭키엘 위스키] 건네주기",
+                "original": "Hand over the found in raid Bottle of Dan Jackiel whiskey"
+            },
+            {
+                "text": "레이드에서 발견한 [Jar of pickles] 3개 건네주기",
+                "original": "Hand over the 3 found in raid Jar of pickles"
+            }
+        ],
+        "link": "https://escapefromtarkov.fandom.com/wiki/Christmas_Dinner_(2026)",
+        "from": "wiki",
+        "checked": "2026-12-27"
+    },
+    "6afff81825e7cd0e1237ed7f": {
+        "name": "이 바닥에서 아무도 못 빠져나간다",
+        "name_en": "No One Walks Away from This Business",
+        "trader": "래그맨",
+        "maps": [
+            "customs",
+            "shoreline"
+        ],
+        "objectives": [
+            {
+                "text": "세관(Customs)의 Trailer Park 탈출지점에 MS2000 마커 부착하기",
+                "original": "Mark the Trailer Park extract on Customs with an MS2000 Marker"
+            },
+            {
+                "text": "해안선(Shoreline)의 Road to Customs 탈출지점에 MS2000 마커 부착하기",
+                "original": "Mark the Road to Customs extract on Shoreline with an MS2000 Marker"
+            },
+            {
+                "text": "GPS 추적기가 달린 래그맨의 케이스 획득하기",
+                "original": "Obtain Ragman's case with the GPS tracker"
+            },
+            {
+                "text": "케이스 건네주기",
+                "original": "Hand over the case"
+            },
+            {
+                "text": "해안선(Shoreline)의 별장 마을과 헬스 리조트에서 스캐브 사살하기 (10명)",
+                "original": "Eliminate 10 Scavs at the cottages and the Health Resort on Shoreline"
+            }
+        ],
+        "from": "game",
+        "checked": "2026-12-28"
+    },
     "64f5deac39e45b527a7c4232": {
       "objective_patch": {
         "64f5deac39e45b527a7c4235": {
