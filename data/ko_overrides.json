@@ -1907,5 +1907,73 @@
   "6a7644f49281c8eb4d773659": {
     "en": "Locate and mark the Rogue stash at the grotto with an MS2000 Marker on Lighthouse",
     "ko": "등대(Lighthouse)의 동굴에서 로그 은닉처를 찾아 [MS2000 마커] 설치하기"
+  },
+  "6397ae672e519e69d2139b28": {
+    "en": "Eliminate Glukhar's guards",
+    "ko": "글루하(Glukhar)의 경호원 사살하기"
+  },
+  "639a169e6cd47c525121a116": {
+    "en": "Reach the required Bolt-action Rifles skill level",
+    "ko": "볼트액션 소총(Bolt-action Rifles) 스킬 필요 레벨 달성하기"
+  },
+  "626171a0f7308432be1d44cd": {
+    "en": "Eliminate Raiders on Reserve",
+    "ko": "리저브(Reserve)에서 레이더 사살하기"
+  },
+  "63caa0367b2aee263d0f018c": {
+    "en": "Place a WI-FI Camera at the police truck in the western part of the water treatment plant on Lighthouse",
+    "ko": "등대(Lighthouse) 정수장 서쪽에 있는 경찰 트럭에 [WI-FI 카메라] 설치하기"
+  },
+  "63ca9ffa9ca47f0e03035bab": {
+    "en": "Place a WI-FI Camera at the yellow bus on the southern bridge approaching the water treatment plant on Lighthouse",
+    "ko": "등대(Lighthouse) 정수장으로 가는 남쪽 다리의 노란 버스에 [WI-FI 카메라] 설치하기"
+  },
+  "63caa01f36708dc7f80c138b": {
+    "en": "Place a WI-FI Camera at the yellow bulldozer in the south-eastern part of the water treatment plant on Lighthouse",
+    "ko": "등대(Lighthouse) 정수장 남동쪽에 있는 노란 불도저에 [WI-FI 카메라] 설치하기"
+  },
+  "63caa0439ca47f0e03035bac": {
+    "en": "Place a WI-FI Camera at the army truck near the industrial zone in the northern part of the water treatment plant on Lighthouse",
+    "ko": "등대(Lighthouse) 정수장 북쪽 산업 구역 근처의 군용 트럭에 [WI-FI 카메라] 설치하기"
+  },
+  "626676e1c48e6c62a440faba": {
+    "en": "Hand over the found in raid Secure Flash drives",
+    "ko": "레이드에서 발견한 [보안 USB 플래시 드라이브] 건네주기"
+  },
+  "62692a8a161ea75b3470d90e": {
+    "en": "Place a WI-FI Camera inside the quarantine zone in The Lab",
+    "ko": "연구소(The Lab)의 격리 구역 안에 [WI-FI 카메라] 설치하기"
+  },
+  "6391d9c5f8e5dd32bf4e3ab4": {
+    "en": "Obtain the V3 Flash drive on Lighthouse",
+    "ko": "등대(Lighthouse)에서 V3 USB 획득하기"
+  },
+  "6391dc3e744e45201147080b": {
+    "en": "Reflash the Radio transmitter",
+    "ko": "무전 송신기 리프로그래밍하기"
+  },
+  "6391dc554ed9512be67647e1": {
+    "en": "Hand over the flash drive",
+    "ko": "USB 건네주기"
+  },
+  "63ab7189b4313a7bac606706": {
+    "en": "Visit the Lighthouse building",
+    "ko": "등대 건물 방문하기"
+  },
+  "6391d9ba4b15ca31f76bc325": {
+    "en": "Obtain the V3 Flash drive on Lighthouse",
+    "ko": "등대(Lighthouse)에서 V3 USB 획득하기"
+  },
+  "6391d9e7ee79ee703e3012e5": {
+    "en": "Reflash the Radio transmitter",
+    "ko": "무전 송신기 리프로그래밍하기"
+  },
+  "6391d9fd8ba6894d155e77db": {
+    "en": "Hand over the flash drive",
+    "ko": "USB 건네주기"
+  },
+  "63ab6a89e842787ad2135719": {
+    "en": "Visit the Lighthouse building",
+    "ko": "등대 건물 방문하기"
   }
 }
