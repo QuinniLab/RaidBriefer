@@ -432,5 +432,20 @@
       "Moving a map pin now updates its correction note and saved format consistently",
       "Boreas evacuation costs 2,400 Euros; The Ticket now includes reaching Mechanic Loyalty Level 2"
     ]
+  },
+  "2.1.2": {
+    "date": "2026-12-30",
+    "ko": [
+      "1.4 패치 탈출구: 시즌은 UN 이름, PvE·PvP는 게임 모드에 맞는 이름으로 보이고 차량 탈출 핀이 겹치지 않아요",
+      "새 보스 Povodyr 이름과 새 맵 End of the Line 색을 넣었어요",
+      "tarkov.dev에 아직 없는 PvE 새 퀘스트를 임시로 보여 주고, 새 목표를 한국어로 옮겼어요",
+      "큰 빈 화면의 퀴니를 가운데에 놓았어요"
+    ],
+    "en": [
+      "Patch 1.4 extracts: names follow your game mode (UN names in Season) and vehicle extract pins no longer overlap",
+      "Added the Povodyr boss name and a color for the End of the Line map",
+      "New PvE quests missing from tarkov.dev now show with temporary entries, and new objectives are translated to Korean",
+      "Quinni is now centered on large empty screens"
+    ]
   }
 }
