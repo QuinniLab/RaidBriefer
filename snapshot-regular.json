@@ -7203,8 +7203,8 @@
     "c84728ed34"
    ],
    "loot": [
-    0,
-    "97d170e155"
+    498,
+    "24c5153666"
    ],
    "mobs": [
     "bossBully",
@@ -7377,8 +7377,8 @@
     "c728de05ab"
    ],
    "loot": [
-    0,
-    "97d170e155"
+    198,
+    "d47a409e76"
    ],
    "mobs": [
     "bossTagilla",
@@ -7448,8 +7448,8 @@
     "ac329c3a9a"
    ],
    "loot": [
-    0,
-    "97d170e155"
+    266,
+    "3f79637720"
    ],
    "mobs": [],
    "name": "Ground Zero",
@@ -7501,8 +7501,8 @@
     "c24491e669"
    ],
    "loot": [
-    0,
-    "97d170e155"
+    309,
+    "51680f8491"
    ],
    "mobs": [
     "gifter",
@@ -7540,8 +7540,8 @@
     "97d170e155"
    ],
    "loot": [
-    0,
-    "97d170e155"
+    3,
+    "7632ca872a"
    ],
    "mobs": [],
    "name": "Ground Zero Tutorial",
@@ -7572,8 +7572,8 @@
     "8aa553277d"
    ],
    "loot": [
-    0,
-    "97d170e155"
+    201,
+    "275edc79ba"
    ],
    "mobs": [
     "ExUsec",
@@ -7680,8 +7680,8 @@
     "f06f6b764b"
    ],
    "loot": [
-    0,
-    "97d170e155"
+    862,
+    "0586a1ec1f"
    ],
    "mobs": [
     "bossKilla",
@@ -7773,8 +7773,8 @@
     "4f64cc1487"
    ],
    "loot": [
-    0,
-    "97d170e155"
+    1110,
+    "fbf3b750df"
    ],
    "mobs": [
     "bossKnight",
@@ -7857,8 +7857,8 @@
     "efe125caa0"
    ],
    "loot": [
-    0,
-    "97d170e155"
+    200,
+    "317943b148"
    ],
    "mobs": [
     "bossTagilla",
@@ -7931,8 +7931,8 @@
     "d1eec7d569"
    ],
    "loot": [
-    0,
-    "97d170e155"
+    863,
+    "bb0cea624a"
    ],
    "mobs": [
     "PmcBot",
@@ -8040,8 +8040,8 @@
     "20c271a8a4"
    ],
    "loot": [
-    0,
-    "97d170e155"
+    682,
+    "f84c88b8ff"
    ],
    "mobs": [
     "Sentry",
@@ -8178,8 +8178,8 @@
     "60900740e8"
    ],
    "loot": [
-    0,
-    "97d170e155"
+    1518,
+    "b309d66c33"
    ],
    "mobs": [
     "bossBoar",
@@ -8306,8 +8306,8 @@
     "bfd43eaf95"
    ],
    "loot": [
-    0,
-    "97d170e155"
+    20,
+    "519998c937"
    ],
    "mobs": [
     "blackDivision",
@@ -8417,8 +8417,8 @@
     "05d52dcf87"
    ],
    "loot": [
-    0,
-    "97d170e155"
+    472,
+    "032ed3d68d"
    ],
    "mobs": [
     "PmcBot"
@@ -8470,8 +8470,8 @@
     "97d170e155"
    ],
    "loot": [
-    0,
-    "97d170e155"
+    451,
+    "3811d963ff"
    ],
    "mobs": [
     "PmcBot",
@@ -8527,8 +8527,8 @@
     "1c15e6a727"
    ],
    "loot": [
-    0,
-    "97d170e155"
+    170,
+    "f23ba33dc1"
    ],
    "mobs": [
     "bossTagillaAgro"
@@ -8611,8 +8611,8 @@
     "423f6bd399"
    ],
    "loot": [
-    0,
-    "97d170e155"
+    385,
+    "a21c29ffb6"
    ],
    "mobs": [
     "bossKnight",
@@ -8899,7 +8899,7 @@
       "customs"
      ],
      "optional": false,
-     "pos": "e8a9b4984d",
+     "pos": "f52764355f",
      "spots": 1,
      "text": "Locate and obtain Secure Folder 0031 in one of the bunkhouses on Customs",
      "type": "findQuestItem"
@@ -10195,7 +10195,7 @@
       "customs"
      ],
      "optional": false,
-     "pos": "845c5d480c",
+     "pos": "8e32e9ec7e",
      "spots": 1,
      "text": "Locate and obtain any information about the deputy chief’s past life on Customs",
      "type": "findQuestItem"
@@ -10387,7 +10387,7 @@
       "night-factory"
      ],
      "optional": false,
-     "pos": "64016c395c",
+     "pos": "073fb43fb5",
      "spots": 2,
      "text": "Locate and obtain the chemical syringe on Factory",
      "type": "findQuestItem"
@@ -13506,7 +13506,7 @@
       "customs"
      ],
      "optional": false,
-     "pos": "280e22e604",
+     "pos": "3c969ae475",
      "spots": 1,
      "text": "Obtain the package of graphics cards",
      "type": "findQuestItem"
@@ -15922,11 +15922,13 @@
      ],
      "ko": false,
      "maps": [
+      "factory",
+      "night-factory",
       "shoreline"
      ],
      "optional": false,
-     "pos": "33f09fab25",
-     "spots": 1,
+     "pos": "7b213c0dd5",
+     "spots": 3,
      "text": "Locate and obtain the chemical container on Factory",
      "type": "findQuestItem"
     },
@@ -16105,10 +16107,12 @@
      ],
      "keys": [],
      "ko": false,
-     "maps": [],
+     "maps": [
+      "customs"
+     ],
      "optional": false,
-     "pos": "97d170e155",
-     "spots": 0,
+     "pos": "c70e57343b",
+     "spots": 1,
      "text": "Locate and obtain the chemical vial on Customs",
      "type": "findQuestItem"
     },
@@ -22139,11 +22143,12 @@
      ],
      "ko": true,
      "maps": [
-      "the-lab"
+      "the-lab",
+      "the-lab-dark"
      ],
      "optional": false,
-     "pos": "db1cdb30da",
-     "spots": 1,
+     "pos": "deb8517452",
+     "spots": 2,
      "text": "Locate and obtain any information about Sanitar's work",
      "type": "findQuestItem"
     },
@@ -26013,8 +26018,8 @@
       "streets-of-tarkov"
      ],
      "optional": false,
-     "pos": "97d170e155",
-     "spots": 0,
+     "pos": "a81eee2b37",
+     "spots": 1,
      "text": "Obtain the financial records on Streets of Tarkov",
      "type": "findQuestItem"
     },
@@ -26069,8 +26074,8 @@
       "streets-of-tarkov"
      ],
      "optional": false,
-     "pos": "97d170e155",
-     "spots": 0,
+     "pos": "44f098ccb4",
+     "spots": 1,
      "text": "Obtain the digital storage device from the car dealership manager's office on Streets of Tarkov",
      "type": "findQuestItem"
     },
@@ -26117,8 +26122,8 @@
       "streets-of-tarkov"
      ],
      "optional": false,
-     "pos": "97d170e155",
-     "spots": 0,
+     "pos": "5b9c9cf990",
+     "spots": 1,
      "text": "Locate and obtain the registered mail on Streets of Tarkov",
      "type": "findQuestItem"
     },
@@ -26286,8 +26291,8 @@
       "streets-of-tarkov"
      ],
      "optional": false,
-     "pos": "97d170e155",
-     "spots": 0,
+     "pos": "eeb6997570",
+     "spots": 1,
      "text": "Locate and obtain the engraved guitar pick",
      "type": "findQuestItem"
     },
@@ -26472,8 +26477,8 @@
       "streets-of-tarkov"
      ],
      "optional": false,
-     "pos": "97d170e155",
-     "spots": 0,
+     "pos": "205776530b",
+     "spots": 1,
      "text": "Obtain the journal containing resident details on Streets of Tarkov",
      "type": "findQuestItem"
     },
@@ -26539,8 +26544,8 @@
       "streets-of-tarkov"
      ],
      "optional": false,
-     "pos": "97d170e155",
-     "spots": 0,
+     "pos": "2fffca1247",
+     "spots": 1,
      "text": "Obtain the container with drug samples",
      "type": "findQuestItem"
     },
@@ -26608,8 +26613,8 @@
       "streets-of-tarkov"
      ],
      "optional": false,
-     "pos": "97d170e155",
-     "spots": 0,
+     "pos": "91d4c7847b",
+     "spots": 1,
      "text": "Obtain the data on vehicle movement at the Concordia residential complex parking lot on Streets of Tarkov",
      "type": "findQuestItem"
     },
@@ -26920,8 +26925,8 @@
       "streets-of-tarkov"
      ],
      "optional": false,
-     "pos": "97d170e155",
-     "spots": 0,
+     "pos": "c34512068a",
+     "spots": 1,
      "text": "Obtain the observation results",
      "type": "findQuestItem"
     },
@@ -27287,8 +27292,8 @@
       "streets-of-tarkov"
      ],
      "optional": false,
-     "pos": "97d170e155",
-     "spots": 0,
+     "pos": "a58a315af6",
+     "spots": 1,
      "text": "Obtain the informant's journal",
      "type": "findQuestItem"
     },
@@ -27358,7 +27363,7 @@
       "lighthouse"
      ],
      "optional": false,
-     "pos": "d8bb4e6929",
+     "pos": "e0112e32c0",
      "spots": 1,
      "text": "Obtain the forged intelligence at the Rogue base on Lighthouse",
      "type": "findQuestItem"
@@ -27764,11 +27769,12 @@
      "keys": [],
      "ko": true,
      "maps": [
-      "the-lab"
+      "the-lab",
+      "the-lab-dark"
      ],
      "optional": false,
-     "pos": "9d2ff96e28",
-     "spots": 1,
+     "pos": "e6c8554298",
+     "spots": 2,
      "text": "Obtain the secured tape inside the manager's office in The Lab",
      "type": "findQuestItem"
     },
@@ -29279,8 +29285,8 @@
       "streets-of-tarkov"
      ],
      "optional": false,
-     "pos": "97d170e155",
-     "spots": 0,
+     "pos": "535158cec3",
+     "spots": 1,
      "text": "Locate and obtain the ambulance paramedic's smartphone on Streets of Tarkov",
      "type": "findQuestItem"
     },
@@ -29378,8 +29384,8 @@
       "streets-of-tarkov"
      ],
      "optional": false,
-     "pos": "97d170e155",
-     "spots": 0,
+     "pos": "65316a42c2",
+     "spots": 1,
      "text": "Obtain any information on the fate of Prapor's friend",
      "type": "findQuestItem"
     },
@@ -29467,8 +29473,8 @@
       "streets-of-tarkov"
      ],
      "optional": false,
-     "pos": "97d170e155",
-     "spots": 0,
+     "pos": "b8d006c3ec",
+     "spots": 1,
      "text": "Locate and obtain information on culinary secrets at the Beluga restaurant on Streets of Tarkov",
      "type": "findQuestItem"
     },
@@ -29521,8 +29527,8 @@
       "streets-of-tarkov"
      ],
      "optional": false,
-     "pos": "97d170e155",
-     "spots": 0,
+     "pos": "8b3a5cd276",
+     "spots": 1,
      "text": "Locate and obtain the red vial at the TerraGroup office on Streets of Tarkov",
      "type": "findQuestItem"
     },
@@ -30219,8 +30225,8 @@
       "ground-zero-21"
      ],
      "optional": false,
-     "pos": "b3a5bae0d7",
-     "spots": 1,
+     "pos": "6721eba22d",
+     "spots": 2,
      "text": "Locate and obtain the wine bottle in the store",
      "type": "findQuestItem"
     },
@@ -30352,8 +30358,8 @@
       "ground-zero-21"
      ],
      "optional": false,
-     "pos": "5194f2775d",
-     "spots": 1,
+     "pos": "7559dd85b1",
+     "spots": 2,
      "text": "Locate and obtain the scientist's hard drive",
      "type": "findQuestItem"
     },
@@ -30614,8 +30620,8 @@
       "streets-of-tarkov"
      ],
      "optional": false,
-     "pos": "97d170e155",
-     "spots": 0,
+     "pos": "dc08c835eb",
+     "spots": 1,
      "text": "Locate and obtain the Tarkov real estate transactions document",
      "type": "findQuestItem"
     },
@@ -32084,7 +32090,7 @@
       "shoreline"
      ],
      "optional": false,
-     "pos": "f3e4707be1",
+     "pos": "f56ee7c2be",
      "spots": 1,
      "text": "Obtain the information in Thirsty's hideout",
      "type": "findQuestItem"
@@ -33231,11 +33237,12 @@
      "keys": [],
      "ko": false,
      "maps": [
-      "the-lab"
+      "the-lab",
+      "the-lab-dark"
      ],
      "optional": false,
-     "pos": "242f4f9624",
-     "spots": 1,
+     "pos": "fa445d0c78",
+     "spots": 2,
      "text": "Locate and obtain the special version of the LEDX Skin Transilluminator in The Lab",
      "type": "findQuestItem"
     },
@@ -33349,7 +33356,7 @@
       "interchange"
      ],
      "optional": false,
-     "pos": "f712d5882f",
+     "pos": "f405822f72",
      "spots": 1,
      "text": "Locate and obtain the special edition of the gaming magazine on Interchange",
      "type": "findQuestItem"
@@ -33470,7 +33477,7 @@
       "shoreline"
      ],
      "optional": false,
-     "pos": "ecfa46f2ea",
+     "pos": "63b2b5177e",
      "spots": 1,
      "text": "Locate and obtain the hard drive at the old house on Shoreline",
      "type": "findQuestItem"
@@ -33809,8 +33816,8 @@
       "streets-of-tarkov"
      ],
      "optional": false,
-     "pos": "97d170e155",
-     "spots": 0,
+     "pos": "90efd7369a",
+     "spots": 1,
      "text": "Locate and obtain the souvenir key to the city on Streets of Tarkov",
      "type": "findQuestItem"
     },
@@ -33889,7 +33896,7 @@
       "night-factory"
      ],
      "optional": false,
-     "pos": "45dc2d1c51",
+     "pos": "d7015fd2ce",
      "spots": 2,
      "text": "Locate and obtain the lab journal on Factory",
      "type": "findQuestItem"
@@ -34242,7 +34249,7 @@
       "night-factory"
      ],
      "optional": false,
-     "pos": "291c8f28b1",
+     "pos": "334001e223",
      "spots": 2,
      "text": "Locate and obtain the chemical container at the TerraGroup warehouse on Factory",
      "type": "findQuestItem"
@@ -34549,7 +34556,7 @@
       "customs"
      ],
      "optional": false,
-     "pos": "6f19cef027",
+     "pos": "b1b7e75248",
      "spots": 1,
      "text": "Locate and obtain the precision tools package in the med lab on Customs",
      "type": "findQuestItem"
@@ -35811,7 +35818,7 @@
       "reserve"
      ],
      "optional": false,
-     "pos": "df721aff50",
+     "pos": "6c351d52a1",
      "spots": 1,
      "text": "Locate and obtain the electronic jammer at the electromechanical warehouse on Reserve",
      "type": "findQuestItem"
@@ -46185,7 +46192,7 @@
       "shoreline"
      ],
      "optional": false,
-     "pos": "d7feac0359",
+     "pos": "24255ade1e",
      "spots": 1,
      "text": "Locate and obtain Prapor's cargo on Shoreline",
      "type": "findQuestItem"
@@ -46614,7 +46621,7 @@
       "woods"
      ],
      "optional": false,
-     "pos": "ca37562a19",
+     "pos": "5050d78185",
      "spots": 1,
      "text": "Locate the package in the specified spot on Woods",
      "type": "findQuestItem"
@@ -46735,7 +46742,7 @@
       "customs"
      ],
      "optional": false,
-     "pos": "1e9a0123f1",
+     "pos": "06ffdb4f5b",
      "spots": 1,
      "text": "Locate and obtain the incriminating letter on Customs",
      "type": "findQuestItem"
@@ -46940,7 +46947,7 @@
       "customs"
      ],
      "optional": false,
-     "pos": "1e9a0123f1",
+     "pos": "06ffdb4f5b",
      "spots": 1,
      "text": "Locate and obtain the incriminating letter on Customs",
      "type": "findQuestItem"
@@ -47207,7 +47214,7 @@
       "reserve"
      ],
      "optional": false,
-     "pos": "cb09155c15",
+     "pos": "4ed67cacfc",
      "spots": 1,
      "text": "Locate and obtain Lightkeeper's cargo crate on the roof of the military hospital on Reserve",
      "type": "findQuestItem"
@@ -50902,7 +50909,7 @@
       "woods"
      ],
      "optional": false,
-     "pos": "cbee408969",
+     "pos": "3a023557a0",
      "spots": 1,
      "text": "Locate and obtain the package with RPG ammo on Woods",
      "type": "findQuestItem"
@@ -51050,7 +51057,7 @@
       "woods"
      ],
      "optional": false,
-     "pos": "44223b573f",
+     "pos": "023cdba84a",
      "spots": 1,
      "text": "Locate and obtain Prapor's package on Woods",
      "type": "findQuestItem"
@@ -51267,7 +51274,7 @@
       "customs"
      ],
      "optional": false,
-     "pos": "22ace6b703",
+     "pos": "35a8395c7a",
      "spots": 1,
      "text": "Locate and obtain the TerraGroup shipment lists on Customs",
      "type": "findQuestItem"
@@ -51315,7 +51322,7 @@
       "customs"
      ],
      "optional": false,
-     "pos": "930aa4e1b3",
+     "pos": "a14e780689",
      "spots": 1,
      "text": "Locate and obtain the delivery crew's shipment notes on Customs",
      "type": "findQuestItem"
@@ -51463,7 +51470,7 @@
       "customs"
      ],
      "optional": false,
-     "pos": "282038f807",
+     "pos": "ed19e976b8",
      "spots": 1,
      "text": "Locate and obtain the customized tool set at the garage complex on Customs",
      "type": "findQuestItem"
@@ -51834,7 +51841,7 @@
       "customs"
      ],
      "optional": false,
-     "pos": "cdba8017e6",
+     "pos": "8ff8b6ccef",
      "spots": 1,
      "text": "Locate and obtain Skier's wallet on Customs",
      "type": "findQuestItem"
@@ -52302,8 +52309,8 @@
       "ground-zero-21"
      ],
      "optional": false,
-     "pos": "7b02191ca9",
-     "spots": 1,
+     "pos": "365911c501",
+     "spots": 2,
      "text": "Locate and obtain the manager's diary",
      "type": "findQuestItem"
     },
@@ -52529,11 +52536,12 @@
      "keys": [],
      "ko": false,
      "maps": [
+      "ground-zero",
       "ground-zero-21"
      ],
      "optional": false,
-     "pos": "cc444d18d4",
-     "spots": 1,
+     "pos": "77c5c6433b",
+     "spots": 2,
      "text": "Locate and obtain the chemical container on Ground Zero",
      "type": "findQuestItem"
     },
@@ -52792,7 +52800,7 @@
       "the-labyrinth"
      ],
      "optional": false,
-     "pos": "fa46a1eb60",
+     "pos": "a26d7ee159",
      "spots": 1,
      "text": "Locate and obtain the special storage module inside The Labyrinth",
      "type": "findQuestItem"
@@ -52883,7 +52891,7 @@
       "the-labyrinth"
      ],
      "optional": false,
-     "pos": "bb640f076a",
+     "pos": "fef8bc68ab",
      "spots": 1,
      "text": "Locate and obtain any evidence of torture",
      "type": "findQuestItem"
@@ -53714,7 +53722,7 @@
       "reserve"
      ],
      "optional": false,
-     "pos": "27706195d7",
+     "pos": "a0e2cddd8e",
      "spots": 1,
      "text": "Locate and obtain the AK-50 barrel on Reserve",
      "type": "findQuestItem"
@@ -53956,7 +53964,7 @@
       "woods"
      ],
      "optional": true,
-     "pos": "687d2501a1",
+     "pos": "120a0d66be",
      "spots": 1,
      "text": "Locate and obtain the AK-50 handguard at the old sawmill on Woods",
      "type": "findQuestItem"
@@ -55071,8 +55079,8 @@
       "icebreaker"
      ],
      "optional": false,
-     "pos": "97d170e155",
-     "spots": 0,
+     "pos": "19f789e0b7",
+     "spots": 1,
      "text": "Locate and obtain the nuclear power unit control log on Icebreaker",
      "type": "findQuestItem"
     },
@@ -55930,8 +55938,8 @@
       "lighthouse"
      ],
      "optional": false,
-     "pos": "97d170e155",
-     "spots": 0,
+     "pos": "99b1a57e72",
+     "spots": 1,
      "text": "Locate and obtain the cargo package at the Rogue chalets on Lighthouse",
      "type": "findQuestItem"
     },
@@ -56092,10 +56100,12 @@
      ],
      "keys": [],
      "ko": true,
-     "maps": [],
+     "maps": [
+      "woods"
+     ],
      "optional": false,
-     "pos": "97d170e155",
-     "spots": 0,
+     "pos": "b19af9dbd8",
+     "spots": 1,
      "text": "Locate and obtain the first smuggler case in the ZB-014 bunker on Woods",
      "type": "findQuestItem"
     },
@@ -56109,10 +56119,12 @@
      ],
      "keys": [],
      "ko": true,
-     "maps": [],
+     "maps": [
+      "woods"
+     ],
      "optional": false,
-     "pos": "97d170e155",
-     "spots": 0,
+     "pos": "927f66b1ca",
+     "spots": 1,
      "text": "Locate and obtain the second smuggler case behind the shack at the USEC checkpoint on Woods",
      "type": "findQuestItem"
     },
