@@ -7041,6 +7041,8 @@
   "70726573657400000000001d": "Ops-Core FAST XP High Cut helmet (Black) RAC",
   "70726573657400000000001e": "Saiga-12K ver.10 12ga semi-automatic shotgun Type-340",
   "70726573657400000000001f": "RPK-16 5.45x39 light machine gun 6L26",
+  "707265736574000000000020": "Knight's Armament Company SR-25 7.62x51 marksman rifle PM II 1-8",
+  "707265736574000000000021": "Degtyarev RPDN 7.62x39 machine gun EKP-1S-03",
   "707265736574000000000022": "Knight's Armament Company SR-25 7.62x51 marksman rifle PM II 1-8",
   "707265736574000000000023": "HK MP5 9x19 submachine gun (Navy 3 Round Burst) PRO",
   "707265736574000000000024": "Degtyarev RPDN 7.62x39 machine gun EKP-1S-03",
@@ -7052,7 +7054,12 @@
   "70726573657400000000002a": "SWORD International Mk-18 .338 LM marksman rifle Zeus-Pro 640",
   "70726573657400000000002b": "Milkor M32A1 MSGL 40mm grenade launcher M2A1",
   "70726573657400000000002c": "Kalashnikov PKP 7.62x54R infantry machine gun PT-2",
+  "70726573657400000000002d": "SR-2M Veresk 9x21 submachine gun SV-1381",
+  "70726573657400000000002e": "Desert Tech MDR 5.56x45 assault rifle EXPS3-0",
+  "70726573657400000000002f": "MPS Auto Assault-12 Gen 2 12ga automatic shotgun T-1",
   "707265736574000000000030": "Ars Arma CPC MOD.1 plate carrier (A-TACS FG) Default",
+  "707265736574000000000031": "U.S. Ordnance M60E6 7.62x51 light machine gun (FDE) SpecterDR",
+  "707265736574000000000032": "SIG MCX-SPEAR 6.8x51 assault rifle SRO",
   "707265736574000000000036": "RPK-16 5.45x39 light machine gun Drum",
   "707265736574000000000037": "Desert Tech MDR 5.56x45 assault rifle ONE",
   "707265736574000000000038": "SR-3M 9x39 compact assault rifle FF3",
@@ -7196,8 +7203,8 @@
     "c84728ed34"
    ],
    "loot": [
-    357,
-    "49edff9821"
+    0,
+    "97d170e155"
    ],
    "mobs": [
     "bossBully",
@@ -7410,8 +7417,8 @@
     "c728de05ab"
    ],
    "loot": [
-    93,
-    "ae912c9c2a"
+    0,
+    "97d170e155"
    ],
    "mobs": [
     "bossTagilla",
@@ -7483,8 +7490,8 @@
     "ac329c3a9a"
    ],
    "loot": [
-    190,
-    "5c1f4028aa"
+    0,
+    "97d170e155"
    ],
    "mobs": [
     "pmcBEAR",
@@ -7539,8 +7546,8 @@
     "c24491e669"
    ],
    "loot": [
-    276,
-    "cad4ab8474"
+    0,
+    "97d170e155"
    ],
    "mobs": [
     "gifter",
@@ -7580,8 +7587,8 @@
     "97d170e155"
    ],
    "loot": [
-    3,
-    "7632ca872a"
+    0,
+    "97d170e155"
    ],
    "mobs": [],
    "name": "Ground Zero Tutorial",
@@ -7612,8 +7619,8 @@
     "8aa553277d"
    ],
    "loot": [
-    78,
-    "d757eb2834"
+    0,
+    "97d170e155"
    ],
    "mobs": [
     "ExUsec",
@@ -7720,8 +7727,8 @@
     "f06f6b764b"
    ],
    "loot": [
-    588,
-    "18a219abd7"
+    0,
+    "97d170e155"
    ],
    "mobs": [
     "bossKilla",
@@ -7833,8 +7840,8 @@
     "4f64cc1487"
    ],
    "loot": [
-    995,
-    "8f9c8031b5"
+    0,
+    "97d170e155"
    ],
    "mobs": [
     "bossKnight",
@@ -7927,8 +7934,8 @@
     "efe125caa0"
    ],
    "loot": [
-    110,
-    "c0faaccf5a"
+    0,
+    "97d170e155"
    ],
    "mobs": [
     "bossTagilla",
@@ -8003,8 +8010,8 @@
     "d1eec7d569"
    ],
    "loot": [
-    516,
-    "9755403dd3"
+    0,
+    "97d170e155"
    ],
    "mobs": [
     "PmcBot",
@@ -8123,8 +8130,8 @@
     "20c271a8a4"
    ],
    "loot": [
-    458,
-    "6979538442"
+    0,
+    "97d170e155"
    ],
    "mobs": [
     "Sentry",
@@ -8283,8 +8290,8 @@
     "60900740e8"
    ],
    "loot": [
-    1063,
-    "53545cbe15"
+    0,
+    "97d170e155"
    ],
    "mobs": [
     "bossBoar",
@@ -8407,8 +8414,8 @@
     "bfd43eaf95"
    ],
    "loot": [
-    15,
-    "5a5d88b5ad"
+    0,
+    "97d170e155"
    ],
    "mobs": [
     "blackDivision",
@@ -8518,8 +8525,8 @@
     "05d52dcf87"
    ],
    "loot": [
-    378,
-    "f6e4dfec7b"
+    0,
+    "97d170e155"
    ],
    "mobs": [
     "PmcBot",
@@ -8577,8 +8584,8 @@
     "97d170e155"
    ],
    "loot": [
-    397,
-    "b4eae96788"
+    0,
+    "97d170e155"
    ],
    "mobs": [
     "PmcBot",
@@ -8640,8 +8647,8 @@
     "1c15e6a727"
    ],
    "loot": [
-    169,
-    "8c163dbdaf"
+    0,
+    "97d170e155"
    ],
    "mobs": [
     "bossTagillaAgro",
@@ -8726,8 +8733,8 @@
     "423f6bd399"
    ],
    "loot": [
-    329,
-    "945483f2ad"
+    0,
+    "97d170e155"
    ],
    "mobs": [
     "bossKnight",
@@ -9148,7 +9155,7 @@
       "woods"
      ],
      "optional": true,
-     "pos": "9829c01eb7",
+     "pos": "419913c344",
      "spots": 1,
      "text": "Locate the locked bunker on Woods",
      "type": "visit"
@@ -10312,7 +10319,7 @@
       "customs"
      ],
      "optional": false,
-     "pos": "8e32e9ec7e",
+     "pos": "845c5d480c",
      "spots": 1,
      "text": "Locate and obtain any information about the deputy chief’s past life on Customs",
      "type": "findQuestItem"
@@ -10504,7 +10511,7 @@
       "night-factory"
      ],
      "optional": false,
-     "pos": "073fb43fb5",
+     "pos": "64016c395c",
      "spots": 2,
      "text": "Locate and obtain the chemical syringe on Factory",
      "type": "findQuestItem"
@@ -13606,7 +13613,7 @@
       "customs"
      ],
      "optional": false,
-     "pos": "439ea5bfd8",
+     "pos": "280e22e604",
      "spots": 1,
      "text": "Obtain the package of graphics cards",
      "type": "findQuestItem"
@@ -15727,7 +15734,7 @@
       "59e3639286f7741777737013"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [],
      "optional": false,
      "pos": "97d170e155",
@@ -15744,7 +15751,7 @@
       "573478bc24597738002c6175"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [],
      "optional": false,
      "pos": "97d170e155",
@@ -15761,7 +15768,7 @@
       "5bc9bc53d4351e00367fbcee"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [],
      "optional": false,
      "pos": "97d170e155",
@@ -15778,7 +15785,7 @@
       "59e3658a86f7741776641ac4"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [],
      "optional": false,
      "pos": "97d170e155",
@@ -15795,7 +15802,7 @@
       "62a09cfe4f842e1bd12da3e4"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [],
      "optional": false,
      "pos": "97d170e155",
@@ -15812,7 +15819,7 @@
       "59faf7ca86f7740dbe19f6c2"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [],
      "optional": false,
      "pos": "97d170e155",
@@ -16022,13 +16029,11 @@
      ],
      "ko": true,
      "maps": [
-      "factory",
-      "night-factory",
       "shoreline"
      ],
      "optional": false,
-     "pos": "7b213c0dd5",
-     "spots": 3,
+     "pos": "33f09fab25",
+     "spots": 1,
      "text": "Locate and obtain the chemical container on Factory",
      "type": "findQuestItem"
     },
@@ -16207,12 +16212,10 @@
      ],
      "keys": [],
      "ko": true,
-     "maps": [
-      "customs"
-     ],
+     "maps": [],
      "optional": false,
-     "pos": "c70e57343b",
-     "spots": 1,
+     "pos": "97d170e155",
+     "spots": 0,
      "text": "Locate and obtain the chemical vial on Customs",
      "type": "findQuestItem"
     },
@@ -19576,7 +19579,7 @@
       "69774bb0a247161ff1068335"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [],
      "optional": false,
      "pos": "97d170e155",
@@ -19951,7 +19954,7 @@
      "id": "5d26143c86f77469ef0f894c",
      "items": [],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "factory",
       "night-factory"
@@ -19981,7 +19984,7 @@
      "id": "5d26fd8886f77469f0445745",
      "items": [],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "customs"
      ],
@@ -20000,7 +20003,7 @@
       "5b3b713c5acfc4330140bd8d"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [],
      "optional": false,
      "pos": "97d170e155",
@@ -20218,7 +20221,7 @@
      "id": "5d272bd386f77446085fa4f9",
      "items": [],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "customs"
      ],
@@ -20243,7 +20246,7 @@
       "5f5f41476bdad616ad46d631"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [],
      "optional": false,
      "pos": "97d170e155",
@@ -20331,7 +20334,7 @@
       "65719f0775149d62ce0a670b"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [],
      "optional": false,
      "pos": "97d170e155",
@@ -20361,7 +20364,7 @@
       "65719f0775149d62ce0a670b"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [],
      "optional": true,
      "pos": "97d170e155",
@@ -20426,7 +20429,7 @@
       "60098ad7c2240c0fe85c570a"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [],
      "optional": false,
      "pos": "97d170e155",
@@ -20448,7 +20451,7 @@
       "60098ad7c2240c0fe85c570a"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [],
      "optional": false,
      "pos": "97d170e155",
@@ -20474,7 +20477,7 @@
       "6937ecf8628ee476240c07cb"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [],
      "optional": false,
      "pos": "97d170e155",
@@ -20500,7 +20503,7 @@
       "6937ecf8628ee476240c07cb"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [],
      "optional": false,
      "pos": "97d170e155",
@@ -20780,7 +20783,7 @@
       "67c6de3ce39861860909e8e5"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "woods"
      ],
@@ -21586,7 +21589,7 @@
       "5e997f0b86f7741ac73993e2"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [],
      "optional": false,
      "pos": "97d170e155",
@@ -21699,7 +21702,7 @@
       "5efdafc1e70b5e33f86de058"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "shoreline"
      ],
@@ -21718,7 +21721,7 @@
       "5efdafc1e70b5e33f86de058"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [],
      "optional": false,
      "pos": "97d170e155",
@@ -21756,7 +21759,7 @@
       "5efdaf6de6a30218ed211a48"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [],
      "optional": false,
      "pos": "97d170e155",
@@ -22121,7 +22124,7 @@
       "5c94bbff86f7747ee735c08f"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [],
      "optional": false,
      "pos": "97d170e155",
@@ -22155,7 +22158,7 @@
       "5ed515f6915ec335206e4152"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [],
      "optional": false,
      "pos": "97d170e155",
@@ -22189,7 +22192,7 @@
       "5ed515c8d380ab312177c0fa"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [],
      "optional": false,
      "pos": "97d170e155",
@@ -22243,12 +22246,11 @@
      ],
      "ko": true,
      "maps": [
-      "the-lab",
-      "the-lab-dark"
+      "the-lab"
      ],
      "optional": false,
-     "pos": "deb8517452",
-     "spots": 2,
+     "pos": "db1cdb30da",
+     "spots": 1,
      "text": "Locate and obtain any information about Sanitar's work",
      "type": "findQuestItem"
     },
@@ -22635,7 +22637,7 @@
      "id": "600303250b79c6604058ce30",
      "items": [],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "customs",
       "ground-zero",
@@ -23179,7 +23181,7 @@
      "id": "608a94101a66564e74191fc3",
      "items": [],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "reserve"
      ],
@@ -23196,7 +23198,7 @@
      "id": "6a4e6a3ee26b316718da2390",
      "items": [],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "reserve"
      ],
@@ -23244,7 +23246,7 @@
      "id": "608ab22755f4ac386d7e7fdc",
      "items": [],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "reserve"
      ],
@@ -23266,7 +23268,7 @@
       "5d95d6fa86f77424484aa5e9"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [],
      "optional": false,
      "pos": "97d170e155",
@@ -23298,7 +23300,7 @@
      "id": "608bd0a053b9dd01a116f474",
      "items": [],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "reserve"
      ],
@@ -23336,7 +23338,7 @@
      "keys": [
       "5d80cd1a86f77402aa362f42"
      ],
-     "ko": false,
+     "ko": true,
      "maps": [
       "reserve"
      ],
@@ -23355,7 +23357,7 @@
      "keys": [
       "5d80ccac86f77470841ff452"
      ],
-     "ko": false,
+     "ko": true,
      "maps": [
       "reserve"
      ],
@@ -23374,7 +23376,7 @@
      "keys": [
       "5d80ccdd86f77474f7575e02"
      ],
-     "ko": false,
+     "ko": true,
      "maps": [
       "reserve"
      ],
@@ -23395,7 +23397,7 @@
       "5e9dacf986f774054d6b89f4"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [],
      "optional": false,
      "pos": "97d170e155",
@@ -23414,7 +23416,7 @@
       "5e9dacf986f774054d6b89f4"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [],
      "optional": true,
      "pos": "97d170e155",
@@ -23493,7 +23495,7 @@
      "id": "608a8356fa70fc097863b8f8",
      "items": [],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "reserve"
      ],
@@ -23736,7 +23738,7 @@
      "id": "60ec18b73b5f7d790a7ad034",
      "items": [],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "customs",
       "shoreline",
@@ -23808,7 +23810,7 @@
       "5fc64ea372b0dd78d51159dc"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [],
      "optional": false,
      "pos": "97d170e155",
@@ -23840,7 +23842,7 @@
      "id": "6a5abd63b45ef5b1a87b8273",
      "items": [],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "customs",
       "ground-zero-21",
@@ -24174,7 +24176,7 @@
      "id": "6ab4f1aeeb4a3127eba52703",
      "items": [],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [],
      "optional": false,
      "pos": "97d170e155",
@@ -25391,11 +25393,12 @@
      "id": "61a61c085d06a344766f3a29",
      "items": [],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "ground-zero",
       "ground-zero-21",
       "lighthouse",
+      "reserve",
       "shoreline",
       "streets-of-tarkov"
      ],
@@ -25433,7 +25436,13 @@
       "6a354a30652075cf460944c6",
       "6a354a9a9cd7a91b45027a89",
       "6a354aa56632508bd10476dc",
-      "6a354abe73339990030ca469"
+      "6a354abe73339990030ca469",
+      "6aa2d537cfc9b36b300da067",
+      "6aa2d55e0b4e81daf20cd212",
+      "6aa2d585cfc9b36b300da06a",
+      "6aa2d5af0b4e81daf20cd215",
+      "6aa2d5d3667ebebca605d8f6",
+      "6aa2d5ee11d6c6361804dd57"
      ],
      "keys": [],
      "ko": true,
@@ -25805,6 +25814,279 @@
    ],
    "wiki": "https://escapefromtarkov.fandom.com/wiki/Compensation_for_Damage_-_Collection"
   },
+  "625d700cc48e6c62a440fab5": {
+   "keys": [],
+   "level": 27,
+   "map": "lighthouse",
+   "name": "To the Light - Getting Acquainted",
+   "objectives": [
+    {
+     "count": 1,
+     "exit": "",
+     "fir": false,
+     "id": "6391e2f9e705511c8a4a1b85",
+     "items": [
+      "6331bb0d1aa9f42b804997a6"
+     ],
+     "keys": [],
+     "ko": true,
+     "maps": [
+      "lighthouse"
+     ],
+     "optional": false,
+     "pos": "fa47bad056",
+     "spots": 1,
+     "text": "Obtain the V3 Flash drive on Lighthouse",
+     "type": "findQuestItem"
+    },
+    {
+     "count": 1,
+     "exit": "",
+     "fir": false,
+     "id": "6391e31bfa894f0a866afdec",
+     "items": [
+      "62e910aaf957f2915e0a5e36"
+     ],
+     "keys": [],
+     "ko": true,
+     "maps": [],
+     "optional": false,
+     "pos": "97d170e155",
+     "spots": 0,
+     "text": "Reflash the Radio transmitter using the V3 Flash drive",
+     "type": "findItem"
+    },
+    {
+     "count": 1,
+     "exit": "",
+     "fir": false,
+     "id": "6391e329c115f907b14700b1",
+     "items": [
+      "6331bb0d1aa9f42b804997a6"
+     ],
+     "keys": [],
+     "ko": true,
+     "maps": [],
+     "optional": false,
+     "pos": "97d170e155",
+     "spots": 0,
+     "text": "Hand over the flash drive",
+     "type": "giveQuestItem"
+    },
+    {
+     "count": null,
+     "exit": "",
+     "fir": false,
+     "id": "63ab727b1287ef0b827d0c95",
+     "items": [],
+     "keys": [],
+     "ko": true,
+     "maps": [
+      "lighthouse"
+     ],
+     "optional": false,
+     "pos": "2aab4aebb0",
+     "spots": 1,
+     "text": "Visit the Lighthouse building",
+     "type": "visit"
+    }
+   ],
+   "requires": [
+    "6a88255e8636c03a2d09ba37:complete"
+   ],
+   "trader": "5a7c2eca46aef81a7ca2145d",
+   "trader_req": [],
+   "wiki": "https://escapefromtarkov.fandom.com/wiki/To_the_Light_-_Getting_Acquainted"
+  },
+  "626148334149f1149b5b12ca": {
+   "keys": [],
+   "level": 0,
+   "map": "lighthouse",
+   "name": "Make Amends - Security",
+   "objectives": [
+    {
+     "count": 1,
+     "exit": "",
+     "fir": false,
+     "id": "63ca9ffa9ca47f0e03035bab",
+     "items": [
+      "5b4391a586f7745321235ab2"
+     ],
+     "keys": [],
+     "ko": false,
+     "maps": [
+      "lighthouse"
+     ],
+     "optional": false,
+     "pos": "4bba987862",
+     "spots": 1,
+     "text": "Place a WI-FI Camera at the yellow bus on the southern bridge approaching the water treatment plant on Lighthouse",
+     "type": "plantItem"
+    },
+    {
+     "count": 1,
+     "exit": "",
+     "fir": false,
+     "id": "63caa01f36708dc7f80c138b",
+     "items": [
+      "5b4391a586f7745321235ab2"
+     ],
+     "keys": [],
+     "ko": false,
+     "maps": [
+      "lighthouse"
+     ],
+     "optional": false,
+     "pos": "7f2176508f",
+     "spots": 1,
+     "text": "Place a WI-FI Camera at the yellow bulldozer in the south-eastern part of the water treatment plant on Lighthouse",
+     "type": "plantItem"
+    },
+    {
+     "count": 1,
+     "exit": "",
+     "fir": false,
+     "id": "63caa0367b2aee263d0f018c",
+     "items": [
+      "5b4391a586f7745321235ab2"
+     ],
+     "keys": [],
+     "ko": false,
+     "maps": [
+      "lighthouse"
+     ],
+     "optional": false,
+     "pos": "b5e280169a",
+     "spots": 1,
+     "text": "Place a WI-FI Camera at the police truck in the western part of the water treatment plant on Lighthouse",
+     "type": "plantItem"
+    },
+    {
+     "count": 1,
+     "exit": "",
+     "fir": false,
+     "id": "63caa0439ca47f0e03035bac",
+     "items": [
+      "5b4391a586f7745321235ab2"
+     ],
+     "keys": [],
+     "ko": false,
+     "maps": [
+      "lighthouse"
+     ],
+     "optional": false,
+     "pos": "4e57872abf",
+     "spots": 1,
+     "text": "Place a WI-FI Camera at the army truck near the industrial zone in the northern part of the water treatment plant on Lighthouse",
+     "type": "plantItem"
+    }
+   ],
+   "requires": [],
+   "trader": "5a7c2eca46aef81a7ca2145d",
+   "trader_req": [],
+   "wiki": "https://escapefromtarkov.fandom.com/wiki/Make_Amends_-_Security"
+  },
+  "62614836f7308432be1d44cc": {
+   "keys": [],
+   "level": 0,
+   "map": "reserve",
+   "name": "Make Amends - Sweep Up",
+   "objectives": [
+    {
+     "count": 25,
+     "exit": "",
+     "fir": false,
+     "id": "626171a0f7308432be1d44cd",
+     "items": [],
+     "keys": [],
+     "ko": false,
+     "maps": [
+      "reserve"
+     ],
+     "optional": false,
+     "pos": "97d170e155",
+     "spots": 0,
+     "text": "Eliminate Raiders on Reserve",
+     "type": "shoot"
+    }
+   ],
+   "requires": [
+    "626148334149f1149b5b12ca:complete"
+   ],
+   "trader": "5a7c2eca46aef81a7ca2145d",
+   "trader_req": [],
+   "wiki": "https://escapefromtarkov.fandom.com/wiki/Make_Amends_-_Sweep_Up"
+  },
+  "6261483ac48e6c62a440fab7": {
+   "keys": [],
+   "level": 0,
+   "map": "",
+   "name": "Make Amends - Software",
+   "objectives": [
+    {
+     "count": 15,
+     "exit": "",
+     "fir": true,
+     "id": "626676e1c48e6c62a440faba",
+     "items": [
+      "590c621186f774138d11ea29"
+     ],
+     "keys": [],
+     "ko": false,
+     "maps": [],
+     "optional": false,
+     "pos": "97d170e155",
+     "spots": 0,
+     "text": "Hand over the found in raid Secure Flash drives",
+     "type": "giveItem"
+    }
+   ],
+   "requires": [
+    "6391d912f8e5dd32bf4e3ab2:complete"
+   ],
+   "trader": "5a7c2eca46aef81a7ca2145d",
+   "trader_req": [
+    "638f541a29ffd1183d187f57:reputation<=0"
+   ],
+   "wiki": "https://escapefromtarkov.fandom.com/wiki/Make_Amends_-_Software"
+  },
+  "6261483dc4874104f230c0cd": {
+   "keys": [
+    "5c1d0f4986f7744bb01837fa"
+   ],
+   "level": 0,
+   "map": "the-lab",
+   "name": "Make Amends - Quarantine",
+   "objectives": [
+    {
+     "count": 1,
+     "exit": "",
+     "fir": false,
+     "id": "62692a8a161ea75b3470d90e",
+     "items": [
+      "5b4391a586f7745321235ab2"
+     ],
+     "keys": [
+      "5c1d0f4986f7744bb01837fa"
+     ],
+     "ko": false,
+     "maps": [
+      "the-lab"
+     ],
+     "optional": false,
+     "pos": "06ce66caf5",
+     "spots": 1,
+     "text": "Place a WI-FI Camera inside the quarantine zone in The Lab",
+     "type": "plantItem"
+    }
+   ],
+   "requires": [
+    "6261483ac48e6c62a440fab7:complete"
+   ],
+   "trader": "5a7c2eca46aef81a7ca2145d",
+   "trader_req": [],
+   "wiki": "https://escapefromtarkov.fandom.com/wiki/Make_Amends_-_Quarantine"
+  },
   "626bd75b05f287031503c7f6": {
    "keys": [],
    "level": 0,
@@ -26122,8 +26404,8 @@
       "streets-of-tarkov"
      ],
      "optional": false,
-     "pos": "a81eee2b37",
-     "spots": 1,
+     "pos": "97d170e155",
+     "spots": 0,
      "text": "Obtain the financial records on Streets of Tarkov",
      "type": "findQuestItem"
     },
@@ -26178,8 +26460,8 @@
       "streets-of-tarkov"
      ],
      "optional": false,
-     "pos": "44f098ccb4",
-     "spots": 1,
+     "pos": "97d170e155",
+     "spots": 0,
      "text": "Obtain the digital storage device from the car dealership manager's office on Streets of Tarkov",
      "type": "findQuestItem"
     },
@@ -26226,8 +26508,8 @@
       "streets-of-tarkov"
      ],
      "optional": false,
-     "pos": "5b9c9cf990",
-     "spots": 1,
+     "pos": "97d170e155",
+     "spots": 0,
      "text": "Locate and obtain the registered mail on Streets of Tarkov",
      "type": "findQuestItem"
     },
@@ -26395,8 +26677,8 @@
       "streets-of-tarkov"
      ],
      "optional": false,
-     "pos": "eeb6997570",
-     "spots": 1,
+     "pos": "97d170e155",
+     "spots": 0,
      "text": "Locate and obtain the engraved guitar pick",
      "type": "findQuestItem"
     },
@@ -26442,7 +26724,7 @@
      "keys": [
       "63a39f6e64283b5e9c56b289"
      ],
-     "ko": false,
+     "ko": true,
      "maps": [
       "streets-of-tarkov"
      ],
@@ -26459,7 +26741,7 @@
      "id": "6a5a95f70cfa2d5efcf39d77",
      "items": [],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "streets-of-tarkov"
      ],
@@ -26478,7 +26760,7 @@
       "63a39fc0af870e651d58e6ae"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [],
      "optional": false,
      "pos": "97d170e155",
@@ -26581,8 +26863,8 @@
       "streets-of-tarkov"
      ],
      "optional": false,
-     "pos": "205776530b",
-     "spots": 1,
+     "pos": "97d170e155",
+     "spots": 0,
      "text": "Obtain the journal containing resident details on Streets of Tarkov",
      "type": "findQuestItem"
     },
@@ -26648,8 +26930,8 @@
       "streets-of-tarkov"
      ],
      "optional": false,
-     "pos": "2fffca1247",
-     "spots": 1,
+     "pos": "97d170e155",
+     "spots": 0,
      "text": "Obtain the container with drug samples",
      "type": "findQuestItem"
     },
@@ -26712,13 +26994,13 @@
      "keys": [
       "63a39c7964283b5e9c56b280"
      ],
-     "ko": false,
+     "ko": true,
      "maps": [
       "streets-of-tarkov"
      ],
      "optional": false,
-     "pos": "91d4c7847b",
-     "spots": 1,
+     "pos": "97d170e155",
+     "spots": 0,
      "text": "Obtain the data on vehicle movement at the Concordia residential complex parking lot on Streets of Tarkov",
      "type": "findQuestItem"
     },
@@ -26731,7 +27013,7 @@
       "638dfc803083a019d447768e"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [],
      "optional": false,
      "pos": "97d170e155",
@@ -27003,7 +27285,7 @@
      "id": "63a7d8665199ab1f7d4a7747",
      "items": [],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "streets-of-tarkov"
      ],
@@ -27024,13 +27306,13 @@
      "keys": [
       "63a39f08cd6db0635c197600"
      ],
-     "ko": false,
+     "ko": true,
      "maps": [
       "streets-of-tarkov"
      ],
      "optional": false,
-     "pos": "c34512068a",
-     "spots": 1,
+     "pos": "97d170e155",
+     "spots": 0,
      "text": "Obtain the observation results",
      "type": "findQuestItem"
     },
@@ -27043,7 +27325,7 @@
       "638e9d5536b3b72c944e2fc7"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [],
      "optional": false,
      "pos": "97d170e155",
@@ -27072,7 +27354,7 @@
      "id": "63a7d99804d3dc28a52a2106",
      "items": [],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "streets-of-tarkov"
      ],
@@ -27158,6 +27440,174 @@
    "trader": "5c0647fdd443bc2504c2d371",
    "trader_req": [],
    "wiki": "https://escapefromtarkov.fandom.com/wiki/Broadcast_-_Part_4"
+  },
+  "6391d912f8e5dd32bf4e3ab2": {
+   "keys": [],
+   "level": 0,
+   "map": "lighthouse",
+   "name": "Make Amends",
+   "objectives": [
+    {
+     "count": 1,
+     "exit": "",
+     "fir": false,
+     "id": "6391d9c5f8e5dd32bf4e3ab4",
+     "items": [
+      "6331bb0d1aa9f42b804997a6"
+     ],
+     "keys": [],
+     "ko": false,
+     "maps": [
+      "lighthouse"
+     ],
+     "optional": false,
+     "pos": "fa47bad056",
+     "spots": 1,
+     "text": "Obtain the V3 Flash drive on Lighthouse",
+     "type": "findQuestItem"
+    },
+    {
+     "count": 1,
+     "exit": "",
+     "fir": false,
+     "id": "6391dc3e744e45201147080b",
+     "items": [
+      "62e910aaf957f2915e0a5e36"
+     ],
+     "keys": [],
+     "ko": false,
+     "maps": [],
+     "optional": false,
+     "pos": "97d170e155",
+     "spots": 0,
+     "text": "Reflash the Radio transmitter",
+     "type": "findItem"
+    },
+    {
+     "count": 1,
+     "exit": "",
+     "fir": false,
+     "id": "6391dc554ed9512be67647e1",
+     "items": [
+      "6331bb0d1aa9f42b804997a6"
+     ],
+     "keys": [],
+     "ko": false,
+     "maps": [],
+     "optional": false,
+     "pos": "97d170e155",
+     "spots": 0,
+     "text": "Hand over the flash drive",
+     "type": "giveQuestItem"
+    },
+    {
+     "count": null,
+     "exit": "",
+     "fir": false,
+     "id": "63ab7189b4313a7bac606706",
+     "items": [],
+     "keys": [],
+     "ko": false,
+     "maps": [
+      "lighthouse"
+     ],
+     "optional": false,
+     "pos": "2aab4aebb0",
+     "spots": 1,
+     "text": "Visit the Lighthouse building",
+     "type": "visit"
+    }
+   ],
+   "requires": [
+    "62614836f7308432be1d44cc:complete"
+   ],
+   "trader": "5a7c2eca46aef81a7ca2145d",
+   "trader_req": [],
+   "wiki": "https://escapefromtarkov.fandom.com/wiki/Make_Amends"
+  },
+  "6391d9144b15ca31f76bc323": {
+   "keys": [],
+   "level": 0,
+   "map": "",
+   "name": "Make Amends",
+   "objectives": [
+    {
+     "count": 1,
+     "exit": "",
+     "fir": false,
+     "id": "6391d9ba4b15ca31f76bc325",
+     "items": [
+      "6331bb0d1aa9f42b804997a6"
+     ],
+     "keys": [],
+     "ko": false,
+     "maps": [
+      "lighthouse"
+     ],
+     "optional": false,
+     "pos": "fa47bad056",
+     "spots": 1,
+     "text": "Obtain the V3 Flash drive on Lighthouse",
+     "type": "findQuestItem"
+    },
+    {
+     "count": 1,
+     "exit": "",
+     "fir": false,
+     "id": "6391d9e7ee79ee703e3012e5",
+     "items": [
+      "62e910aaf957f2915e0a5e36"
+     ],
+     "keys": [],
+     "ko": false,
+     "maps": [],
+     "optional": false,
+     "pos": "97d170e155",
+     "spots": 0,
+     "text": "Reflash the Radio transmitter",
+     "type": "findItem"
+    },
+    {
+     "count": 1,
+     "exit": "",
+     "fir": false,
+     "id": "6391d9fd8ba6894d155e77db",
+     "items": [
+      "6331bb0d1aa9f42b804997a6"
+     ],
+     "keys": [],
+     "ko": false,
+     "maps": [],
+     "optional": false,
+     "pos": "97d170e155",
+     "spots": 0,
+     "text": "Hand over the flash drive",
+     "type": "giveQuestItem"
+    },
+    {
+     "count": null,
+     "exit": "",
+     "fir": false,
+     "id": "63ab6a89e842787ad2135719",
+     "items": [],
+     "keys": [],
+     "ko": false,
+     "maps": [
+      "lighthouse"
+     ],
+     "optional": false,
+     "pos": "97d170e155",
+     "spots": 0,
+     "text": "Visit the Lighthouse building",
+     "type": "visit"
+    }
+   ],
+   "requires": [
+    "6261483dc4874104f230c0cd:complete"
+   ],
+   "trader": "5a7c2eca46aef81a7ca2145d",
+   "trader_req": [],
+   "wiki": "https://escapefromtarkov.fandom.com/wiki/Make_Amends"
   },
   "639282134ed9512be67647ed": {
    "keys": [],
@@ -27370,7 +27820,7 @@
      "keys": [
       "6398fd8ad3de3849057f5128"
      ],
-     "ko": false,
+     "ko": true,
      "maps": [
       "streets-of-tarkov"
      ],
@@ -27391,13 +27841,13 @@
      "keys": [
       "6398fd8ad3de3849057f5128"
      ],
-     "ko": false,
+     "ko": true,
      "maps": [
       "streets-of-tarkov"
      ],
      "optional": false,
-     "pos": "a58a315af6",
-     "spots": 1,
+     "pos": "97d170e155",
+     "spots": 0,
      "text": "Obtain the informant's journal",
      "type": "findQuestItem"
     },
@@ -27410,7 +27860,7 @@
       "63989ced706b793c7d60cfef"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "lighthouse"
      ],
@@ -27467,7 +27917,7 @@
       "lighthouse"
      ],
      "optional": false,
-     "pos": "e0112e32c0",
+     "pos": "d8bb4e6929",
      "spots": 1,
      "text": "Obtain the forged intelligence at the Rogue base on Lighthouse",
      "type": "findQuestItem"
@@ -27548,7 +27998,7 @@
    "name": "Payback",
    "objectives": [
     {
-     "count": 4,
+     "count": 1,
      "exit": "",
      "fir": false,
      "id": "6397ae22e301557ae24cbfe7",
@@ -27565,21 +28015,21 @@
      "type": "shoot"
     },
     {
-     "count": 1,
+     "count": 6,
      "exit": "",
      "fir": false,
-     "id": "6a8735fd06a97914ea936857",
-     "items": [
-      "624c0b3340357b5f566e8766"
-     ],
+     "id": "6397ae672e519e69d2139b28",
+     "items": [],
      "keys": [],
-     "ko": true,
-     "maps": [],
-     "optional": true,
+     "ko": false,
+     "maps": [
+      "reserve"
+     ],
+     "optional": false,
      "pos": "97d170e155",
      "spots": 0,
-     "text": "Bring a yellow signal flare into raid",
-     "type": "findItem"
+     "text": "Eliminate Glukhar's guards",
+     "type": "shoot"
     },
     {
      "count": 1,
@@ -27644,8 +28094,8 @@
       "woods"
      ],
      "optional": false,
-     "pos": "97d170e155",
-     "spots": 0,
+     "pos": "3f3c3889ce",
+     "spots": 1,
      "text": "Eliminate PMC operatives on Woods",
      "type": "shoot"
     },
@@ -27720,8 +28170,8 @@
       "interchange"
      ],
      "optional": false,
-     "pos": "08dcae59dd",
-     "spots": 3,
+     "pos": "21121049db",
+     "spots": 1,
      "text": "Eliminate any target inside the ULTRA Mall with an ASh-12 assault rifle on Interchange",
      "type": "shoot"
     },
@@ -27788,6 +28238,23 @@
      "spots": 1,
      "text": "Stash a Toilet paper inside the secret container stash on Interchange",
      "type": "plantItem"
+    },
+    {
+     "count": 1,
+     "exit": "",
+     "fir": false,
+     "id": "639a79785e3c9b787264d672",
+     "items": [],
+     "keys": [],
+     "ko": true,
+     "maps": [
+      "interchange"
+     ],
+     "optional": false,
+     "pos": "97d170e155",
+     "spots": 0,
+     "text": "Survive and extract from the location",
+     "type": "extract"
     }
    ],
    "requires": [
@@ -27815,6 +28282,7 @@
      "keys": [],
      "ko": true,
      "maps": [
+      "reserve",
       "the-lab",
       "the-lab-dark"
      ],
@@ -27873,12 +28341,11 @@
      "keys": [],
      "ko": true,
      "maps": [
-      "the-lab",
-      "the-lab-dark"
+      "the-lab"
      ],
      "optional": false,
-     "pos": "e6c8554298",
-     "spots": 2,
+     "pos": "9d2ff96e28",
+     "spots": 1,
      "text": "Obtain the secured tape inside the manager's office in The Lab",
      "type": "findQuestItem"
     },
@@ -27992,6 +28459,23 @@
      "spots": 1,
      "text": "Hide Trijicon REAP-IR thermal scope under Makhors' bed",
      "type": "plantItem"
+    },
+    {
+     "count": 1,
+     "exit": "",
+     "fir": false,
+     "id": "639c3e21a1c5f814670c35e8",
+     "items": [],
+     "keys": [],
+     "ko": true,
+     "maps": [
+      "streets-of-tarkov"
+     ],
+     "optional": false,
+     "pos": "97d170e155",
+     "spots": 0,
+     "text": "Survive and extract from the location",
+     "type": "extract"
     }
    ],
    "requires": [
@@ -28008,6 +28492,21 @@
    "name": "Make an Impression",
    "objectives": [
     {
+     "count": null,
+     "exit": "",
+     "fir": false,
+     "id": "639a169e6cd47c525121a116",
+     "items": [],
+     "keys": [],
+     "ko": false,
+     "maps": [],
+     "optional": false,
+     "pos": "97d170e155",
+     "spots": 0,
+     "text": "Reach the required Bolt-action Rifles skill level",
+     "type": "skill"
+    },
+    {
      "count": 10,
      "exit": "",
      "fir": false,
@@ -28016,9 +28515,7 @@
      "keys": [],
      "ko": true,
      "maps": [
-      "reserve",
-      "streets-of-tarkov",
-      "woods"
+      "streets-of-tarkov"
      ],
      "optional": false,
      "pos": "97d170e155",
@@ -28058,41 +28555,7 @@
      "type": "visit"
     },
     {
-     "count": 1,
-     "exit": "",
-     "fir": false,
-     "id": "6a873af3498d10cbc7991405",
-     "items": [
-      "5991b51486f77447b112d44f"
-     ],
-     "keys": [],
-     "ko": true,
-     "maps": [],
-     "optional": true,
-     "pos": "97d170e155",
-     "spots": 0,
-     "text": "Bring an MS2000 Marker into raid",
-     "type": "findItem"
-    },
-    {
-     "count": 1,
-     "exit": "",
-     "fir": false,
-     "id": "6a873b146d658e33f8c105c8",
-     "items": [
-      "624c0b3340357b5f566e8766"
-     ],
-     "keys": [],
-     "ko": true,
-     "maps": [],
-     "optional": true,
-     "pos": "97d170e155",
-     "spots": 0,
-     "text": "Bring a yellow signal flare into raid",
-     "type": "findItem"
-    },
-    {
-     "count": 10,
+     "count": 50,
      "exit": "",
      "fir": false,
      "id": "639ae7423174277743234bb7",
@@ -28106,23 +28569,6 @@
      "pos": "97d170e155",
      "spots": 0,
      "text": "Eliminate PMC operatives on Streets of Tarkov",
-     "type": "shoot"
-    },
-    {
-     "count": 20,
-     "exit": "",
-     "fir": false,
-     "id": "6a8739e3690e17bca39a4664",
-     "items": [],
-     "keys": [],
-     "ko": true,
-     "maps": [
-      "streets-of-tarkov"
-     ],
-     "optional": false,
-     "pos": "97d170e155",
-     "spots": 0,
-     "text": "Locate and neutralize any Boss or their guards on Streets of Tarkov",
      "type": "shoot"
     },
     {
@@ -28163,6 +28609,23 @@
      "spots": 1,
      "text": "Launch a yellow flare near the armored convoy",
      "type": "useItem"
+    },
+    {
+     "count": 1,
+     "exit": "",
+     "fir": false,
+     "id": "639b002fda859817035a344b",
+     "items": [],
+     "keys": [],
+     "ko": true,
+     "maps": [
+      "streets-of-tarkov"
+     ],
+     "optional": false,
+     "pos": "97d170e155",
+     "spots": 0,
+     "text": "Survive and extract from the location",
+     "type": "extract"
     }
    ],
    "requires": [
@@ -29205,7 +29668,7 @@
       "6a3bffbebc377285900b85cf"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "streets-of-tarkov"
      ],
@@ -29384,13 +29847,13 @@
       "64f09c02b63b74469b6c149f"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "streets-of-tarkov"
      ],
      "optional": false,
-     "pos": "535158cec3",
-     "spots": 1,
+     "pos": "97d170e155",
+     "spots": 0,
      "text": "Locate and obtain the ambulance paramedic's smartphone on Streets of Tarkov",
      "type": "findQuestItem"
     },
@@ -29401,7 +29864,7 @@
      "id": "64f4fdfa67e11a7c6206de72",
      "items": [],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "streets-of-tarkov"
      ],
@@ -29420,7 +29883,7 @@
       "64f09c02b63b74469b6c149f"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [],
      "optional": false,
      "pos": "97d170e155",
@@ -29488,8 +29951,8 @@
       "streets-of-tarkov"
      ],
      "optional": false,
-     "pos": "65316a42c2",
-     "spots": 1,
+     "pos": "97d170e155",
+     "spots": 0,
      "text": "Obtain any information on the fate of Prapor's friend",
      "type": "findQuestItem"
     },
@@ -29572,13 +30035,13 @@
      "keys": [
       "64ccc1fe088064307e14a6f7"
      ],
-     "ko": false,
+     "ko": true,
      "maps": [
       "streets-of-tarkov"
      ],
      "optional": false,
-     "pos": "b8d006c3ec",
-     "spots": 1,
+     "pos": "97d170e155",
+     "spots": 0,
      "text": "Locate and obtain information on culinary secrets at the Beluga restaurant on Streets of Tarkov",
      "type": "findQuestItem"
     },
@@ -29591,7 +30054,7 @@
       "64f69b4267e11a7c6206e010"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [],
      "optional": false,
      "pos": "97d170e155",
@@ -29626,13 +30089,13 @@
      "keys": [
       "64ccc206793ca11c8f450a38"
      ],
-     "ko": false,
+     "ko": true,
      "maps": [
       "streets-of-tarkov"
      ],
      "optional": false,
-     "pos": "8b3a5cd276",
-     "spots": 1,
+     "pos": "97d170e155",
+     "spots": 0,
      "text": "Locate and obtain the red vial at the TerraGroup office on Streets of Tarkov",
      "type": "findQuestItem"
     },
@@ -29645,7 +30108,7 @@
       "64f5b4f71a5f313cb144c06c"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [],
      "optional": false,
      "pos": "97d170e155",
@@ -29674,7 +30137,7 @@
      "id": "64f731fa39e45b527a7c4300",
      "items": [],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "streets-of-tarkov"
      ],
@@ -29693,7 +30156,7 @@
      "keys": [
       "64ccc246ff54fb38131acf29"
      ],
-     "ko": false,
+     "ko": true,
      "maps": [
       "streets-of-tarkov"
      ],
@@ -29710,7 +30173,7 @@
      "id": "6a568465f58d7f6b0a60fe7f",
      "items": [],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "streets-of-tarkov"
      ],
@@ -29727,7 +30190,7 @@
      "id": "6a56846efc5f232676a88d09",
      "items": [],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "streets-of-tarkov"
      ],
@@ -29744,7 +30207,7 @@
      "id": "6a56847638efe4385b7efdb3",
      "items": [],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "streets-of-tarkov"
      ],
@@ -29818,7 +30281,7 @@
       "69bb43df99f3fda8f1072483"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [],
      "optional": false,
      "pos": "97d170e155",
@@ -29940,7 +30403,7 @@
       "5991b51486f77447b112d44f"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "streets-of-tarkov"
      ],
@@ -29957,7 +30420,7 @@
      "id": "6572e876dc0d635f633a5718",
      "items": [],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "streets-of-tarkov"
      ],
@@ -29974,7 +30437,7 @@
      "id": "6573058d6a542c099ce5d92b",
      "items": [],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "streets-of-tarkov"
      ],
@@ -29991,7 +30454,7 @@
      "id": "65730579d50436e87723dae4",
      "items": [],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "streets-of-tarkov"
      ],
@@ -30008,7 +30471,7 @@
      "id": "657305989d1d1fe81237e9e7",
      "items": [],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "streets-of-tarkov"
      ],
@@ -30025,7 +30488,7 @@
      "id": "657305913186869491d7f5fd",
      "items": [],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "streets-of-tarkov"
      ],
@@ -30042,7 +30505,7 @@
      "id": "65730593d4b1bd9359203a74",
      "items": [],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "streets-of-tarkov"
      ],
@@ -30059,7 +30522,7 @@
      "id": "6573058b4e3f646b0e364add",
      "items": [],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "streets-of-tarkov"
      ],
@@ -30076,7 +30539,7 @@
      "id": "65730597d64537696cc661c6",
      "items": [],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "streets-of-tarkov"
      ],
@@ -30093,7 +30556,7 @@
      "id": "6573058f5c2ba64444301c25",
      "items": [],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "streets-of-tarkov"
      ],
@@ -30110,7 +30573,7 @@
      "id": "65730595fd5ec1426ebd5484",
      "items": [],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "streets-of-tarkov"
      ],
@@ -30210,7 +30673,7 @@
       "6389c6c7dbfd5e4b95197e68"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [],
      "optional": false,
      "pos": "97d170e155",
@@ -30329,8 +30792,8 @@
       "ground-zero-21"
      ],
      "optional": false,
-     "pos": "6721eba22d",
-     "spots": 2,
+     "pos": "b3a5bae0d7",
+     "spots": 1,
      "text": "Locate and obtain the wine bottle in the store",
      "type": "findQuestItem"
     },
@@ -30400,7 +30863,7 @@
      "id": "6575a64d3fc09bdfb38b713d",
      "items": [],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "ground-zero",
       "ground-zero-21"
@@ -30418,7 +30881,7 @@
      "id": "6575a524a39d2be74e620546",
      "items": [],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "ground-zero",
       "ground-zero-21"
@@ -30436,7 +30899,7 @@
      "id": "6575a62a62028c6d5cb43cb7",
      "items": [],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "ground-zero",
       "ground-zero-21"
@@ -30456,14 +30919,14 @@
       "6575a6ca8778e96ded05a802"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "ground-zero",
       "ground-zero-21"
      ],
      "optional": false,
-     "pos": "7559dd85b1",
-     "spots": 2,
+     "pos": "5194f2775d",
+     "spots": 1,
      "text": "Locate and obtain the scientist's hard drive",
      "type": "findQuestItem"
     },
@@ -30476,7 +30939,7 @@
       "6575a6ca8778e96ded05a802"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [],
      "optional": false,
      "pos": "97d170e155",
@@ -30505,7 +30968,7 @@
      "id": "65733403eefc2c312a759ddc",
      "items": [],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "streets-of-tarkov"
      ],
@@ -30524,7 +30987,7 @@
      "keys": [
       "6582dbe43a2e5248357dbe9a"
      ],
-     "ko": false,
+     "ko": true,
      "maps": [
       "streets-of-tarkov"
      ],
@@ -30572,7 +31035,7 @@
      "keys": [
       "6582dbf0b8d7830efc45016f"
      ],
-     "ko": false,
+     "ko": true,
      "maps": [
       "streets-of-tarkov"
      ],
@@ -30724,8 +31187,8 @@
       "streets-of-tarkov"
      ],
      "optional": false,
-     "pos": "dc08c835eb",
-     "spots": 1,
+     "pos": "97d170e155",
+     "spots": 0,
      "text": "Locate and obtain the Tarkov real estate transactions document",
      "type": "findQuestItem"
     },
@@ -30873,7 +31336,7 @@
      "id": "6578eb36e5020875d64645d0",
      "items": [],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "streets-of-tarkov"
      ],
@@ -30892,7 +31355,7 @@
       "6540d2162ae6d96b540afcaf"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [],
      "optional": false,
      "pos": "97d170e155",
@@ -30950,7 +31413,7 @@
      "id": "65802779963422318339533c",
      "items": [],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "interchange",
       "shoreline"
@@ -31205,7 +31668,11 @@
      "keys": [],
      "ko": false,
      "maps": [
-      "icebreaker"
+      "customs",
+      "icebreaker",
+      "lighthouse",
+      "shoreline",
+      "woods"
      ],
      "optional": false,
      "pos": "97d170e155",
@@ -31429,7 +31896,7 @@
      "id": "6660785fc37356435d193ae4",
      "items": [],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "shoreline"
      ],
@@ -31448,12 +31915,12 @@
       "666073159916667083033cb9"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "shoreline"
      ],
      "optional": false,
-     "pos": "f56ee7c2be",
+     "pos": "f3e4707be1",
      "spots": 1,
      "text": "Obtain the information in Thirsty's hideout",
      "type": "findQuestItem"
@@ -31467,7 +31934,7 @@
       "666073159916667083033cb9"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [],
      "optional": false,
      "pos": "97d170e155",
@@ -31498,7 +31965,7 @@
       "5c10c8fd86f7743d7d706df3"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [],
      "optional": false,
      "pos": "97d170e155",
@@ -31515,7 +31982,7 @@
       "62a0a043cf4a99369e2624a5"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [],
      "optional": false,
      "pos": "97d170e155",
@@ -31532,7 +31999,7 @@
       "59e3606886f77417674759a5"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [],
      "optional": false,
      "pos": "97d170e155",
@@ -32558,7 +33025,7 @@
       "5645bc214bdc2d363b8b4571"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "factory",
       "night-factory"
@@ -32596,14 +33063,13 @@
       "666879d498b97e3a8f09f1ae"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
-      "the-lab",
-      "the-lab-dark"
+      "the-lab"
      ],
      "optional": false,
-     "pos": "fa445d0c78",
-     "spots": 2,
+     "pos": "242f4f9624",
+     "spots": 1,
      "text": "Locate and obtain the special version of the LEDX Skin Transilluminator in The Lab",
      "type": "findQuestItem"
     },
@@ -32616,7 +33082,7 @@
       "666879d498b97e3a8f09f1ae"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [],
      "optional": false,
      "pos": "97d170e155",
@@ -32648,7 +33114,7 @@
       "62389ba9a63f32501b1b4451"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "woods"
      ],
@@ -32681,7 +33147,7 @@
       "5b3b713c5acfc4330140bd8d"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [],
      "optional": false,
      "pos": "97d170e155",
@@ -32712,12 +33178,12 @@
       "667a8ef464eea5fdef0db135"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "interchange"
      ],
      "optional": false,
-     "pos": "f405822f72",
+     "pos": "f712d5882f",
      "spots": 1,
      "text": "Locate and obtain the special edition of the gaming magazine on Interchange",
      "type": "findQuestItem"
@@ -32731,7 +33197,7 @@
       "667a8ef464eea5fdef0db135"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [],
      "optional": false,
      "pos": "97d170e155",
@@ -32833,12 +33299,12 @@
       "66760b3deb51b08bd40c2b08"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "shoreline"
      ],
      "optional": false,
-     "pos": "63b2b5177e",
+     "pos": "ecfa46f2ea",
      "spots": 1,
      "text": "Locate and obtain the hard drive at the old house on Shoreline",
      "type": "findQuestItem"
@@ -32852,7 +33318,7 @@
       "66760b3deb51b08bd40c2b08"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [],
      "optional": false,
      "pos": "97d170e155",
@@ -32883,7 +33349,7 @@
       "590c392f86f77444754deb29"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [],
      "optional": false,
      "pos": "97d170e155",
@@ -32900,7 +33366,7 @@
       "5909e99886f7740c983b9984"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [],
      "optional": false,
      "pos": "97d170e155",
@@ -32917,7 +33383,7 @@
       "5af0561e86f7745f5f3ad6ac"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [],
      "optional": false,
      "pos": "97d170e155",
@@ -32934,7 +33400,7 @@
       "590a358486f77429692b2790"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [],
      "optional": false,
      "pos": "97d170e155",
@@ -32951,7 +33417,7 @@
       "573477e124597737dd42e191"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [],
      "optional": false,
      "pos": "97d170e155",
@@ -32968,7 +33434,7 @@
       "6389c70ca33d8c4cdf4932c6"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [],
      "optional": false,
      "pos": "97d170e155",
@@ -32985,7 +33451,7 @@
       "5c06779c86f77426e00dd782"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [],
      "optional": false,
      "pos": "97d170e155",
@@ -33002,7 +33468,7 @@
       "5c06782b86f77426df5407d2"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [],
      "optional": false,
      "pos": "97d170e155",
@@ -33019,7 +33485,7 @@
       "5d1b2ffd86f77425243e8d17"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [],
      "optional": false,
      "pos": "97d170e155",
@@ -33036,7 +33502,7 @@
       "57347baf24597738002c6178"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [],
      "optional": false,
      "pos": "97d170e155",
@@ -33053,7 +33519,7 @@
       "5d1b304286f774253763a528"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [],
      "optional": false,
      "pos": "97d170e155",
@@ -33070,7 +33536,7 @@
       "5d1b392c86f77425243e98fe"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [],
      "optional": false,
      "pos": "97d170e155",
@@ -33177,8 +33643,8 @@
       "streets-of-tarkov"
      ],
      "optional": false,
-     "pos": "90efd7369a",
-     "spots": 1,
+     "pos": "97d170e155",
+     "spots": 0,
      "text": "Locate and obtain the souvenir key to the city on Streets of Tarkov",
      "type": "findQuestItem"
     },
@@ -33257,7 +33723,7 @@
       "night-factory"
      ],
      "optional": false,
-     "pos": "d7015fd2ce",
+     "pos": "45dc2d1c51",
      "spots": 2,
      "text": "Locate and obtain the lab journal on Factory",
      "type": "findQuestItem"
@@ -33302,7 +33768,7 @@
       "66c0b39ca1f68fcc1d0c0cc3"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [],
      "optional": false,
      "pos": "97d170e155",
@@ -33362,7 +33828,7 @@
      "id": "669fb1ffe34e78d618792b41",
      "items": [],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "factory",
       "night-factory"
@@ -33443,7 +33909,7 @@
       "5991b51486f77447b112d44f"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "factory",
       "night-factory"
@@ -33549,7 +34015,7 @@
       "669fac549b0ce3feae01a137"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "factory",
       "night-factory"
@@ -33569,7 +34035,7 @@
       "669fac549b0ce3feae01a137"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [],
      "optional": false,
      "pos": "97d170e155",
@@ -33610,7 +34076,7 @@
       "night-factory"
      ],
      "optional": false,
-     "pos": "334001e223",
+     "pos": "291c8f28b1",
      "spots": 2,
      "text": "Locate and obtain the chemical container at the TerraGroup warehouse on Factory",
      "type": "findQuestItem"
@@ -33659,7 +34125,7 @@
      "keys": [
       "5448ba0b4bdc2d02308b456c"
      ],
-     "ko": false,
+     "ko": true,
      "maps": [
       "factory",
       "night-factory"
@@ -33679,7 +34145,7 @@
       "5c0530ee86f774697952d952"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [],
      "optional": false,
      "pos": "97d170e155",
@@ -33696,7 +34162,7 @@
       "66a0f0926fee20fa70036da6"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "the-lab"
      ],
@@ -33733,7 +34199,7 @@
       "62ff9920fe938a24c90c10d2"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "lighthouse",
       "reserve"
@@ -33893,7 +34359,7 @@
      "id": "66aa74571e5e199ecd094f1b",
      "items": [],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "customs"
      ],
@@ -33912,12 +34378,12 @@
       "66b22630a6b4e5ec7c02cdb7"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "customs"
      ],
      "optional": false,
-     "pos": "b1b7e75248",
+     "pos": "6f19cef027",
      "spots": 1,
      "text": "Locate and obtain the precision tools package in the med lab on Customs",
      "type": "findQuestItem"
@@ -33931,7 +34397,7 @@
       "66b22630a6b4e5ec7c02cdb7"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "factory",
       "night-factory"
@@ -33963,7 +34429,7 @@
       "5d0375ff86f774186372f685"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "woods"
      ],
@@ -33980,7 +34446,7 @@
      "id": "66ab970848ddbe9d4a0c49ab",
      "items": [],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "woods"
      ],
@@ -33999,7 +34465,7 @@
       "619cbfeb6b8a1b37a54eebfa"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "reserve"
      ],
@@ -34091,7 +34557,7 @@
      "id": "66aba85403e0ee310104287a",
      "items": [],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "streets-of-tarkov"
      ],
@@ -34108,7 +34574,7 @@
      "id": "66b090f5723e7bbe8b518ca8",
      "items": [],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "the-lab"
      ],
@@ -34125,7 +34591,7 @@
      "id": "66aba85403e0ee3101042878",
      "items": [],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [],
      "optional": true,
      "pos": "97d170e155",
@@ -34140,7 +34606,7 @@
      "id": "66aba97b1000025218c82ea8",
      "items": [],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "the-lab"
      ],
@@ -34157,7 +34623,7 @@
      "id": "66b0910951c5294b9d213918",
      "items": [],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "the-lab"
      ],
@@ -34174,7 +34640,7 @@
      "id": "66b10eef0951e90ec383850b",
      "items": [],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "the-lab"
      ],
@@ -34848,7 +35314,7 @@
      "keys": [
       "5e42c83786f7742a021fdf3c"
      ],
-     "ko": false,
+     "ko": true,
      "maps": [
       "interchange"
      ],
@@ -34867,7 +35333,7 @@
       "671a406a6d315b526708f103"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [],
      "optional": false,
      "pos": "97d170e155",
@@ -34899,7 +35365,7 @@
       "67124dcfa3541f2a1f0e788b"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [],
      "optional": false,
      "pos": "97d170e155",
@@ -34930,7 +35396,7 @@
      "id": "673f2d9a73ff76dd6d5a6344",
      "items": [],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "woods"
      ],
@@ -34947,7 +35413,7 @@
      "id": "673f2d938504a2d993bc2e68",
      "items": [],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "woods"
      ],
@@ -34964,7 +35430,7 @@
      "id": "673f2da118e615f9f5550544",
      "items": [],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "woods"
      ],
@@ -34981,7 +35447,7 @@
      "id": "674eefb9b48df9e0cbba4e2f",
      "items": [],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [],
      "optional": false,
      "pos": "97d170e155",
@@ -35012,7 +35478,7 @@
       "67499a9669a58fceba104a41"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [],
      "optional": false,
      "pos": "97d170e155",
@@ -35043,7 +35509,7 @@
       "5991b51486f77447b112d44f"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "reserve"
      ],
@@ -35051,25 +35517,6 @@
      "pos": "03555b4629",
      "spots": 1,
      "text": "Locate and mark the spare BTR wheels with an MS2000 Marker",
-     "type": "plantItem"
-    },
-    {
-     "count": 1,
-     "exit": "",
-     "fir": false,
-     "id": "673f5065cdfe082966842575",
-     "items": [
-      "5991b51486f77447b112d44f"
-     ],
-     "keys": [],
-     "ko": false,
-     "maps": [
-      "customs"
-     ],
-     "optional": true,
-     "pos": "a35e05e49d",
-     "spots": 19,
-     "text": "Complete the main objective as soon as possible",
      "type": "plantItem"
     }
    ],
@@ -35095,7 +35542,7 @@
       "5991b51486f77447b112d44f"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "reserve"
      ],
@@ -35126,7 +35573,7 @@
      "id": "673f60910aed589d887b5ea1",
      "items": [],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "woods"
      ],
@@ -35143,7 +35590,7 @@
      "id": "67499a4f03b8295863172dea",
      "items": [],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "woods"
      ],
@@ -35160,7 +35607,7 @@
      "id": "67499a61ddf14e140a675607",
      "items": [],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "reserve"
      ],
@@ -35198,7 +35645,7 @@
       "reserve"
      ],
      "optional": false,
-     "pos": "6c351d52a1",
+     "pos": "df721aff50",
      "spots": 1,
      "text": "Locate and obtain the electronic jammer at the electromechanical warehouse on Reserve",
      "type": "findQuestItem"
@@ -38614,7 +39061,7 @@
       "6ab60a62d60e0dec3e04ff2c"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [],
      "optional": false,
      "pos": "97d170e155",
@@ -41945,7 +42392,7 @@
       "674da9cf0cb4bcde7103c07b"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [],
      "optional": false,
      "pos": "97d170e155",
@@ -45508,7 +45955,7 @@
       "6ab60a62d60e0dec3e04ff2c"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [],
      "optional": false,
      "pos": "97d170e155",
@@ -45539,7 +45986,7 @@
       "5d1b36a186f7742523398433"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "shoreline"
      ],
@@ -45558,7 +46005,7 @@
       "5d1b36a186f7742523398433"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "shoreline"
      ],
@@ -45591,12 +46038,12 @@
       "67499adbeca8acb2d2061634"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "shoreline"
      ],
      "optional": false,
-     "pos": "24255ade1e",
+     "pos": "d7feac0359",
      "spots": 1,
      "text": "Locate and obtain Prapor's cargo on Shoreline",
      "type": "findQuestItem"
@@ -45610,7 +46057,7 @@
       "67499adbeca8acb2d2061634"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [],
      "optional": false,
      "pos": "97d170e155",
@@ -45648,7 +46095,7 @@
       "5d0378d486f77420421a5ff4"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [],
      "optional": false,
      "pos": "97d170e155",
@@ -45675,7 +46122,7 @@
       "6389c70ca33d8c4cdf4932c6"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [],
      "optional": false,
      "pos": "97d170e155",
@@ -45704,7 +46151,7 @@
      "id": "6740a42c508599fd5a066f19",
      "items": [],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [],
      "optional": false,
      "pos": "97d170e155",
@@ -45750,7 +46197,7 @@
      "id": "6740b66079ff8ea717dad584",
      "items": [],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "woods"
      ],
@@ -45784,7 +46231,7 @@
       "5991b51486f77447b112d44f"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "lighthouse"
      ],
@@ -45803,7 +46250,7 @@
       "5991b51486f77447b112d44f"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "lighthouse"
      ],
@@ -45822,7 +46269,7 @@
       "5991b51486f77447b112d44f"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "lighthouse"
      ],
@@ -45841,7 +46288,7 @@
       "5991b51486f77447b112d44f"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "lighthouse"
      ],
@@ -45890,7 +46337,7 @@
      "id": "6744a6b96cefb76fd3f70555",
      "items": [],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "ground-zero",
       "ground-zero-21"
@@ -45924,7 +46371,7 @@
       "5d03794386f77420415576f5"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [],
      "optional": false,
      "pos": "97d170e155",
@@ -45941,7 +46388,7 @@
       "5d03794386f77420415576f5"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [],
      "optional": false,
      "pos": "97d170e155",
@@ -46020,12 +46467,12 @@
       "67499d4deca8acb2d206163b"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "woods"
      ],
      "optional": false,
-     "pos": "5050d78185",
+     "pos": "ca37562a19",
      "spots": 1,
      "text": "Locate the package in the specified spot on Woods",
      "type": "findQuestItem"
@@ -46039,7 +46486,7 @@
       "67499d4deca8acb2d206163b"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [],
      "optional": false,
      "pos": "97d170e155",
@@ -46070,7 +46517,7 @@
       "5e340dcdcb6d5863cc5e5efb"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "woods"
      ],
@@ -46089,7 +46536,7 @@
       "5e340dcdcb6d5863cc5e5efb"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "woods"
      ],
@@ -46108,7 +46555,7 @@
       "5e340dcdcb6d5863cc5e5efb"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "woods"
      ],
@@ -46141,12 +46588,12 @@
       "67499d0eeca8acb2d2061639"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "customs"
      ],
      "optional": false,
-     "pos": "06ffdb4f5b",
+     "pos": "1e9a0123f1",
      "spots": 1,
      "text": "Locate and obtain the incriminating letter on Customs",
      "type": "findQuestItem"
@@ -46158,7 +46605,7 @@
      "id": "6745c8ee54d6972417ad7bad",
      "items": [],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "customs"
      ],
@@ -46177,7 +46624,7 @@
       "67499d0eeca8acb2d2061639"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "reserve"
      ],
@@ -46194,7 +46641,7 @@
      "id": "6745c90842db81af412eae97",
      "items": [],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "reserve"
      ],
@@ -46211,7 +46658,7 @@
      "id": "6745c9482ac6bee79dca869a",
      "items": [],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "woods"
      ],
@@ -46228,7 +46675,7 @@
      "id": "6745c9623d362cd373b1de93",
      "items": [],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "woods"
      ],
@@ -46248,7 +46695,7 @@
       "624c0b3340357b5f566e8766"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "lighthouse"
      ],
@@ -46268,7 +46715,7 @@
       "624c0b3340357b5f566e8766"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "lighthouse"
      ],
@@ -46285,7 +46732,7 @@
      "id": "6745c9b89c84a273d4a2dc28",
      "items": [],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "customs",
       "factory",
@@ -46351,7 +46798,7 @@
       "customs"
      ],
      "optional": false,
-     "pos": "06ffdb4f5b",
+     "pos": "1e9a0123f1",
      "spots": 1,
      "text": "Locate and obtain the incriminating letter on Customs",
      "type": "findQuestItem"
@@ -46549,7 +46996,7 @@
      "id": "6745fae369a58fceba103458",
      "items": [],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "woods"
      ],
@@ -46580,7 +47027,7 @@
      "id": "6745fd2e3d6070c3563039a9",
      "items": [],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "woods"
      ],
@@ -46618,7 +47065,7 @@
       "reserve"
      ],
      "optional": false,
-     "pos": "4ed67cacfc",
+     "pos": "cb09155c15",
      "spots": 1,
      "text": "Locate and obtain Lightkeeper's cargo crate on the roof of the military hospital on Reserve",
      "type": "findQuestItem"
@@ -50313,7 +50760,7 @@
       "woods"
      ],
      "optional": false,
-     "pos": "3a023557a0",
+     "pos": "cbee408969",
      "spots": 1,
      "text": "Locate and obtain the package with RPG ammo on Woods",
      "type": "findQuestItem"
@@ -50456,12 +50903,12 @@
       "67499a9669a58fceba104a41"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "woods"
      ],
      "optional": false,
-     "pos": "023cdba84a",
+     "pos": "44223b573f",
      "spots": 1,
      "text": "Locate and obtain Prapor's package on Woods",
      "type": "findQuestItem"
@@ -50490,7 +50937,7 @@
      "id": "6752f85800c5b2c48240c45f",
      "items": [],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [],
      "optional": false,
      "pos": "97d170e155",
@@ -50519,7 +50966,7 @@
       "5991b51486f77447b112d44f"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "customs"
      ],
@@ -50536,7 +50983,7 @@
      "id": "6a574fe188bf38e4f6c954f6",
      "items": [],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "customs"
      ],
@@ -50553,7 +51000,7 @@
      "id": "6a574ff13e5804d879146872",
      "items": [],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "customs"
      ],
@@ -50570,7 +51017,7 @@
      "id": "6a574ff78f1b3fc8bdbb8755",
      "items": [],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "customs"
      ],
@@ -50587,7 +51034,7 @@
      "id": "6a574ffc261a237f28375818",
      "items": [],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "customs"
      ],
@@ -50604,7 +51051,7 @@
      "id": "6a575000eddb07c675a2567c",
      "items": [],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "customs"
      ],
@@ -50621,7 +51068,7 @@
      "id": "6a575004d14917ff71ab6aec",
      "items": [],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "customs"
      ],
@@ -50638,7 +51085,7 @@
      "id": "6a57500b923ac62ea96d47aa",
      "items": [],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "customs"
      ],
@@ -50673,12 +51120,12 @@
      "keys": [
       "6761a6f90575f25e020816a4"
      ],
-     "ko": false,
+     "ko": true,
      "maps": [
       "customs"
      ],
      "optional": false,
-     "pos": "35a8395c7a",
+     "pos": "22ace6b703",
      "spots": 1,
      "text": "Locate and obtain the TerraGroup shipment lists on Customs",
      "type": "findQuestItem"
@@ -50692,7 +51139,7 @@
       "675f7acc4076a741a3061566"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [],
      "optional": false,
      "pos": "97d170e155",
@@ -50726,7 +51173,7 @@
       "customs"
      ],
      "optional": false,
-     "pos": "a14e780689",
+     "pos": "930aa4e1b3",
      "spots": 1,
      "text": "Locate and obtain the delivery crew's shipment notes on Customs",
      "type": "findQuestItem"
@@ -50869,12 +51316,12 @@
       "675f80d4fe1b59cf490d3527"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "customs"
      ],
      "optional": false,
-     "pos": "ed19e976b8",
+     "pos": "282038f807",
      "spots": 1,
      "text": "Locate and obtain the customized tool set at the garage complex on Customs",
      "type": "findQuestItem"
@@ -50888,7 +51335,7 @@
       "675f80d4fe1b59cf490d3527"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [],
      "optional": false,
      "pos": "97d170e155",
@@ -51247,7 +51694,7 @@
       "customs"
      ],
      "optional": false,
-     "pos": "8ff8b6ccef",
+     "pos": "cdba8017e6",
      "spots": 1,
      "text": "Locate and obtain Skier's wallet on Customs",
      "type": "findQuestItem"
@@ -51309,7 +51756,7 @@
       "67c6de3ce39861860909e8e5"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [],
      "optional": false,
      "pos": "97d170e155",
@@ -51427,8 +51874,8 @@
       "ground-zero-21"
      ],
      "optional": false,
-     "pos": "365911c501",
-     "spots": 2,
+     "pos": "7b02191ca9",
+     "spots": 1,
      "text": "Locate and obtain the manager's diary",
      "type": "findQuestItem"
     },
@@ -51652,14 +52099,13 @@
       "679b98e429acd1f2f60985a3"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
-      "ground-zero",
       "ground-zero-21"
      ],
      "optional": false,
-     "pos": "77c5c6433b",
-     "spots": 2,
+     "pos": "cc444d18d4",
+     "spots": 1,
      "text": "Locate and obtain the chemical container on Ground Zero",
      "type": "findQuestItem"
     },
@@ -51672,7 +52118,7 @@
       "679b98e429acd1f2f60985a3"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "streets-of-tarkov"
      ],
@@ -51720,6 +52166,7 @@
      "keys": [],
      "ko": true,
      "maps": [
+      "lighthouse",
       "streets-of-tarkov",
       "woods"
      ],
@@ -51918,7 +52365,7 @@
       "the-labyrinth"
      ],
      "optional": false,
-     "pos": "a26d7ee159",
+     "pos": "fa46a1eb60",
      "spots": 1,
      "text": "Locate and obtain the special storage module inside The Labyrinth",
      "type": "findQuestItem"
@@ -52009,7 +52456,7 @@
       "the-labyrinth"
      ],
      "optional": false,
-     "pos": "fef8bc68ab",
+     "pos": "bb640f076a",
      "spots": 1,
      "text": "Locate and obtain any evidence of torture",
      "type": "findQuestItem"
@@ -52182,7 +52629,7 @@
       "5a1eaa87fcdbcb001865f75e"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [],
      "optional": false,
      "pos": "97d170e155",
@@ -52213,7 +52660,7 @@
       "5c0e625a86f7742d77340f62"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [],
      "optional": false,
      "pos": "97d170e155",
@@ -52230,7 +52677,7 @@
       "5ca20ee186f774799474abc2"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [],
      "optional": false,
      "pos": "97d170e155",
@@ -52247,7 +52694,7 @@
       "5c0e842486f77443a74d2976"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [],
      "optional": false,
      "pos": "97d170e155",
@@ -52278,7 +52725,7 @@
       "5bb2475ed4351e00853264e3"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [],
      "optional": false,
      "pos": "97d170e155",
@@ -52295,7 +52742,7 @@
       "60194943740c5d77f6705eea"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [],
      "optional": false,
      "pos": "97d170e155",
@@ -52312,7 +52759,7 @@
       "601948682627df266209af05"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [],
      "optional": false,
      "pos": "97d170e155",
@@ -52593,7 +53040,7 @@
   },
   "67af4c1d8c9482eca103e477": {
    "keys": [],
-   "level": 46,
+   "level": 0,
    "map": "the-lab",
    "name": "Consolation Prize",
    "objectives": [
@@ -53286,7 +53733,7 @@
      "id": "6834233fecd5cf3a440d8564",
      "items": [],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "customs"
      ],
@@ -53582,12 +54029,12 @@
       "683ed6aed885538c4102d8c8"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "reserve"
      ],
      "optional": false,
-     "pos": "a0e2cddd8e",
+     "pos": "27706195d7",
      "spots": 1,
      "text": "Locate and obtain the AK-50 barrel on Reserve",
      "type": "findQuestItem"
@@ -53599,7 +54046,7 @@
      "id": "6840711071516aad97bd9156",
      "items": [],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "reserve"
      ],
@@ -53618,7 +54065,7 @@
       "683ed6c2e4b1dd7ec4069dc8"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "customs"
      ],
@@ -53635,7 +54082,7 @@
      "id": "6840714469caa738cc1225c3",
      "items": [],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "customs"
      ],
@@ -53654,7 +54101,7 @@
       "67d0576f29f580ebc10efd08"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "customs"
      ],
@@ -53673,7 +54120,7 @@
       "67d0576f29f580ebc10efd08"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [],
      "optional": true,
      "pos": "97d170e155",
@@ -53690,7 +54137,7 @@
       "683ed6ccd9a096739b0c9228"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "customs"
      ],
@@ -53709,7 +54156,7 @@
       "683ed6aed885538c4102d8c8"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "customs"
      ],
@@ -53728,7 +54175,7 @@
       "683ed6c2e4b1dd7ec4069dc8"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "customs"
      ],
@@ -53829,7 +54276,7 @@
       "woods"
      ],
      "optional": true,
-     "pos": "120a0d66be",
+     "pos": "687d2501a1",
      "spots": 1,
      "text": "Locate and obtain the AK-50 handguard at the old sawmill on Woods",
      "type": "findQuestItem"
@@ -53862,7 +54309,7 @@
       "6871284e9a353bb50606f3ed"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [],
      "optional": false,
      "pos": "97d170e155",
@@ -54581,13 +55028,13 @@
       "69bb42b9ce2b96840302b92b"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "icebreaker"
      ],
      "optional": false,
-     "pos": "0dce3afe45",
-     "spots": 2,
+     "pos": "97d170e155",
+     "spots": 0,
      "text": "Locate and obtain the nuclear power unit control log on Icebreaker",
      "type": "findQuestItem"
     },
@@ -54600,7 +55047,7 @@
       "69bb42b9ce2b96840302b92b"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [],
      "optional": false,
      "pos": "97d170e155",
@@ -54677,12 +55124,29 @@
       "69bb435ff609db77390b0e25"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [],
      "optional": false,
      "pos": "97d170e155",
      "spots": 0,
      "text": "Find the item in raid: Aceso Xpress semi-automatic biochemical analyzer",
+     "type": "findItem"
+    },
+    {
+     "count": 3,
+     "exit": "",
+     "fir": true,
+     "id": "69ce213a298a6529b30d7137",
+     "items": [
+      "69bb435ff609db77390b0e25"
+     ],
+     "keys": [],
+     "ko": true,
+     "maps": [],
+     "optional": false,
+     "pos": "97d170e155",
+     "spots": 0,
+     "text": "Hand over the items",
      "type": "giveItem"
     }
    ],
@@ -54752,15 +55216,13 @@
    "name": "Wiring the Vessel",
    "objectives": [
     {
-     "count": 1,
+     "count": null,
      "exit": "",
      "fir": false,
      "id": "69e5593e3f425636f1d762d9",
-     "items": [
-      "590c2e1186f77425357b6124"
-     ],
+     "items": [],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "icebreaker"
      ],
@@ -54768,18 +55230,16 @@
      "pos": "97d170e155",
      "spots": 0,
      "text": "Repair the equipment in the automation room leading to the engine room on Icebreaker",
-     "type": "plantItem"
+     "type": "visit"
     },
     {
-     "count": 1,
+     "count": null,
      "exit": "",
      "fir": false,
      "id": "69e5594c6dd4d9e12fa3de0d",
-     "items": [
-      "590c2e1186f77425357b6124"
-     ],
+     "items": [],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "icebreaker"
      ],
@@ -54787,18 +55247,16 @@
      "pos": "97d170e155",
      "spots": 0,
      "text": "Repair the equipment in the automation room under the engine room on Icebreaker",
-     "type": "plantItem"
+     "type": "visit"
     },
     {
-     "count": 1,
+     "count": null,
      "exit": "",
      "fir": false,
      "id": "69e559525afcf4e746e98e33",
-     "items": [
-      "590c2e1186f77425357b6124"
-     ],
+     "items": [],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "icebreaker"
      ],
@@ -54806,7 +55264,7 @@
      "pos": "97d170e155",
      "spots": 0,
      "text": "Repair the equipment in the automation room near the storage room on Icebreaker",
-     "type": "plantItem"
+     "type": "visit"
     },
     {
      "count": 1,
@@ -54817,13 +55275,13 @@
       "68e63a53371639e1e4004b6e"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "icebreaker"
      ],
      "optional": false,
-     "pos": "97d170e155",
-     "spots": 0,
+     "pos": "30d257a786",
+     "spots": 3,
      "text": "Install the hacking device in the central control station room on Icebreaker",
      "type": "plantItem"
     }
@@ -54851,7 +55309,7 @@
       "624c0b3340357b5f566e8766"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "lighthouse"
      ],
@@ -54868,7 +55326,7 @@
      "id": "6a45208043b8d7604d00b8d7",
      "items": [],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "lighthouse"
      ],
@@ -54899,7 +55357,7 @@
      "id": "6a4532e48e82d8ffea0c3eb0",
      "items": [],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "the-lab"
      ],
@@ -54932,7 +55390,7 @@
       "5d1b3f2d86f774253763b735"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [],
      "optional": false,
      "pos": "97d170e155",
@@ -54949,7 +55407,7 @@
       "5d1b3f2d86f774253763b735"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [],
      "optional": false,
      "pos": "97d170e155",
@@ -54976,7 +55434,7 @@
      "id": "6a667849c90044ddde3e7c26",
      "items": [],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "woods"
      ],
@@ -55020,7 +55478,7 @@
       "6981d72ed009ad83920da43a"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "streets-of-tarkov"
      ],
@@ -55098,7 +55556,7 @@
       "68a89146212dbbeead0d5636"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "lighthouse"
      ],
@@ -55131,13 +55589,13 @@
       "5b4391a586f7745321235ab2"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "lighthouse"
      ],
      "optional": false,
-     "pos": "97d170e155",
-     "spots": 0,
+     "pos": "018c889ce9",
+     "spots": 1,
      "text": "Plant the first Wi-Fi Camera at the smuggler train platform on Lighthouse",
      "type": "plantItem"
     },
@@ -55150,13 +55608,13 @@
       "5b4391a586f7745321235ab2"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "lighthouse"
      ],
      "optional": false,
-     "pos": "97d170e155",
-     "spots": 0,
+     "pos": "876ca3663b",
+     "spots": 1,
      "text": "Plant the second Wi-Fi Camera at the smuggler train platform on Lighthouse",
      "type": "plantItem"
     },
@@ -55169,13 +55627,13 @@
       "5b4391a586f7745321235ab2"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "lighthouse"
      ],
      "optional": false,
-     "pos": "97d170e155",
-     "spots": 0,
+     "pos": "7e01c84dc3",
+     "spots": 1,
      "text": "Plant the third Wi-Fi Camera at the Woods transit on Lighthouse",
      "type": "plantItem"
     }
@@ -55202,13 +55660,13 @@
       "5991b51486f77447b112d44f"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "lighthouse"
      ],
      "optional": false,
-     "pos": "97d170e155",
-     "spots": 0,
+     "pos": "c113527690",
+     "spots": 3,
      "text": "Locate and mark the first Rogue stash at the abandoned island village with an MS2000 Marker on Lighthouse",
      "type": "mark"
     },
@@ -55221,13 +55679,13 @@
       "5991b51486f77447b112d44f"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "lighthouse"
      ],
      "optional": false,
-     "pos": "97d170e155",
-     "spots": 0,
+     "pos": "c0d4a3c835",
+     "spots": 2,
      "text": "Locate and mark the second Rogue stash at the abandoned island village with an MS2000 Marker on Lighthouse",
      "type": "mark"
     },
@@ -55240,13 +55698,13 @@
       "5991b51486f77447b112d44f"
      ],
      "keys": [],
-     "ko": false,
+     "ko": true,
      "maps": [
       "lighthouse"
      ],
      "optional": false,
-     "pos": "97d170e155",
-     "spots": 0,
+     "pos": "2ad6045e1e",
+     "spots": 1,
      "text": "Locate and mark the Rogue stash at the grotto with an MS2000 Marker on Lighthouse",
      "type": "mark"
     }
@@ -55257,6 +55715,37 @@
    "trader": "5935c25fb3acc3127c3d8cd9",
    "trader_req": [],
    "wiki": "https://escapefromtarkov.fandom.com/wiki/Ease_the_Move"
+  },
+  "6a76466e752258ce02073d07": {
+   "keys": [],
+   "level": 7,
+   "map": "lighthouse",
+   "name": "Cut Down to the Root",
+   "objectives": [
+    {
+     "count": 15,
+     "exit": "",
+     "fir": false,
+     "id": "6a76466e752258ce02073d0b",
+     "items": [],
+     "keys": [],
+     "ko": true,
+     "maps": [
+      "lighthouse"
+     ],
+     "optional": false,
+     "pos": "97d170e155",
+     "spots": 0,
+     "text": "Eliminate Rogues on Lighthouse",
+     "type": "shoot"
+    }
+   ],
+   "requires": [
+    "6a763f35ce9a947b4d0918b6:complete"
+   ],
+   "trader": "5c0647fdd443bc2504c2d371",
+   "trader_req": [],
+   "wiki": "https://escapefromtarkov.fandom.com/wiki/Cut_Down_to_the_Root"
   },
   "6a7ae35b2dbf91eb050af95a": {
    "keys": [],
@@ -55445,8 +55934,8 @@
       "lighthouse"
      ],
      "optional": false,
-     "pos": "99b1a57e72",
-     "spots": 1,
+     "pos": "97d170e155",
+     "spots": 0,
      "text": "Locate and obtain the cargo package at the Rogue chalets on Lighthouse",
      "type": "findQuestItem"
     },
@@ -55607,12 +56096,10 @@
      ],
      "keys": [],
      "ko": true,
-     "maps": [
-      "woods"
-     ],
+     "maps": [],
      "optional": false,
-     "pos": "b19af9dbd8",
-     "spots": 1,
+     "pos": "97d170e155",
+     "spots": 0,
      "text": "Locate and obtain the first smuggler case in the ZB-014 bunker on Woods",
      "type": "findQuestItem"
     },
@@ -55626,12 +56113,10 @@
      ],
      "keys": [],
      "ko": true,
-     "maps": [
-      "woods"
-     ],
+     "maps": [],
      "optional": false,
-     "pos": "927f66b1ca",
-     "spots": 1,
+     "pos": "97d170e155",
+     "spots": 0,
      "text": "Locate and obtain the second smuggler case behind the shack at the USEC checkpoint on Woods",
      "type": "findQuestItem"
     },
@@ -55659,6 +56144,629 @@
    "trader": "5ac3b934156ae10c4430e83c",
    "trader_req": [],
    "wiki": "https://escapefromtarkov.fandom.com/wiki/Sisyphus"
+  },
+  "6a880acc9216d0f5aa078305": {
+   "keys": [],
+   "level": 27,
+   "map": "the-lab",
+   "name": "To the Light - Trust but Verify",
+   "objectives": [
+    {
+     "count": 1,
+     "exit": "",
+     "fir": false,
+     "id": "6a880bd44001082437c05d53",
+     "items": [
+      "6a8993cab2713c27d90e9bb7"
+     ],
+     "keys": [],
+     "ko": true,
+     "maps": [
+      "the-lab"
+     ],
+     "optional": false,
+     "pos": "8c5a474dcb",
+     "spots": 2,
+     "text": "Stash the Hard drive with false data in the server room near the weapon testing area in The Lab (In one raid)",
+     "type": "plantQuestItem"
+    },
+    {
+     "count": 1,
+     "exit": "lab_Vent",
+     "fir": false,
+     "id": "6a8eae2837473cc3dbdc7945",
+     "items": [],
+     "keys": [],
+     "ko": true,
+     "maps": [
+      "the-lab"
+     ],
+     "optional": true,
+     "pos": "97d170e155",
+     "spots": 0,
+     "text": "After stashing the drive, you must extract through the Ventilation Shaft to complete the task",
+     "type": "extract"
+    },
+    {
+     "count": 1,
+     "exit": "lab_Vent",
+     "fir": false,
+     "id": "6a880c1633a2b62af22085cf",
+     "items": [],
+     "keys": [],
+     "ko": true,
+     "maps": [
+      "the-lab"
+     ],
+     "optional": false,
+     "pos": "97d170e155",
+     "spots": 0,
+     "text": "Extract from The Lab through the Ventilation Shaft (In one raid)",
+     "type": "extract"
+    }
+   ],
+   "requires": [],
+   "trader": "5a7c2eca46aef81a7ca2145d",
+   "trader_req": [
+    "54cb57776803fa99248b456e:level>=3",
+    "58330581ace78e27b8b10cee:level>=3",
+    "5935c25fb3acc3127c3d8cd9:level>=3",
+    "5a7c2eca46aef81a7ca2145d:level>=3",
+    "5ac3b934156ae10c4430e83c:level>=3",
+    "5c0647fdd443bc2504c2d371:level>=3"
+   ],
+   "wiki": "https://escapefromtarkov.fandom.com/wiki/To_the_Light_-_Trust_but_Verify"
+  },
+  "6a880f5d9438980c42076efe": {
+   "keys": [],
+   "level": 27,
+   "map": "customs",
+   "name": "To the Light - False Call",
+   "objectives": [
+    {
+     "count": 5,
+     "exit": "",
+     "fir": false,
+     "id": "6a88103d0ee84846e1e5082e",
+     "items": [],
+     "keys": [],
+     "ko": true,
+     "maps": [
+      "customs"
+     ],
+     "optional": false,
+     "pos": "97d170e155",
+     "spots": 0,
+     "text": "Eliminate Scavs during 21:00-06:00 on Customs (In one raid)",
+     "type": "shoot"
+    },
+    {
+     "count": 1,
+     "exit": "",
+     "fir": false,
+     "id": "6a88104524e9ca5fd7e49390",
+     "items": [],
+     "keys": [],
+     "ko": true,
+     "maps": [
+      "customs"
+     ],
+     "optional": false,
+     "pos": "97d170e155",
+     "spots": 0,
+     "text": "Eliminate PMC operatives during 21:00-06:00 on Customs (In one raid)",
+     "type": "shoot"
+    },
+    {
+     "count": 1,
+     "exit": "",
+     "fir": false,
+     "id": "6a8811ef8bf6d40f4d233b16",
+     "items": [
+      "5b4391a586f7745321235ab2"
+     ],
+     "keys": [],
+     "ko": true,
+     "maps": [
+      "customs"
+     ],
+     "optional": false,
+     "pos": "406b4a27f3",
+     "spots": 1,
+     "text": "Hide a Wi-Fi Camera at the AC unit at the convenience store near the bridge on Customs (In one raid)",
+     "type": "plantItem"
+    },
+    {
+     "count": 1,
+     "exit": "",
+     "fir": false,
+     "id": "6a884c7b2b8b030e6ab462b8",
+     "items": [
+      "62389be94d5d474bf712e709",
+      "624c0b3340357b5f566e8766"
+     ],
+     "keys": [],
+     "ko": true,
+     "maps": [
+      "customs"
+     ],
+     "optional": false,
+     "pos": "b5f5949d98",
+     "spots": 1,
+     "text": "Launch a yellow signal flare next to the bus behind the gate at the Shoreline transit on Customs (In one raid)",
+     "type": "useItem"
+    }
+   ],
+   "requires": [
+    "6a880acc9216d0f5aa078305:complete"
+   ],
+   "trader": "5a7c2eca46aef81a7ca2145d",
+   "trader_req": [],
+   "wiki": "https://escapefromtarkov.fandom.com/wiki/To_the_Light_-_False_Call"
+  },
+  "6a8814d20d25ca7b2908e13e": {
+   "keys": [],
+   "level": 27,
+   "map": "",
+   "name": "To the Light - Clip Their Wings",
+   "objectives": [
+    {
+     "count": 1,
+     "exit": "",
+     "fir": false,
+     "id": "6a88159cbdede7eda07cc034",
+     "items": [
+      "5ac78a9b86f7741cca0bbd8d"
+     ],
+     "keys": [],
+     "ko": true,
+     "maps": [
+      "woods"
+     ],
+     "optional": false,
+     "pos": "09b30622dc",
+     "spots": 1,
+     "text": "Plant a Signal jammer at the weather station on the mountain on Woods (In one raid)",
+     "type": "mark"
+    },
+    {
+     "count": 1,
+     "exit": "",
+     "fir": false,
+     "id": "6a88198560482e63f34d17de",
+     "items": [
+      "5ac78a9b86f7741cca0bbd8d"
+     ],
+     "keys": [],
+     "ko": true,
+     "maps": [
+      "woods"
+     ],
+     "optional": false,
+     "pos": "311f9089cf",
+     "spots": 1,
+     "text": "Plant a Signal jammer at the sawmill guardhouse on Woods (In one raid)",
+     "type": "mark"
+    },
+    {
+     "count": 1,
+     "exit": "WOO_TRANSIT_41",
+     "fir": false,
+     "id": "6a882dd21d79b3fd476e84ee",
+     "items": [],
+     "keys": [],
+     "ko": true,
+     "maps": [
+      "woods",
+      "woods"
+     ],
+     "optional": false,
+     "pos": "97d170e155",
+     "spots": 0,
+     "text": "Use the transit from Woods to Customs (In one raid)",
+     "type": "extract"
+    },
+    {
+     "count": 1,
+     "exit": "",
+     "fir": false,
+     "id": "6a882f2172a90c8a1ce5a88c",
+     "items": [
+      "5ac78a9b86f7741cca0bbd8d"
+     ],
+     "keys": [],
+     "ko": true,
+     "maps": [
+      "customs"
+     ],
+     "optional": false,
+     "pos": "022134d53e",
+     "spots": 1,
+     "text": "Plant a Signal jammer on the second floor of the roadside construction site on Customs (In one raid)",
+     "type": "mark"
+    },
+    {
+     "count": 1,
+     "exit": "tr_customs_shoreline",
+     "fir": false,
+     "id": "6a882f6114e73e55ffe7d539",
+     "items": [],
+     "keys": [],
+     "ko": true,
+     "maps": [
+      "customs"
+     ],
+     "optional": false,
+     "pos": "97d170e155",
+     "spots": 0,
+     "text": "Use the transit from Customs to Shoreline (In one raid)",
+     "type": "extract"
+    },
+    {
+     "count": 1,
+     "exit": "",
+     "fir": false,
+     "id": "6a885119e48c1d77ffbc248d",
+     "items": [
+      "5ac78a9b86f7741cca0bbd8d"
+     ],
+     "keys": [],
+     "ko": true,
+     "maps": [
+      "shoreline"
+     ],
+     "optional": false,
+     "pos": "ca56ae307a",
+     "spots": 1,
+     "text": "Plant a Signal jammer at the second floor archives in the Health Resort admin building on Shoreline (In one raid)",
+     "type": "mark"
+    }
+   ],
+   "requires": [
+    "6a88270efbd24b6243010e6d:complete"
+   ],
+   "trader": "5a7c2eca46aef81a7ca2145d",
+   "trader_req": [],
+   "wiki": "https://escapefromtarkov.fandom.com/wiki/To_the_Light_-_Clip_Their_Wings"
+  },
+  "6a8819620d25ca7b2908e14d": {
+   "keys": [],
+   "level": 27,
+   "map": "",
+   "name": "To the Light - Dangerous Ambitions",
+   "objectives": [
+    {
+     "count": null,
+     "exit": "",
+     "fir": false,
+     "id": "6a881ca757d0f3664a38b173",
+     "items": [],
+     "keys": [],
+     "ko": true,
+     "maps": [],
+     "optional": false,
+     "pos": "97d170e155",
+     "spots": 0,
+     "text": "Hand over the Amulet from Lightkeeper to Peacekeeper",
+     "type": "taskStatus"
+    }
+   ],
+   "requires": [
+    "6a884d69d35a46046d0e808a:complete"
+   ],
+   "trader": "5a7c2eca46aef81a7ca2145d",
+   "trader_req": [],
+   "wiki": "https://escapefromtarkov.fandom.com/wiki/To_the_Light_-_Dangerous_Ambitions"
+  },
+  "6a881bcf20dba6e9d70597a3": {
+   "keys": [],
+   "level": 27,
+   "map": "",
+   "name": "To the Light - Bite the Dust",
+   "objectives": [
+    {
+     "count": 1,
+     "exit": "",
+     "fir": false,
+     "id": "6a881cff1a7c88e19404feef",
+     "items": [
+      "6a9154224064bf7f20085de6"
+     ],
+     "keys": [],
+     "ko": true,
+     "maps": [],
+     "optional": false,
+     "pos": "97d170e155",
+     "spots": 0,
+     "text": "Hand over the evidence implicating the person behind the disruptions",
+     "type": "giveQuestItem"
+    }
+   ],
+   "requires": [
+    "6a8819620d25ca7b2908e14d:active"
+   ],
+   "trader": "5935c25fb3acc3127c3d8cd9",
+   "trader_req": [],
+   "wiki": "https://escapefromtarkov.fandom.com/wiki/To_the_Light_-_Bite_the_Dust"
+  },
+  "6a8820cb1f2b560baf0408a1": {
+   "keys": [],
+   "level": 27,
+   "map": "the-lab",
+   "name": "To the Light - A Time to Throw Stones",
+   "objectives": [
+    {
+     "count": 2,
+     "exit": "",
+     "fir": false,
+     "id": "6a882169d4e88560a8d502c4",
+     "items": [],
+     "keys": [],
+     "ko": true,
+     "maps": [
+      "the-lab",
+      "the-lab-dark"
+     ],
+     "optional": false,
+     "pos": "97d170e155",
+     "spots": 0,
+     "text": "Eliminate PMC operatives within one raid in The Lab",
+     "type": "shoot"
+    }
+   ],
+   "requires": [
+    "6a8819620d25ca7b2908e14d:complete"
+   ],
+   "trader": "5a7c2eca46aef81a7ca2145d",
+   "trader_req": [],
+   "wiki": "https://escapefromtarkov.fandom.com/wiki/To_the_Light_-_A_Time_to_Throw_Stones"
+  },
+  "6a88255e8636c03a2d09ba37": {
+   "keys": [],
+   "level": 27,
+   "map": "",
+   "name": "To the Light - The Other Side",
+   "objectives": [
+    {
+     "count": 1,
+     "exit": "",
+     "fir": false,
+     "id": "6a882691ba99684bb7ee794f",
+     "items": [
+      "6389c8c5dbfd5e4b95197e6b"
+     ],
+     "keys": [],
+     "ko": true,
+     "maps": [
+      "reserve"
+     ],
+     "optional": false,
+     "pos": "2ff3954236",
+     "spots": 3,
+     "text": "Stash the TerraGroup \"Blue Folders\" materials in any marked room on Reserve",
+     "type": "plantItem"
+    },
+    {
+     "count": 1,
+     "exit": "",
+     "fir": false,
+     "id": "6a8826a6bf5264603897739a",
+     "items": [
+      "6389c8c5dbfd5e4b95197e6b"
+     ],
+     "keys": [],
+     "ko": true,
+     "maps": [
+      "streets-of-tarkov"
+     ],
+     "optional": false,
+     "pos": "b83643e5e7",
+     "spots": 2,
+     "text": "Stash the TerraGroup \"Blue Folders\" materials in any marked room on Streets of Tarkov",
+     "type": "plantItem"
+    },
+    {
+     "count": 1,
+     "exit": "",
+     "fir": false,
+     "id": "6a8826b7496918fb7c186c54",
+     "items": [
+      "6389c8c5dbfd5e4b95197e6b"
+     ],
+     "keys": [],
+     "ko": true,
+     "maps": [
+      "customs"
+     ],
+     "optional": false,
+     "pos": "2afda51a48",
+     "spots": 1,
+     "text": "Stash the TerraGroup \"Blue Folders\" materials in the marked room on Customs",
+     "type": "plantItem"
+    }
+   ],
+   "requires": [
+    "6a8852bc184783d23e047902:complete"
+   ],
+   "trader": "5a7c2eca46aef81a7ca2145d",
+   "trader_req": [],
+   "wiki": "https://escapefromtarkov.fandom.com/wiki/To_the_Light_-_The_Other_Side"
+  },
+  "6a88270efbd24b6243010e6d": {
+   "keys": [],
+   "level": 27,
+   "map": "customs",
+   "name": "To the Light - Someone Called?",
+   "objectives": [
+    {
+     "count": 1,
+     "exit": "",
+     "fir": false,
+     "id": "6a8d558fab6e67b504260eb7",
+     "items": [],
+     "keys": [],
+     "ko": true,
+     "maps": [],
+     "optional": false,
+     "pos": "97d170e155",
+     "spots": 0,
+     "text": "Return to the Hideout",
+     "type": "extract"
+    }
+   ],
+   "requires": [
+    "6a880f5d9438980c42076efe:complete"
+   ],
+   "trader": "5a7c2eca46aef81a7ca2145d",
+   "trader_req": [],
+   "wiki": "https://escapefromtarkov.fandom.com/wiki/To_the_Light_-_Someone_Called%3F"
+  },
+  "6a884d69d35a46046d0e808a": {
+   "keys": [],
+   "level": 27,
+   "map": "",
+   "name": "To the Light - Fallen Bird",
+   "objectives": [
+    {
+     "count": 1,
+     "exit": "",
+     "fir": false,
+     "id": "6a8d55b31114675d5bc5b78a",
+     "items": [],
+     "keys": [],
+     "ko": true,
+     "maps": [],
+     "optional": false,
+     "pos": "97d170e155",
+     "spots": 0,
+     "text": "Return to the Hideout",
+     "type": "extract"
+    }
+   ],
+   "requires": [
+    "6a8814d20d25ca7b2908e13e:complete"
+   ],
+   "trader": "5a7c2eca46aef81a7ca2145d",
+   "trader_req": [],
+   "wiki": "https://escapefromtarkov.fandom.com/wiki/To_the_Light_-_Fallen_Bird"
+  },
+  "6a8852bc184783d23e047902": {
+   "keys": [],
+   "level": 27,
+   "map": "the-lab",
+   "name": "To the Light - A Time to Gather Stones",
+   "objectives": [
+    {
+     "count": 2,
+     "exit": "",
+     "fir": false,
+     "id": "6a8855a0d3d692d4e7cdc228",
+     "items": [
+      "59f32bb586f774757e1e8442",
+      "59f32c3b86f77472a31742f0",
+      "6662e9aca7e0b43baa3d5f74",
+      "6662e9cda7e0b43baa3d5f76",
+      "6662e9f37fa79a6d83730fa0",
+      "6662ea05f6259762c56f3189",
+      "675dc9d37ae1a8792107ca96",
+      "675dcb0545b1a2d108011b2b",
+      "6764202ae307804338014c1a",
+      "6764207f2fa5e32733055c4a",
+      "68418091b5b0c9e4c60f0e7a",
+      "684180bc51bf8645f7067bc8",
+      "684180ee9b6d80d840042e8a",
+      "684181208d035f60230f63f9",
+      "68df9908972cf1e1ec07256a",
+      "68df991142e96f583d042b8a",
+      "68df991dbeba86572e097ceb",
+      "68df9927a38a5e37d80df6c9",
+      "68df99975d4e135b130392ca",
+      "68df99a614ca2428b2017cd8",
+      "68df99b2f716906506098308",
+      "68df99c05d4e135b130392cc",
+      "68f0f60a121d878a2303eedb",
+      "68f0f63c645c14a02104142a",
+      "68f0f64f183146ea530330aa",
+      "68f0f662859ebec8d501b76a",
+      "68f153aa7da590b6df0515da",
+      "68f15cf222c8979ee308f495",
+      "68f15dbab2b53abd200b9378",
+      "68f15e26f1aa7e100a0ca208",
+      "68f15e53103c5d9d4f022c78",
+      "68fb41120760c7891606613c",
+      "68fb412b0760c7891606613e",
+      "68fb4143a854bc7ae80fad3e",
+      "68fb4157b280c103230e3b3c",
+      "6a3548e72a963bcdd8098649",
+      "6a3549435288a3fe6e085224",
+      "6a354a077e4ccdbe95005266",
+      "6a354a30652075cf460944c6",
+      "6a354a6240e6797a930312e5",
+      "6a354a6f8d465a55c70065c8",
+      "6a354a7e6632508bd10476d8",
+      "6a354a9a9cd7a91b45027a89",
+      "6a354aa56632508bd10476dc",
+      "6a354abe73339990030ca469",
+      "6aa2d537cfc9b36b300da067",
+      "6aa2d55e0b4e81daf20cd212",
+      "6aa2d585cfc9b36b300da06a",
+      "6aa2d5af0b4e81daf20cd215",
+      "6aa2d5d3667ebebca605d8f6",
+      "6aa2d5ee11d6c6361804dd57",
+      "6ab2d6031c7d617b290dd2b0",
+      "6ab2d68819b981e6870f35d3",
+      "6ab60a252bc101093f05029f",
+      "6ab60a4d5c0779ba1e0aabad",
+      "6ab60a57615ae75bdd0e39ce",
+      "6ab60a62d60e0dec3e04ff2c"
+     ],
+     "keys": [],
+     "ko": true,
+     "maps": [],
+     "optional": false,
+     "pos": "97d170e155",
+     "spots": 0,
+     "text": "Hand over the found in raid item: PMC dogtag (Level 30 or higher)",
+     "type": "giveItem"
+    }
+   ],
+   "requires": [
+    "6a8820cb1f2b560baf0408a1:complete"
+   ],
+   "trader": "5a7c2eca46aef81a7ca2145d",
+   "trader_req": [],
+   "wiki": "https://escapefromtarkov.fandom.com/wiki/To_the_Light_-_A_Time_to_Gather_Stones"
+  },
+  "6a885ad91006f9d30a0ed61b": {
+   "keys": [],
+   "level": 7,
+   "map": "lighthouse",
+   "name": "Preserve a Valuable Piece",
+   "objectives": [
+    {
+     "count": 7,
+     "exit": "",
+     "fir": false,
+     "id": "6a885ad91006f9d30a0ed61d",
+     "items": [],
+     "keys": [],
+     "ko": true,
+     "maps": [
+      "lighthouse"
+     ],
+     "optional": false,
+     "pos": "97d170e155",
+     "spots": 0,
+     "text": "Eliminate PMC operatives on Lighthouse",
+     "type": "shoot"
+    }
+   ],
+   "requires": [
+    "6a76466e752258ce02073d07:active"
+   ],
+   "trader": "638f541a29ffd1183d187f57",
+   "trader_req": [],
+   "wiki": "https://escapefromtarkov.fandom.com/wiki/Preserve_a_Valuable_Piece"
   },
   "6a959d33b9b22567ed0d0a4e": {
    "keys": [],
@@ -55843,6 +56951,320 @@
    "trader": "5ac3b934156ae10c4430e83c",
    "trader_req": [],
    "wiki": "https://escapefromtarkov.fandom.com/wiki/Can't_Drink_Away_Skill"
+  },
+  "6aad73ddedf6e9696e0f60d4": {
+   "keys": [],
+   "level": 20,
+   "map": "",
+   "name": "New Beginning",
+   "objectives": [
+    {
+     "count": 10,
+     "exit": "",
+     "fir": false,
+     "id": "6aad73ddedf6e9696e0f60d8",
+     "items": [],
+     "keys": [],
+     "ko": true,
+     "maps": [],
+     "optional": false,
+     "pos": "97d170e155",
+     "spots": 0,
+     "text": "Eliminate PMC operatives",
+     "type": "shoot"
+    },
+    {
+     "count": 1,
+     "exit": "",
+     "fir": false,
+     "id": "6aad73ddedf6e9696e0f60da",
+     "items": [],
+     "keys": [],
+     "ko": true,
+     "maps": [
+      "the-lab",
+      "the-lab-dark"
+     ],
+     "optional": false,
+     "pos": "97d170e155",
+     "spots": 0,
+     "text": "Survive and extract from The Lab",
+     "type": "extract"
+    },
+    {
+     "count": 2,
+     "exit": "",
+     "fir": true,
+     "id": "6aad73ddedf6e9696e0f60dc",
+     "items": [
+      "655c652d60d0ac437100fed7",
+      "655c663a6689c676ce57af85",
+      "66572b8d80b1cd4b6a67847f",
+      "6841b6b674a3c16f5e03d653",
+      "68f11224197b61ffe703b16f",
+      "68f26124b84c6e1f8a09cfff",
+      "68f26161b84c6e1f8a09d001",
+      "697cddb414e932098005748d"
+     ],
+     "keys": [],
+     "ko": true,
+     "maps": [],
+     "optional": false,
+     "pos": "97d170e155",
+     "spots": 0,
+     "text": "Hand over any found in raid PMC figurine",
+     "type": "giveItem"
+    },
+    {
+     "count": 2,
+     "exit": "",
+     "fir": true,
+     "id": "6aad73ddedf6e9696e0f60dd",
+     "items": [
+      "655c66e40b2de553b618d4b8",
+      "655c673673a43e23e857aebd",
+      "655c67782a1356436041c9c5",
+      "68f260d7b84c6e1f8a09cffd",
+      "68f261f6928cd23ddf0471fd",
+      "690c70a2a1461a01d605a1bd"
+     ],
+     "keys": [],
+     "ko": true,
+     "maps": [],
+     "optional": false,
+     "pos": "97d170e155",
+     "spots": 0,
+     "text": "Hand over any found in raid Scav figurine",
+     "type": "giveItem"
+    },
+    {
+     "count": 2,
+     "exit": "",
+     "fir": true,
+     "id": "6aad73ddedf6e9696e0f60de",
+     "items": [
+      "655c669103999d3c810c025b",
+      "655c67ab0d37ca5135388f4b",
+      "66572be36a723f7f005a066e",
+      "66572c82ad599021091c6118",
+      "66572cbdad599021091c611a"
+     ],
+     "keys": [],
+     "ko": true,
+     "maps": [],
+     "optional": false,
+     "pos": "97d170e155",
+     "spots": 0,
+     "text": "Hand over any found in raid Boss figurine",
+     "type": "giveItem"
+    },
+    {
+     "count": 2,
+     "exit": "",
+     "fir": true,
+     "id": "6aad73ddedf6e9696e0f60df",
+     "items": [
+      "68f25c64b2b53abd200b954f",
+      "68f25ce9b2b53abd200b9551",
+      "68f25da3b84c6e1f8a09cffb",
+      "68f25eba19a2b503d70dc28f",
+      "68f25eef19a2b503d70dc291",
+      "68f25f1201fb9de974058be4",
+      "68f25f3a5d977110860c3350",
+      "68f25faa22c8979ee308f4da",
+      "68f25fdf928cd23ddf0471fb",
+      "68f26063b2b53abd200b9553",
+      "68f2608301fb9de974058be6"
+     ],
+     "keys": [],
+     "ko": true,
+     "maps": [],
+     "optional": false,
+     "pos": "97d170e155",
+     "spots": 0,
+     "text": "Hand over any found in raid Trader figurine",
+     "type": "giveItem"
+    }
+   ],
+   "requires": [],
+   "trader": "5ac3b934156ae10c4430e83c",
+   "trader_req": [],
+   "wiki": "https://escapefromtarkov.fandom.com/wiki/New_Beginning_(Prestige_1)"
+  },
+  "6aad73e67a336545ed0657f3": {
+   "keys": [],
+   "level": 30,
+   "map": "",
+   "name": "New Beginning",
+   "objectives": [
+    {
+     "count": 15,
+     "exit": "",
+     "fir": false,
+     "id": "6aad73e67a336545ed0657f7",
+     "items": [],
+     "keys": [],
+     "ko": true,
+     "maps": [],
+     "optional": false,
+     "pos": "97d170e155",
+     "spots": 0,
+     "text": "Eliminate PMC operatives",
+     "type": "shoot"
+    },
+    {
+     "count": 20,
+     "exit": "",
+     "fir": false,
+     "id": "6aad73e67a336545ed0657f9",
+     "items": [],
+     "keys": [],
+     "ko": true,
+     "maps": [
+      "reserve",
+      "the-lab",
+      "the-lab-dark"
+     ],
+     "optional": false,
+     "pos": "97d170e155",
+     "spots": 0,
+     "text": "Eliminate Raiders",
+     "type": "shoot"
+    },
+    {
+     "count": 1,
+     "exit": "",
+     "fir": false,
+     "id": "6aad73e67a336545ed0657fb",
+     "items": [],
+     "keys": [],
+     "ko": true,
+     "maps": [
+      "the-lab",
+      "the-lab-dark"
+     ],
+     "optional": false,
+     "pos": "97d170e155",
+     "spots": 0,
+     "text": "Survive and extract from The Lab",
+     "type": "extract"
+    },
+    {
+     "count": 1,
+     "exit": "",
+     "fir": false,
+     "id": "6aad73e67a336545ed0657fd",
+     "items": [],
+     "keys": [],
+     "ko": true,
+     "maps": [
+      "streets-of-tarkov"
+     ],
+     "optional": false,
+     "pos": "97d170e155",
+     "spots": 0,
+     "text": "Survive and extract from Streets of Tarkov",
+     "type": "extract"
+    },
+    {
+     "count": 3,
+     "exit": "",
+     "fir": true,
+     "id": "6aad73e67a336545ed0657ff",
+     "items": [
+      "655c652d60d0ac437100fed7",
+      "655c663a6689c676ce57af85",
+      "66572b8d80b1cd4b6a67847f",
+      "6841b6b674a3c16f5e03d653",
+      "68f11224197b61ffe703b16f",
+      "68f26124b84c6e1f8a09cfff",
+      "68f26161b84c6e1f8a09d001",
+      "697cddb414e932098005748d"
+     ],
+     "keys": [],
+     "ko": true,
+     "maps": [],
+     "optional": false,
+     "pos": "97d170e155",
+     "spots": 0,
+     "text": "Hand over any found in raid PMC figurine",
+     "type": "giveItem"
+    },
+    {
+     "count": 3,
+     "exit": "",
+     "fir": true,
+     "id": "6aad73e67a336545ed065800",
+     "items": [
+      "655c66e40b2de553b618d4b8",
+      "655c673673a43e23e857aebd",
+      "655c67782a1356436041c9c5",
+      "68f260d7b84c6e1f8a09cffd",
+      "68f261f6928cd23ddf0471fd",
+      "690c70a2a1461a01d605a1bd"
+     ],
+     "keys": [],
+     "ko": true,
+     "maps": [],
+     "optional": false,
+     "pos": "97d170e155",
+     "spots": 0,
+     "text": "Hand over any found in raid Scav figurine",
+     "type": "giveItem"
+    },
+    {
+     "count": 3,
+     "exit": "",
+     "fir": true,
+     "id": "6aad73e67a336545ed065801",
+     "items": [
+      "655c669103999d3c810c025b",
+      "655c67ab0d37ca5135388f4b",
+      "66572be36a723f7f005a066e",
+      "66572c82ad599021091c6118",
+      "66572cbdad599021091c611a"
+     ],
+     "keys": [],
+     "ko": true,
+     "maps": [],
+     "optional": false,
+     "pos": "97d170e155",
+     "spots": 0,
+     "text": "Hand over any found in raid Boss figurine",
+     "type": "giveItem"
+    },
+    {
+     "count": 3,
+     "exit": "",
+     "fir": true,
+     "id": "6aad73e67a336545ed065802",
+     "items": [
+      "68f25c64b2b53abd200b954f",
+      "68f25ce9b2b53abd200b9551",
+      "68f25da3b84c6e1f8a09cffb",
+      "68f25eba19a2b503d70dc28f",
+      "68f25eef19a2b503d70dc291",
+      "68f25f1201fb9de974058be4",
+      "68f25f3a5d977110860c3350",
+      "68f25faa22c8979ee308f4da",
+      "68f25fdf928cd23ddf0471fb",
+      "68f26063b2b53abd200b9553",
+      "68f2608301fb9de974058be6"
+     ],
+     "keys": [],
+     "ko": true,
+     "maps": [],
+     "optional": false,
+     "pos": "97d170e155",
+     "spots": 0,
+     "text": "Hand over any found in raid Trader figurine",
+     "type": "giveItem"
+    }
+   ],
+   "requires": [],
+   "trader": "5ac3b934156ae10c4430e83c",
+   "trader_req": [],
+   "wiki": "https://escapefromtarkov.fandom.com/wiki/New_Beginning_(Prestige_1)"
   }
  },
  "traders": {
