@@ -2877,6 +2877,7 @@ button.goal-check:hover { border-color: var(--ok); }
 .quinni-note .quinni-img { height: 130px; }
 /* 넓은 빈자리만: 말풍선을 머리 위에 놓고 가운데 정렬. 작은 안내는 기존 모양 유지 */
 :is(#map-view, #quest-list, #story-list, #story-endings, #home-maps, #ho-summary) > .empty.quinni-note {
+  width: 100%;
   flex-direction: column; justify-content: center; gap: 16px;
   min-width: 0; margin: 0; padding: 32px 16px; box-sizing: border-box;
 }
