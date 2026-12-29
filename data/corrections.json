@@ -63,6 +63,57 @@
     }
   },
   "quests": {
+    "6afff81825e7cd0e1237ebe4": {
+        "name": "The Guiding Hand - Master of The Dark",
+        "name_en": "The Guiding Hand - Master of The Dark",
+        "trader": "예거",
+        "maps": [
+            "woods",
+            "interchange",
+            "lighthouse",
+            "customs"
+        ],
+        "objectives": [
+            {
+                "text": "삼림(Woods)에서 22:00~06:00 사이에 아무 대상이나 3명 사살하기",
+                "original": "Eliminate 3 any target during 22:00 to 06:00 on Woods"
+            },
+            {
+                "text": "인터체인지(Interchange)에서 22:00~06:00 사이에 아무 대상이나 3명 사살하기",
+                "original": "Eliminate 3 any target during 22:00 to 06:00 on Interchange"
+            },
+            {
+                "text": "등대(Lighthouse)에서 22:00~06:00 사이에 아무 대상이나 3명 사살하기",
+                "original": "Eliminate 3 any target during 22:00 to 06:00 on Lighthouse"
+            },
+            {
+                "text": "세관(Customs)에서 22:00~06:00 사이에 아무 대상이나 3명 사살하기",
+                "original": "Eliminate 3 any target during 22:00 to 06:00 on Customs"
+            }
+        ],
+        "link": "https://escapefromtarkov.fandom.com/wiki/The_Guiding_Hand_-_Master_of_The_Dark",
+        "from": "wiki",
+        "checked": "2026-12-27"
+    },
+    "6afff81825e7cd0e1237ebe3": {
+        "name": "The Guiding Hand - Blind Ones",
+        "name_en": "The Guiding Hand - Blind Ones",
+        "trader": "예거",
+        "maps": [
+            "woods",
+            "lighthouse",
+            "reserve"
+        ],
+        "objectives": [
+            {
+                "text": "삼림(Woods), 등대(Lighthouse), 리저브(Reserve) 중에서 죽지 않고 PMC 2명 사살하기",
+                "original": "Eliminate 2 PMC operatives without dying on Woods, Lighthouse, or Reserve"
+            }
+        ],
+        "link": "https://escapefromtarkov.fandom.com/wiki/The_Guiding_Hand_-_Blind_Ones",
+        "from": "wiki",
+        "checked": "2026-12-27"
+    },
     "6afff81825e7cd0e1237ebbb": {
         "name": "The Guiding Hand - Trails",
         "name_en": "The Guiding Hand - Trails",
@@ -150,11 +201,37 @@
         "checked": "2026-12-27"
     },
     "6afff81825e7cd0e1237ed7f": {
-        "name": "No One Walks Away from This Business",
+        "name": "이 바닥에서 아무도 못 빠져나간다",
         "name_en": "No One Walks Away from This Business",
         "trader": "래그맨",
+        "maps": [
+            "customs",
+            "shoreline"
+        ],
+        "objectives": [
+            {
+                "text": "세관(Customs)의 Trailer Park 탈출지점에 MS2000 마커 부착하기",
+                "original": "Mark the Trailer Park extract on Customs with an MS2000 Marker"
+            },
+            {
+                "text": "해안선(Shoreline)의 Road to Customs 탈출지점에 MS2000 마커 부착하기",
+                "original": "Mark the Road to Customs extract on Shoreline with an MS2000 Marker"
+            },
+            {
+                "text": "GPS 추적기가 달린 래그맨의 케이스 획득하기",
+                "original": "Obtain Ragman's case with the GPS tracker"
+            },
+            {
+                "text": "케이스 건네주기",
+                "original": "Hand over the case"
+            },
+            {
+                "text": "해안선(Shoreline)의 별장 마을과 헬스 리조트에서 스캐브 사살하기 (10명)",
+                "original": "Eliminate 10 Scavs at the cottages and the Health Resort on Shoreline"
+            }
+        ],
         "from": "game",
-        "checked": "2026-12-27"
+        "checked": "2026-12-28"
     },
     "64f5deac39e45b527a7c4232": {
       "objective_patch": {
