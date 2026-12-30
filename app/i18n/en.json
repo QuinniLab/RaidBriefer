@@ -1,4 +1,10 @@
 {
+  "web": {
+    "loading": "Loading…",
+    "firstNote": "The first visit takes a moment. Later visits are faster.",
+    "loadFailed": "Couldn't load. Check your internet connection and try again.",
+    "retry": "Try again"
+  },
   "common": {
     "loading": "Loading…",
     "unknownError": "Unknown error",

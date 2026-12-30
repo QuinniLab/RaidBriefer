@@ -1,0 +1,229 @@
+"""브라우저(Pyodide) 안에서 app.server 를 돌리는 연결 코드. 웹에서만 불러온다 (윈도 앱은 이 파일을 쓰지 않음).
+
+app/ 의 코드는 그대로 두고, 브라우저에서 안 되는 것만 여기서 바꿔 끼운다.
+- 뒤에서 도는 일(스레드): 브라우저에는 스레드가 없어서 요청에 답한 뒤에 하나씩 부른다 (_start_thread)
+- 데이터 받기: 일꾼(worker.js)이 미리 받아 둔 것을 쓰고, 없으면 그 자리에서 받는다 (_get)
+"""
+
+import json
+import sys
+import threading
+from pathlib import Path
+
+assert sys.platform == "emscripten", "web/bridge.py 는 브라우저에서만 씀"  # i18n-ok 개발용 오류
+
+import requests
+from js import XMLHttpRequest, navigator
+
+from app import alerts, editor, i18n, map_views, raid_pick, report_log, settings, tarkov_api
+from app.version import VERSION
+
+# github.com/.../raw/ 주소는 다른 사이트(브라우저)에서 못 받아서 원본 파일 주소로 바꿈
+_SPT_FROM = "https://github.com/SP-Tushonka/server-csharp/raw/refs/heads/"
+_SPT_TO = "https://raw.githubusercontent.com/SP-Tushonka/server-csharp/refs/heads/"
+# 끝나지 않는 반복(색인 다시 확인)과 exe 자동 업데이트 정리는 웹에서 시작하지 않음
+_SKIP = {"_index_worker", "_cleanup_background"}
+
+_fetched = {}  # 주소 → (상태 번호, 내용) 또는 (0, b"") = 받기 실패. worker.js 가 미리 넣음
+_jobs = []  # 요청에 답한 뒤에 할 일 [(Thread, [받아 둘 주소])]
+DOWNLOAD_SECONDS = 60  # 그 자리에서 받기의 전체 제한 시간 (worker.js 의 미리 받기와 같음)
+
+
+def _real_url(url: str) -> str:
+    return _SPT_TO + url[len(_SPT_FROM):] if url.startswith(_SPT_FROM) else url
+
+
+def put(url: str, status: int, body) -> None:
+    """worker.js 가 받아 온 것 (body: Uint8Array 또는 None)"""
+    _fetched[url] = (status, body.to_bytes() if body is not None else b"")
+
+
+def _download(url: str) -> tuple[int, bytes]:
+    """그 자리에서 받기 (미리 받아 두지 않은 지도 그림 등). 일꾼 안이라 기다리는 요청을 쓸 수 있음"""
+    request = XMLHttpRequest.new()
+    request.open("GET", url, False)
+    request.responseType = "arraybuffer"
+    request.timeout = DOWNLOAD_SECONDS * 1000  # 넘으면 send 가 오류 → 통신 오류로 처리
+    request.send()
+    data = request.response
+    return int(request.status), data.to_bytes() if data is not None else b""
+
+
+def _get(url, headers=None, timeout=None, stream=False, **_):
+    """requests.get 대신. 화면·저장 동작이 윈도와 같게 진짜 Response 를 만들어 돌려준다.
+    다른 사이트의 ETag 는 읽을 수 없고 If-None-Match 도 못 보내서, 내용 지문을 ETag 로 쓴다"""
+    url = _real_url(url)
+    try:
+        status, body = _fetched.pop(url) if url in _fetched else _download(url)
+    except Exception as error:
+        raise requests.ConnectionError(url) from error
+    if not status:
+        raise requests.ConnectionError(url)
+    response = requests.Response()
+    response.status_code, response.url, response._content = status, url, body
+    response._content_consumed = True
+    response.encoding = "utf-8"
+    if status == 200 and url.startswith(tarkov_api.BASE_URL):
+        import hashlib
+        etag = '"' + hashlib.sha1(body).hexdigest() + '"'
+        response.headers["ETag"] = etag
+        if (headers or {}).get("If-None-Match") == etag:
+            response.status_code, response._content = 304, b""
+    return response
+
+
+def _map_download(url: str) -> bytes:
+    response = _get(url)
+    response.raise_for_status()
+    return response.content
+
+
+def _data_urls(dev: str) -> list[str]:
+    return [f"{tarkov_api.BASE_URL}/{dev}/{name}" for name in tarkov_api.DATA_FILES]
+
+
+def _spt_urls() -> list[str]:
+    # 하루가 안 지났으면 update_spt_names 가 받지 않으므로 미리 받지도 않는다
+    import time
+    saved = tarkov_api._read_spt_names()
+    now = time.time()
+
+    def due(key):
+        at = saved.get(key, 0)
+        return not isinstance(at, (int, float)) or at > now or now - at >= tarkov_api.SPT_CHECK_SECONDS
+
+    urls = []
+    if due("checked_at"):
+        urls += [tarkov_api.SPT_BASE_URL + name for name in ("kr.json", "en.json")]
+    if due("location_checked_at"):
+        urls.append(tarkov_api.SPT_QUESTS_URL)
+    if due("event_checked_at"):
+        urls.append(tarkov_api.SPT_QUEST_CONFIG_URL)
+    return [_real_url(url) for url in urls]
+
+
+def _views_saved() -> bool:
+    """지도 설정 저장본을 읽을 수 있는지 (파일이 있어도 깨졌으면 없는 것)"""
+    try:
+        map_views._read_views()
+        return True
+    except (ValueError, OSError):
+        return False
+
+
+def _needed_now(thread) -> bool:
+    """저장본이 없어 앱이 이 일이 끝나기를 잠금으로 기다리게 되는 일. 스레드가 없어 미루면 그대로 멈춘다"""
+    name = getattr(getattr(thread, "_target", None), "__name__", "")
+    if name == "_refresh_worker":
+        return not tarkov_api._all_saved(thread._args[0])
+    return name == "_refresh_views" and not _views_saved()
+
+
+def _run_needed_jobs() -> None:
+    """미룬 뒤에 저장본이 없어진 일(다른 탭·초기화)은 다음 요청 전에 마저 함"""
+    for job in [job for job in _jobs if _needed_now(job[0])]:
+        _jobs.remove(job)
+        job[0].run()
+
+
+def _start_thread(thread) -> None:
+    """threading.Thread.start 대신. 저장본이 없어 지금 필요한 일은 바로, 나머지는 답한 뒤에"""
+    target = getattr(thread, "_target", None)
+    name = getattr(target, "__name__", "")
+    if name in _SKIP:
+        return
+    urls = []
+    if name == "_refresh_worker":
+        urls = _data_urls(thread._args[0])
+    elif name == "update_spt_names":
+        urls = _spt_urls()
+    elif name == "_refresh_views":
+        urls = [map_views.VIEWS_URL]
+    if _needed_now(thread):
+        thread.run()
+    else:
+        _jobs.append((thread, urls))
+
+
+def _browser_lang() -> str:
+    return "ko" if str(navigator.language or "").lower().startswith("ko") else "en"
+
+
+threading.Thread.start = _start_thread
+requests.get = _get
+map_views._download = _map_download
+i18n.system_lang = _browser_lang
+alerts.DEV = False  # exe 가 아니어도 개발용 정보를 화면에 내지 않음
+editor.enabled = lambda: False  # 위치 편집 도구는 웹에 없음
+
+from app import server  # noqa: E402  (위에서 바꿔 끼운 뒤에 불러옴)
+
+_client = server.app.test_client()
+
+
+def boot_urls() -> str:
+    """켤 때 미리 받아 둘 주소 (저장본이 없는 것만)"""
+    urls = []
+    if not tarkov_api._all_saved("pve"):
+        urls += _data_urls("pve")
+    if not _views_saved():
+        urls.append(map_views.VIEWS_URL)
+    return json.dumps(urls)
+
+
+def first_run() -> None:
+    """게임 폴더를 묻는 처음 설정 화면을 건너뜀 (웹에는 게임 폴더가 아직 없어 1단계를 넘을 수 없음).
+    처음 켤 때와 전체 초기화 뒤 새로고침 때. 화면을 웹에 맞추면(T10) 바뀜"""
+    try:
+        if not settings.load()["setup_done"]:
+            settings.save({"setup_done": True, "last_seen_version": VERSION})
+    except (settings.DataReadError, settings.SaveWriteError):
+        pass  # 못 읽는 설정은 그대로 두고 기존 알림(SAVE-01/02)만
+
+
+def records_changed() -> None:
+    """다른 탭이 기록을 바꿔 새로 불러온 뒤: 메모리에 들고 있던 것을 버림"""
+    raid_pick._data = None
+    report_log._data = None
+
+
+def storage_state(loaded: bool, saved: bool) -> None:
+    """브라우저 저장소를 못 읽었거나 못 썼으면 앱의 기존 알림(SAVE-01/02)을 켠다"""
+    marker = Path("raidbriefer.web.storage")
+    for failed, names in ((not loaded, settings._failed_reads), (not saved, settings._failed_writes)):
+        if failed:
+            names.add(marker)
+        else:
+            names.discard(marker)
+
+
+def save_failed_body() -> str:
+    """저장 실패 응답 내용. 윈도 앱(server.py 의 SaveWriteError 처리)과 같은 모양"""
+    return json.dumps({"error": str(settings.SaveWriteError())})
+
+
+def request(method: str, url: str, body, script_name: str):
+    """화면의 fetch 하나를 Flask 에 넘긴다 → (상태 번호, 내용 종류, 내용)"""
+    _run_needed_jobs()
+    response = _client.open(url, method=method, data=body,
+                            content_type="application/json" if body is not None else None,
+                            environ_overrides={"SCRIPT_NAME": script_name.rstrip("/"), "REMOTE_ADDR": "127.0.0.1"})
+    try:
+        return response.status_code, response.headers.get("Content-Type", ""), response.get_data()
+    finally:
+        response.close()
+
+
+def job_urls() -> str:
+    """다음에 할 뒤 일이 받아야 하는 주소. 할 일이 없으면 null"""
+    return json.dumps(_jobs[0][1] if _jobs else None)
+
+
+def run_job() -> None:
+    if _jobs:
+        thread, urls = _jobs.pop(0)
+        try:
+            thread.run()
+        finally:
+            for url in urls:
+                _fetched.pop(url, None)

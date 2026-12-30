@@ -358,7 +358,7 @@ function el(tag, className, text) {
 // 퀴니 그림 (app/static/quinni/, QuinniLab 캐릭터라 MIT 아님 → NOTICE.md). 꾸밈 그림이라 화면 읽기 프로그램은 건너뜀
 function quinniImg(pose, className) {
   const img = el("img", "quinni-img" + (className ? " " + className : ""));
-  img.src = `/static/quinni/quinni-${pose}.png`;
+  img.src = `static/quinni/quinni-${pose}.png`; // 웹 하위 경로에서도 되게 상대 주소
   img.alt = "";
   img.draggable = false;
   return img;
