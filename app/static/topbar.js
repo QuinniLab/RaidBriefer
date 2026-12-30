@@ -2,6 +2,9 @@
 // - 서버의 /api/state 를 2초마다 물어봄 (서버가 게임 로그를 지켜보고 있음)
 // - 시계는 1초마다 다시 계산
 
+// 웹 버전: 게임 폴더·로그가 없음 (app/server.py 가 html 에 data-web 을 붙임)
+const IS_WEB = document.documentElement.hasAttribute("data-web");
+
 const topbar = {
   state: { status: "off" },
   endedUntil: 0,
@@ -212,6 +215,24 @@ function drawGameMode(mode) {
   });
 }
 drawGameMode(document.documentElement.dataset.mode);
+// 웹: 모드를 직접 고름 (상단바 + 처음 설정). 저장하고 그 모드 기록으로 새로 불러옴
+if (IS_WEB) {
+  document.querySelectorAll("[data-pick-mode]").forEach((button) => button.addEventListener("click", async () => {
+    const mode = button.dataset.pickMode;
+    if (mode === PAGE_MODE) return;
+    try {
+      const res = await fetch("/api/settings", {
+        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ view_mode: mode }),
+      });
+      if (!res.ok) throw new Error();
+    } catch (error) {
+      alert(t("common.saveFailedShort"));
+      return;
+    }
+    try { sessionStorage.setItem(MODE_MOVED_KEY, PAGE_MODE); } catch (error) { /* 안내만 빠짐 */ }
+    location.reload();
+  }));
+}
 (() => {
   let from = null;
   try {

@@ -2911,3 +2911,17 @@ button.goal-check:hover { border-color: var(--ok); }
 .footer-text { display: flex; align-items: center; gap: 8px; }
 .quinni-footer { height: 22px; display: none; }
 body:has(#tab-home:not([hidden])) .quinni-footer { display: block; }
+
+/* ---------- 웹 버전에서만 (html[data-web], app/server.py) ---------- */
+html[data-web] .app-only { display: none !important; }
+/* 게임 모드 표시가 누르는 버튼 */
+button.mode-chip { justify-content: center; border: 0; background: transparent; font: inherit; cursor: pointer; }
+button.mode-chip:not(.current):hover { color: var(--text); }
+/* 윈도 앱 내려받기 안내 */
+.web-app-banner > div { flex: 1; }
+.web-app-banner a {
+  flex: none; display: inline-flex; align-items: center; justify-content: center; height: 32px; padding: 0 16px;
+  border-radius: var(--radius); border: 1px solid var(--accent); background: var(--accent); color: var(--accent-ink);
+  font-size: 14px; font-weight: 700; white-space: nowrap; text-decoration: none;
+}
+#setup-skip { margin-right: auto; }

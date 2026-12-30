@@ -16,7 +16,6 @@ import requests
 from js import XMLHttpRequest, navigator
 
 from app import alerts, editor, i18n, map_views, raid_pick, report_log, settings, tarkov_api
-from app.version import VERSION
 
 # github.com/.../raw/ 주소는 다른 사이트(브라우저)에서 못 받아서 원본 파일 주소로 바꿈
 _SPT_FROM = "https://github.com/SP-Tushonka/server-csharp/raw/refs/heads/"
@@ -155,30 +154,28 @@ map_views._download = _map_download
 i18n.system_lang = _browser_lang
 alerts.DEV = False  # exe 가 아니어도 개발용 정보를 화면에 내지 않음
 editor.enabled = lambda: False  # 위치 편집 도구는 웹에 없음
+_report_info = alerts.report_info
+alerts.report_info = lambda: {**_report_info(), "windows": "web"}  # 브라우저 안에서는 Windows 판을 알 수 없음
 
 from app import server  # noqa: E402  (위에서 바꿔 끼운 뒤에 불러옴)
 
+server.app.config["RB_WEB"] = True  # 화면을 웹에 맞춰 그림
 _client = server.app.test_client()
 
 
 def boot_urls() -> str:
     """켤 때 미리 받아 둘 주소 (저장본이 없는 것만)"""
     urls = []
-    if not tarkov_api._all_saved("pve"):
-        urls += _data_urls("pve")
+    try:
+        chosen = tarkov_api.DEV_MODES[settings.load()["last_mode"]]  # 고른 게임 모드의 데이터도 한꺼번에
+    except settings.DataReadError:
+        chosen = "pve"
+    for dev in dict.fromkeys(("pve", chosen)):
+        if not tarkov_api._all_saved(dev):
+            urls += _data_urls(dev)
     if not _views_saved():
         urls.append(map_views.VIEWS_URL)
     return json.dumps(urls)
-
-
-def first_run() -> None:
-    """게임 폴더를 묻는 처음 설정 화면을 건너뜀 (웹에는 게임 폴더가 아직 없어 1단계를 넘을 수 없음).
-    처음 켤 때와 전체 초기화 뒤 새로고침 때. 화면을 웹에 맞추면(T10) 바뀜"""
-    try:
-        if not settings.load()["setup_done"]:
-            settings.save({"setup_done": True, "last_seen_version": VERSION})
-    except (settings.DataReadError, settings.SaveWriteError):
-        pass  # 못 읽는 설정은 그대로 두고 기존 알림(SAVE-01/02)만
 
 
 def records_changed() -> None:
@@ -202,10 +199,10 @@ def save_failed_body() -> str:
     return json.dumps({"error": str(settings.SaveWriteError())})
 
 
-def request(method: str, url: str, body, script_name: str):
+def request(method: str, url: str, body, script_name: str, mode: str = ""):
     """화면의 fetch 하나를 Flask 에 넘긴다 → (상태 번호, 내용 종류, 내용)"""
     _run_needed_jobs()
-    response = _client.open(url, method=method, data=body,
+    response = _client.open(url, method=method, data=body, headers={"X-RB-Mode": mode} if mode else None,
                             content_type="application/json" if body is not None else None,
                             environ_overrides={"SCRIPT_NAME": script_name.rstrip("/"), "REMOTE_ADDR": "127.0.0.1"})
     try:

@@ -3,7 +3,50 @@
     "loading": "Loading…",
     "firstNote": "The first visit takes a moment. Later visits are faster.",
     "loadFailed": "Couldn't load. Check your internet connection and try again.",
-    "retry": "Try again"
+    "retry": "Try again",
+    "pickMode": "Choose game mode",
+    "skip": "Skip",
+    "appTitle": "Auto-switching needs the Windows app",
+    "appBody": "It follows you into the map and tracks your quests on its own.",
+    "appDownload": "Get the Windows app",
+    "replace": {
+      "setup": {
+        "sub": "Set your active quests and hideout to get going.<br>You can also do this later in Settings.",
+        "foundQuests": "Active quests picked: {n}",
+        "questHelp": "Check your in-game quest screen and add your active quests below. <small>(Leave out daily and weekly tasks.)</small>",
+        "addTitle": "Add active quests",
+        "addHelp": "Adding a quest <b>marks the earlier ones in its chain as completed</b>.",
+        "noneAdded": "None yet. Search below to add them."
+      },
+      "quinni": {
+        "home": "All set! Pick the map you want to run."
+      },
+      "settings": {
+        "setupHelp": "Set your active quests and hideout levels again.<br><b>Your checks are kept.</b>",
+        "resetHelp": "Deletes hidden quests, hand-in checks, story progress, quests you added, hideout levels, item checks and edition\\n        <b>for every game mode</b>, then starts over. This cannot be undone.",
+        "resetFailed": "Couldn't reset. Reload the page and try again.",
+        "noServer": "Couldn't save. Reload the page and try again."
+      },
+      "quest": {
+        "footerAllLogs": "Based on the quests you picked",
+        "saveHideFailed": "Couldn't save the hidden quest. Reload the page and try again.",
+        "saveCheckFailed": "Couldn't save the check. Reload the page and try again."
+      },
+      "alerts": {
+        "noLogFiles": "⚠ Do not upload game log files (they contain login data)",
+        "codes": {
+          "SAVE-01": {
+            "body": "Couldn't read the records saved in this browser. Saving is paused to protect them."
+          },
+          "SAVE-02": {
+            "body": "The browser may be out of storage or blocking it. Your last change was not saved."
+          },
+          "ERR": {
+            "body": "Something went wrong that the app couldn't handle. Please report it with [Copy report]. If you've reported it or it's fine, press [Got it]."
+          }
+        }
+      }
+    }
   },
   "common": {
     "loading": "Loading…",

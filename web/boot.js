@@ -25,7 +25,8 @@
         waiting.delete(id);
         reject(new DOMException("aborted", "AbortError"));
       }, { once: true });
-      worker.postMessage({ id, method, url, body });
+      // 화면이 보여 주는 게임 모드도 같이 (server.py require_page_mode)
+      worker.postMessage({ id, method, url, body, mode: document.documentElement.dataset.mode });
     });
   }
 
@@ -79,6 +80,12 @@
       const resolve = waiting.get(data.id);
       if (!resolve) return;
       waiting.delete(data.id);
+      // 다른 탭에서 게임 모드를 바꿈 → 이 응답은 버리고 새 모드로 다시 (server.py require_page_mode)
+      if (data.status === 409 && new TextDecoder().decode(data.body).includes('"mode_changed"')) {
+        try { sessionStorage.setItem("raidbriefer-mode-moved", document.documentElement.dataset.mode); } catch (error) { /* 안내만 빠짐 */ }
+        location.reload();
+        return;
+      }
       resolve(new Response(data.body, { status: data.status, headers: { "Content-Type": data.contentType || "" } }));
     }
   };

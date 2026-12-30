@@ -268,14 +268,13 @@ async function boot(wheels) {
   const results = await prefetch(JSON.parse(bridge.boot_urls()));
   await withFiles(() => {
     give(results);
-    bridge.first_run();
   });
 }
 
-function call({ method, url, body }) {
+function call({ method, url, body, mode }) {
   const work = () => {
     // Pyodide 0.28 은 null 을 None 이 아닌 값으로 바꾸므로 본문이 없으면 undefined
-    const result = bridge.request(method, url, body ?? undefined, base);
+    const result = bridge.request(method, url, body ?? undefined, base, mode ?? "");
     const [status, type, data] = result.toJs();
     result.destroy();
     return { status, contentType: type, body: data };
