@@ -2,6 +2,13 @@
 // - 서버의 /api/state 를 2초마다 물어봄 (서버가 게임 로그를 지켜보고 있음)
 // - 시계는 1초마다 다시 계산
 
+// 웹 버전: 게임 폴더·로그가 없음 (app/server.py 가 html 에 data-web 을 붙임)
+const IS_WEB = document.documentElement.hasAttribute("data-web");
+// 웹에서 게임 폴더를 연결하지 않음 = 퀘스트를 직접 고르는 화면 (연결하면 html 에 data-linked)
+const isManualOnly = () => IS_WEB && !document.documentElement.hasAttribute("data-linked");
+
+let drawLinkButtons = () => {};  // 웹에서 게임 폴더를 연결했을 때의 버튼 상태 (아래에서 채움)
+
 const topbar = {
   state: { status: "off" },
   endedUntil: 0,
@@ -45,6 +52,7 @@ function drawClock(id, time) {
 }
 
 function drawTopbar() {
+  drawLinkButtons();
   const now = Date.now();
   drawClock("clock-a", tarkovTime(now, 0));
   drawClock("clock-b", tarkovTime(now, 12));
@@ -212,6 +220,25 @@ function drawGameMode(mode) {
   });
 }
 drawGameMode(document.documentElement.dataset.mode);
+// 웹: 모드를 직접 고름 (상단바 + 처음 설정). 저장하고 그 모드 기록으로 새로 불러옴.
+// 게임 폴더를 연결해 로그로 모드를 알면 윈도 앱처럼 로그를 따름 (버튼은 눌리지 않음)
+if (IS_WEB) {
+  document.querySelectorAll("[data-pick-mode]").forEach((button) => button.addEventListener("click", async () => {
+    const mode = button.dataset.pickMode;
+    if (mode === PAGE_MODE) return;
+    try {
+      const res = await fetch("/api/settings", {
+        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ view_mode: mode }),
+      });
+      if (!res.ok) throw new Error();
+    } catch (error) {
+      alert(t("common.saveFailedShort"));
+      return;
+    }
+    try { sessionStorage.setItem(MODE_MOVED_KEY, PAGE_MODE); } catch (error) { /* 안내만 빠짐 */ }
+    location.reload();
+  }));
+}
 (() => {
   let from = null;
   try {
@@ -290,6 +317,213 @@ function pollState() {
     statePollTimer = setTimeout(pollState, topbar.state.log_reading ? 250 : 2000);
   });
   return statePollPromise;
+}
+
+// ---------- 웹: 게임 폴더 연결 (고르기·읽기는 web/boot.js 의 rbLink) ----------
+if (IS_WEB && window.rbLink) {
+  const LINK_ERRORS = { no_logs: "errorNoLogs", denied: "errorDenied", failed: "errorFailed", forget: "errorForget" };
+  const TITLES = { off: "offTitle", unsupported: "unsupportedTitle", permission: "permissionTitle", reading: "readingTitle", on: "onTitle" };
+  const BODIES = { off: "offBody", unsupported: "unsupportedBody", permission: "permissionBody", reading: "readingBody" };
+  let wasLinked = false;
+
+  // 연결하면 게임 기록을 말하는 문장도 윈도 앱 것으로 (server.py 의 web.original)
+  const swapWords = (from) => {
+    const merge = (target, over) => Object.entries(over).forEach(([key, value]) => {
+      if (value && typeof value === "object") merge(target[key] ||= {}, value);
+      else target[key] = value;
+    });
+    merge(window.I18N, JSON.parse(JSON.stringify(from)));
+  };
+
+  const drawLobbyButton = () => {
+    document.getElementById("link-lobby-top").hidden =
+      !(wasLinked && (topbar.state.status === "raid" || topbar.state.status === "loading"));
+    const known = wasLinked && !!topbar.state.game_mode;
+    document.querySelectorAll("[data-pick-mode]").forEach((button) => { button.disabled = known; });
+    const pill = document.getElementById("raid-state");
+    if (wasLinked) {
+      pill.setAttribute("role", "button");
+      pill.setAttribute("tabindex", "0");
+      pill.setAttribute("aria-haspopup", "true");
+    } else {
+      ["role", "tabindex", "aria-haspopup"].forEach((name) => pill.removeAttribute(name));
+      showMenu(false);
+    }
+  };
+
+  // 게임 상태 알약을 누르면 [로비로]·[연결 끊기]
+  const showMenu = (open) => {
+    const menu = document.getElementById("link-menu");
+    if (open) {
+      const box = document.getElementById("raid-state").getBoundingClientRect();
+      menu.style.left = `${box.left}px`;
+      menu.style.top = `${box.bottom + 4}px`;
+    }
+    menu.hidden = !open;
+    if (open) window.rbLink.shotsLook();  // 상태 줄: 폴더를 지금 한 번 살펴봄
+    document.getElementById("raid-state").setAttribute("aria-expanded", String(open));
+  };
+  const toggleMenu = () => showMenu(wasLinked && document.getElementById("link-menu").hidden);
+  document.getElementById("raid-state").addEventListener("click", toggleMenu);
+  document.getElementById("raid-state").addEventListener("keydown", (event) => {
+    if (event.key !== "Enter" && event.key !== " ") return;
+    event.preventDefault();
+    toggleMenu();
+  });
+  document.addEventListener("click", (event) => {
+    if (!event.target.closest("#raid-state, #link-menu")) showMenu(false);
+  });
+  document.addEventListener("keydown", (event) => { if (event.key === "Escape") showMenu(false); });
+  window.addEventListener("scroll", () => showMenu(false));
+
+  // 홈의 한 줄 칸: [자세히]
+  let openDetails = false;
+  const drawDetails = () => {
+    document.getElementById("web-link-details").hidden = !openDetails;
+    const more = document.getElementById("web-link-more");
+    more.textContent = t(`web.link.${openDetails ? "less" : "more"}`);
+    more.setAttribute("aria-expanded", String(openDetails));
+  };
+  document.getElementById("web-link-more").addEventListener("click", () => { openDetails = !openDetails; drawDetails(); });
+
+  const drawLink = () => {
+    const link = window.rbLink.view();
+    const box = document.getElementById("web-link");
+    if (box.dataset.state !== link.state) openDetails = link.error === "forget";  // 그때는 [연결 끊기]가 보여야 함
+    box.dataset.state = link.state;
+    box.hidden = link.state === "on";
+    box.querySelectorAll("[data-show]").forEach((node) => { node.hidden = !node.dataset.show.split(" ").includes(link.state); });
+    document.getElementById("web-link-title").textContent = t(`web.link.${TITLES[link.state]}`);
+    document.getElementById("web-link-body").textContent = BODIES[link.state] ? t(`web.link.${BODIES[link.state]}`) : "";
+    const error = document.getElementById("web-link-error");
+    error.hidden = !link.error;
+    if (link.error) error.textContent = t(`web.link.${LINK_ERRORS[link.error] || "errorFailed"}`);
+    logReadingNotice.update(link.state === "reading"
+      ? { done: link.done, total: link.total, elapsed_ms: Date.now() - link.since } : null);
+
+    const linked = link.state === "on";
+    if (linked !== wasLinked && link.state !== "reading") {
+      wasLinked = linked;
+      document.documentElement.toggleAttribute("data-linked", linked);
+      swapWords(linked ? window.I18N.web.original : window.I18N.web.replace);
+      window.dispatchEvent(new CustomEvent("settings-changed"));  // 퀘스트·지도를 다시 불러옴
+    }
+    drawShots(link);
+    drawSetup(link);
+    drawLobbyButton();
+    drawDetails();
+  };
+
+  // 내 위치: 메뉴 안의 버튼 + html data-shots (지도 안내가 봄, map.js)
+  const SHOT_ERRORS = { no_shots: "errorNone", denied: "errorDenied", failed: "errorFailed", forget: "errorForget" };
+  let lookedShots = false;
+  const drawShots = (link) => {
+    if (link.shots !== "on") lookedShots = false;
+    else if (!lookedShots) {
+      lookedShots = true;
+      window.rbLink.shotsLook();
+    }
+    document.querySelectorAll("#link-menu [data-shots]").forEach((node) => {
+      node.hidden = !node.dataset.shots.split(" ").includes(link.shots);
+    });
+    const error = document.getElementById("link-shots-error");
+    error.hidden = !link.shotsError;
+    if (link.shotsError) error.textContent = t(`web.shots.${SHOT_ERRORS[link.shotsError] || "errorFailed"}`);
+    document.getElementById("link-shots-status").textContent = shotsStatus(link);
+    if (link.shots === "off") delete document.documentElement.dataset.shots;
+    else document.documentElement.dataset.shots = link.shots;
+  };
+
+  // 처음 설정 1단계: 폴더 둘의 상태와 버튼. 문장은 연결에 맞춰 (윈도 앱 문장 ↔ web.replace)
+  const drawSetup = (link) => {
+    const byId = (id) => document.getElementById(id);
+    document.querySelectorAll("#setup [data-words]").forEach((node) => { node.innerHTML = t(node.dataset.words); });
+    const unsupported = link.state === "unsupported";
+    byId("setup-web-unsupported").hidden = !unsupported;
+    byId("setup-web-folders").hidden = unsupported;
+    const linked = link.state === "on";
+    const reading = link.state === "reading";
+    // 2단계에서 연결이 풀리면 [네]·[아니요]가 숨으니 직접 고르는 칸을 바로 엶 (기록 다시 읽기를 안 기다림)
+    if (!linked && !reading && !document.querySelector('#setup [data-page="2"]').hidden) showSetupFix(true);
+    const next = byId("setup-next-1");
+    next.disabled = reading;
+    next.textContent = t(unsupported || linked || reading ? "setup.next" : "web.setup.skipNext");
+    const status = (id, text, tone = "") => {
+      byId(id).textContent = text;
+      byId(id).className = `setup-folder-status ${tone}`;
+    };
+    const button = (id, action, label, hidden) => {
+      const node = byId(id);
+      node.dataset.link = action;  // 누르면 아래의 data-link 처리
+      node.textContent = t(label);
+      node.parentElement.hidden = hidden;
+    };
+
+    const again = link.state === "permission";
+    button("setup-game-pick", again ? "reconnect" : "pick", again ? "web.link.reconnect" : "web.setup.pickGame",
+      linked || reading);
+    if (link.error) status("setup-game-status", t(`web.link.${LINK_ERRORS[link.error] || "errorFailed"}`), "bad");
+    else if (reading) {
+      status("setup-game-status", link.total > 0
+        ? `${t("logReading.title")} · ${t("logReading.folders", { done: link.done, total: link.total })}`
+        : t("web.link.readingTitle"));
+    } else if (linked) status("setup-game-status", t("web.setup.connected"), "ok");
+    else status("setup-game-status", t(again ? "web.link.permissionTitle" : "web.setup.notYet"), again ? "bad" : "");
+
+    const shotsAgain = link.shots === "permission";
+    button("setup-shots-pick", shotsAgain ? "shotsReconnect" : "shotsPick",
+      shotsAgain ? "web.shots.reconnect" : "web.setup.pickShots", !linked || link.shots === "on");
+    if (link.shotsError) status("setup-shots-status", t(`web.shots.${SHOT_ERRORS[link.shotsError] || "errorFailed"}`), "bad");
+    else if (!linked) status("setup-shots-status", t("web.setup.gameFirst"));
+    else if (link.shots === "on") status("setup-shots-status", t("web.setup.connected"), "ok");
+    else status("setup-shots-status", t(shotsAgain ? "web.link.permissionTitle" : "web.setup.notYet"), shotsAgain ? "bad" : "");
+  };
+
+  // 내 위치 상태 줄: 켜졌는지, 어느 폴더의 좌표 사진 몇 장인지, 마지막 사진이 어떻게 됐는지
+  const shotsStatus = (link) => {
+    if (link.shots !== "on") return t(`web.shots.status_${link.shots}`);
+    const info = link.shotsInfo;
+    if (!info) return t("web.shots.status_checking");
+    const head = t("web.shots.status_on", { folder: info.folder, count: info.count });
+    if (!info.count) return `${head}\n${t("web.shots.lastNone")}`;
+    const last = link.lastShot;
+    // 레이드 중에 본 것이 폴더의 가장 새 사진보다 옛것이면, 새 사진은 읽은 적이 없는 것
+    const read = last && last.at > info.at - 1000;
+    const at = new Date(read ? last.at : info.at);
+    const day = at.toDateString() === new Date().toDateString() ? "" : `${at.getMonth() + 1}/${at.getDate()} `;
+    const time = day + at.toTimeString().slice(0, 8);
+    const line = `${head}\n${t("web.shots.last", { time, result: t(`web.shots.result_${read ? last.result : "unread"}`) })}`;
+    // 마지막 사진을 못 그렸어도 그리기 자체는 됐는지 알 수 있게
+    if (!last?.drawnAt || (read && last.drawnAt === last.at)) return line;
+    return `${line}\n${t("web.shots.lastDrawn", { time: new Date(last.drawnAt).toTimeString().slice(0, 8) })}`;
+  };
+
+  // 켤 때 이미 연결돼 있으면 다른 화면 코드가 그리기 전에 표시
+  if (window.rbLink.view().state === "on") {
+    wasLinked = true;
+    document.documentElement.setAttribute("data-linked", "");
+    swapWords(window.I18N.web.original);
+  }
+  window.addEventListener("rb-link", drawLink);
+  // 작업자 타이머가 알려 주면 바로 확인 (가려진 탭은 화면 타이머가 늦어짐)
+  window.addEventListener("rb-log-changed", () => Promise.resolve(statePollPromise).then(pollState));
+  drawLinkButtons = drawLobbyButton;  // 상단바를 그릴 때마다 (로비에서 모드만 알게 되는 때도)
+  window.addEventListener("rb-tick", drawTopbar);  // 남은 시간 경고가 가려진 탭에서도 제때
+  document.addEventListener("click", async (event) => {
+    const button = event.target.closest("[data-link]");
+    if (!button) return;
+    const action = button.dataset.link;
+    if (action !== "copy" && !action.startsWith("shots")) showMenu(false); // 내 위치는 결과를 메뉴에서 봄
+    if (action === "copy") {
+      try {
+        await navigator.clipboard.writeText(button.previousElementSibling.textContent);
+        button.textContent = t("web.link.copied");
+      } catch (error) { /* 복사가 막히면 경로를 직접 고름 */ }
+      return;
+    }
+    await window.rbLink[action]();
+  });
+  drawLink();
 }
 
 pollState();

@@ -2911,3 +2911,74 @@ button.goal-check:hover { border-color: var(--ok); }
 .footer-text { display: flex; align-items: center; gap: 8px; }
 .quinni-footer { height: 22px; display: none; }
 body:has(#tab-home:not([hidden])) .quinni-footer { display: block; }
+
+/* ---------- 웹 버전에서만 (html[data-web], app/server.py) ---------- */
+html[data-web] .app-only { display: none !important; }
+html[data-web]:not([data-linked]) .log-only { display: none !important; }  /* 게임 폴더를 연결해야 보이는 것 */
+/* 게임 모드 표시가 누르는 버튼 */
+button.mode-chip { justify-content: center; border: 0; background: transparent; font: inherit; cursor: pointer; }
+button.mode-chip:not(.current):hover { color: var(--text); }
+/* 게임 폴더 연결 안내: 한 줄, 자세한 것은 [자세히] */
+.web-link { display: block; padding: 6px 12px; }
+.web-link [hidden] { display: none !important; }
+.web-link-row { display: flex; align-items: center; gap: 8px; }
+.web-link-row b { flex: 1; min-width: 0; font-size: 14px; }
+.web-link .web-link-row button, .web-link-path button { padding: 4px 12px; font-size: 13px; }
+.web-link #web-link-details { padding-bottom: 4px; }
+.web-link-path { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.web-link-path code { user-select: all; overflow-wrap: anywhere; color: var(--text); }
+.web-link-path a { font-size: 13px; color: var(--text-dim); }
+.web-link .web-link-error { color: var(--accent); font-weight: 700; }
+html[data-web]:not([data-shots]) .map-hint { display: none; }  /* 내 위치를 켜지 않았으면 */
+.web-link button:not(.primary) { border: 1px solid var(--accent); background: transparent; color: var(--accent); }
+/* 연결한 뒤: 게임 상태 알약이 누르는 버튼 (오른쪽 작은 세모) */
+html[data-web][data-linked] #raid-state { position: relative; cursor: pointer; }
+html[data-web][data-linked] #raid-state:hover { filter: brightness(1.2); }
+html[data-web][data-linked] #raid-state::after {
+  content: ""; position: absolute; right: 4px; top: 14px; border: 3px solid transparent; border-top: 4px solid currentColor;
+}
+.link-menu {
+  position: fixed; z-index: 1000; display: flex; flex-direction: column; gap: 6px; width: 220px; padding: 10px;
+  border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface-2);
+  box-shadow: 0 8px 24px rgb(0 0 0 / .5); font-size: 13px;
+}
+.link-menu[hidden] { display: none; }
+.link-menu button {
+  display: inline-flex; align-items: center; justify-content: center; height: 30px; cursor: pointer; font: inherit;
+  border: 1px solid var(--accent); border-radius: var(--radius); background: transparent; color: var(--accent);
+}
+.link-menu p { margin: 0; font-size: 12px; color: var(--text-dim); }
+.link-menu [hidden] { display: none !important; }
+.link-menu .link-menu-status { white-space: pre-line; overflow-wrap: anywhere; color: var(--text); }
+.link-menu b:not(:first-child) { margin-top: 4px; padding-top: 8px; border-top: 1px solid var(--border); }
+.link-menu .link-menu-error { color: var(--accent); font-weight: 700; }
+.link-menu .web-link-path button { height: auto; }
+.to-lobby {
+  display: inline-flex; align-items: center; justify-content: center; flex: none; padding: 2px 10px;
+  border: 1px solid var(--accent); border-radius: var(--radius); background: transparent; color: var(--accent);
+  font: inherit; font-size: 13px; white-space: nowrap; cursor: pointer;
+}
+.to-lobby[hidden] { display: none; }
+button.mode-chip:disabled { cursor: default; }
+#setup-skip { margin-right: auto; }
+/* 처음 설정 1단계: 폴더 연결 */
+.setup-folder { margin-top: 12px; padding: 0 12px 12px; border: 1px solid var(--border); border-radius: var(--radius); }
+.setup-folder p { margin: 6px 0; }
+.setup-folder .setup-path-hint { margin: 8px 0 -2px; font-size: 12px; color: var(--text-dim); }
+.setup-folder .web-link-path { flex-wrap: nowrap; }
+.setup-folder .web-link-path code { min-width: 0; font-size: 13px; }
+.setup-folder .web-link-path button { flex: none; }
+.setup-folder .web-link-path button {
+  padding: 4px 12px; font-size: 13px; border: 1px solid var(--accent); border-radius: var(--radius); background: transparent; color: var(--accent);
+}
+.setup-folder-status { font-size: 14px; font-weight: 700; color: var(--text-dim); }
+.setup-folder-status.ok { color: var(--ok); }
+.setup-folder-status.bad { color: var(--accent); }
+.setup-folder [hidden], #setup-web-folders[hidden] { display: none !important; }
+
+/* 웹: [로비로] 가 보일 때도 960px 상단바 한 줄 (영어 화면) */
+html[data-web] .topbar:has(.to-lobby:not([hidden])) .to-lobby { padding: 2px 6px; }
+/* 영어는 맵 이름이 길어 'Left' 글자를 접어 그만큼 맵 칸에 (긴 이름: Streets of Tarkov) */
+html[data-web][lang="en"] .topbar:has(.to-lobby:not([hidden])) .raid-time { flex-basis: 96px; width: 96px; }
+html[data-web][lang="en"] .topbar:has(.to-lobby:not([hidden])) .raid-time .label { display: none; }
+html[data-web][lang="en"] .topbar:has(.to-lobby:not([hidden])) .state-pill { --state-pill-w: 174px; }

@@ -26,6 +26,7 @@ HOST = "127.0.0.1"  # 지금은 이 PC에서만 열림 (휴대폰 접속은 다�
 PORT = 8765
 
 app = Flask(__name__)
+app.config["RB_WEB"] = False  # 브라우저 안에서 돌릴 때만 True (web/bridge.py). 윈도 앱은 늘 False
 
 
 def _install_startup_profile() -> None:
@@ -203,6 +204,24 @@ def follow_game_mode():
     g.view_mode_token = view_mode.begin("pve" if editor else view_mode.detect())
 
 
+@app.before_request
+def require_page_mode():
+    """웹: 모드를 직접 고르므로, 옛 모드를 보여 주는 화면(다른 탭)은 조회도 저장도 지금 모드와 섞지 않는다.
+    화면의 모드는 web/boot.js 가 알려 주고, mode_changed 를 받으면 그 화면을 새로고침함.
+    예외: /api/state(새로고침 신호), 위치 편집 도구(늘 PvE), 모드 바꾸기 요청"""
+    path = request.path
+    if not app.config["RB_WEB"] or not path.startswith("/api/") or path == "/api/state":
+        return None
+    if path == "/api/editor" or path.startswith("/api/editor/"):
+        return None
+    page = request.headers.get("X-RB-Mode")
+    if not page or page == view_mode.get():
+        return None
+    if request.method == "POST" and path == "/api/settings" and set(request.get_json(silent=True) or {}) == {"view_mode"}:
+        return None
+    return jsonify({"error": i18n.t("server.modeChanged", lang=_safe_lang()), "mode_changed": True}), 409
+
+
 @app.teardown_request
 def end_game_mode(error=None):
     token = g.pop("view_mode_token", None)
@@ -254,8 +273,14 @@ def home():
         lang = i18n.current_lang()
     except settings.DataReadError:
         lang = i18n.system_lang()
-    return render_template("index.html", lang=lang, i18n=i18n.bundle(lang), t=lambda key, **v: i18n.t(key, lang, **v),
-                           view_mode=view_mode.get())  # 첫 화면부터 그 모드 색 (깜빡임 없이)
+    words, web = i18n.bundle(lang), app.config["RB_WEB"]
+    if web:  # 웹에서는 게임 폴더·로그를 말하는 문장을 바꿔 씀 (사전 web.replace)
+        replaced = words["web"]["replace"]
+        original = {key: words[key] for key in replaced}  # 게임 폴더를 연결하면 화면이 원래 문장으로 (topbar.js)
+        words = i18n._merge(words, replaced)
+        words["web"] = {**words["web"], "original": original}
+    return render_template("index.html", lang=lang, i18n=words, t=lambda key, **v: i18n.t(key, lang, **v),
+                           web=web, view_mode=view_mode.get())  # 첫 화면부터 그 모드 색 (깜빡임 없이)
 
 
 @app.get("/favicon.<any(ico,svg):ext>")
@@ -695,6 +720,19 @@ def api_settings_set():
     """보내는 내용: {"game_dir": "D:\\Battlestate Games\\Escape from Tarkov"}
     또는 {"find": true} → 모든 드라이브에서 자동으로 찾기"""
     body = request.get_json(silent=True) or {}
+    if "view_mode" in body:  # 웹: 게임 로그가 없어 모드를 직접 고름 → 화면은 새로고침
+        if not app.config["RB_WEB"] or body["view_mode"] not in view_mode.MODES:
+            return jsonify({"error": i18n.t("server.badRequest")}), 400
+        before = view_mode.get()
+        if body["view_mode"] != before:  # 같은 모드면 아무것도 안 바꿈
+            settings.save({"last_mode": body["view_mode"]})  # 저장에 실패하면 이번 판 고르기는 그대로
+            try:
+                raid_pick.change(clear=True)  # 다른 캐릭터의 고르기가 따라가지 않게
+            except Exception:
+                settings.save({"last_mode": before})  # 못 비우면 모드도 되돌림
+                raise
+            _invalidate_quests_cache()
+        return jsonify({"view_mode": body["view_mode"]})
     if "hideout_all" in body:  # 은신처 재료 합계에 조건 남은 시설도 합칠지 (켜기/끄기)
         if not isinstance(body["hideout_all"], bool):
             return jsonify({"error": i18n.t("server.badRequest")}), 400

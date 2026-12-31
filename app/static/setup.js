@@ -85,19 +85,22 @@ function openSetup(mode = null, gameDirOk = false) {
   const newMode = mode !== "pve";
   setupUI.get("setup-mode-note").hidden = !newMode;
   if (newMode) setupUI.get("setup-mode-note").textContent = t("setup.modeNote", { mode: t(`report.mode_${mode}`) });
-  if (newMode && gameDirOk) {
+  // 웹의 1단계는 폴더 연결. 폴더 둘 다 이미 연결했으면 PvP·시즌 첫 확인은 2단계부터
+  const link = IS_WEB ? window.rbLink?.view() : null;
+  if (newMode && (IS_WEB ? link?.state === "on" && link.shots === "on" : gameDirOk)) {
     openSetupQuests();
   } else {
     showSetupPage(1);
-    setupFindGame(false);
+    if (!IS_WEB) setupFindGame(false);
   }
 }
 
-async function finishSetup() {
+// skipped: 웹의 [건너뛰기] → 확인하지 않았으니 '로그가 지워진 것 같아요' 단서는 남김
+async function finishSetup(skipped) {
   try {
     // 2단계까지 확인했으면 '로그가 지워진 것 같아요' 단서들은 확인한 것으로 저장 (다시 안 띄움)
     const gap = setupQuests.data?.log_gap || [];
-    if (gap.length) {
+    if (gap.length && skipped !== true) {
       const res = await fetch("/api/log-gap/ok", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -124,9 +127,9 @@ async function finishSetup() {
 setupUI.get("setup-next-1").addEventListener("click", () => openSetupQuests());
 setupUI.get("setup-back-2").addEventListener("click", () => showSetupPage(1));
 setupUI.get("setup-finish").addEventListener("click", () => afterQuestStep());
-setupUI.get("setup-find").addEventListener("click", () => setupFindGame(true));
-setupUI.get("setup-check").addEventListener("click", setupCheckTyped);
-setupUI.get("setup-game-dir").addEventListener("keydown", (e) => {
+setupUI.get("setup-find")?.addEventListener("click", () => setupFindGame(true));
+setupUI.get("setup-check")?.addEventListener("click", setupCheckTyped);
+setupUI.get("setup-game-dir")?.addEventListener("keydown", (e) => {
   if (e.key === "Enter") setupCheckTyped();
 });
 
@@ -172,9 +175,14 @@ async function setupLoadQuests() {
     fetch("/api/quests"),
     setupQuests.catalog ? null : fetch("/api/quest-catalog"),
   ]);
-  setupQuests.data = await questsRes.json();
-  if (catalogRes) setupQuests.catalog = await catalogRes.json();
-  if (!questsRes.ok || setupQuests.data.error) throw new Error(setupQuests.data.error || "");
+  const data = await questsRes.json();
+  if (!questsRes.ok || data.error) throw new Error(data.error || "");
+  if (catalogRes) {
+    const catalog = await catalogRes.json();
+    if (!catalogRes.ok) throw new Error(catalog.error || "");
+    setupQuests.catalog = catalog;
+  }
+  setupQuests.data = data;
 }
 
 // ---------- 상인 칩 말풍선: 그 상인의 진행 중 퀘스트 이름 (게임 상인 화면과 맞춰 보기용) ----------
@@ -219,7 +227,7 @@ function renderSetupQuests() {
   // 목록 대신 개수로 물어봄 (직접 추가한 것도 포함 → 추가할 때마다 다시 비교)
   const ask = setupUI.get("setup-ask-count");
   ask.replaceChildren(...tNodes("setup.foundQuests", { n: el("b", "", t("setup.questCount", { n: inProgress.length })) }));
-  if (added.length) ask.append(el("small", "", t("setup.foundDetail", { log: fromLog.length, added: added.length })));
+  if (added.length && !isManualOnly()) ask.append(el("small", "", t("setup.foundDetail", { log: fromLog.length, added: added.length })));
 
   // 상인별 개수: 다른 상인만 게임에서 확인하면 됨
   const byTrader = {};
@@ -243,8 +251,8 @@ function renderSetupQuests() {
     countBox.append(chip);
   });
   closeTraderPop();
-  // 이미 직접 추가한 게 있으면 고치는 칸을 펼쳐 둠
-  if (added.length) showSetupFix(true);
+  // 이미 직접 추가한 게 있으면 고치는 칸을 펼쳐 둠 (웹은 직접 고르는 것뿐이라 늘 펼침)
+  if (added.length || isManualOnly()) showSetupFix(true);
 
   // 직접 추가한 것: ✕ 로 빼기
   setupUI.get("setup-added-count").textContent = added.length;
@@ -264,6 +272,7 @@ function renderSetupQuests() {
 // 검색 결과: 로그로 이미 아는 퀘스트(진행 중·완료·실패)와 직접 추가한 것은 뺌
 function renderSetupSearch() {
   const data = setupQuests.data;
+  if (!data || !setupQuests.catalog) return;  // 목록을 받기 전에 친 검색어는 받은 뒤 그릴 때 반영
   const known = new Set(["in_progress", "completed", "failed"].flatMap((k) => (data[k] || []).map((q) => q.id)));
   const words = setupUI.get("setup-search").value.trim().toLowerCase();
   const candidates = (setupQuests.catalog || []).filter((q) => !known.has(q.id));
@@ -336,7 +345,7 @@ window.addEventListener("log-reading", (event) => showSetupReading(event.detail)
 
 async function openSetupQuests() {
   showSetupPage(2);
-  showSetupFix(false);
+  showSetupFix(isManualOnly());
   setupQuestsLoading = true;
   showSetupReading(null);
   setupUI.get("setup-trader-counts").replaceChildren();
@@ -351,6 +360,7 @@ async function openSetupQuests() {
 }
 
 setupUI.get("setup-search").addEventListener("input", renderSetupSearch);
+setupUI.get("setup-skip")?.addEventListener("click", () => finishSetup(true));  // 웹에만 있는 [건너뛰기]
 setupUI.get("setup-yes").addEventListener("click", () => afterQuestStep());
 setupUI.get("setup-no").addEventListener("click", () => {
   showSetupFix(true);

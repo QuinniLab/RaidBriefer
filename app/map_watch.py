@@ -65,6 +65,14 @@ def _note_transit(when: datetime) -> None:
             _was_transit()
 
 
+def _close_raid_end() -> None:
+    """게임 모드가 바뀜 → 이전 모드의 '레이드 끝'은 새 모드의 맵 줄로 트랜짓이 되지 않음"""
+    if getattr(_quiet, "on", False):
+        return
+    with _raid_end_lock:
+        _raid_end["open"] = False
+
+
 def _note_scene(when: datetime) -> None:
     if getattr(_quiet, "on", False):
         return
@@ -145,6 +153,7 @@ class MapState:
     cancelled: bool = False  # 매칭을 취소해서 로비로 온 것 (레이드를 하지 않았음)
     pooled: bool = False  # 로딩이 끝나 시작 카운트다운 중 (GamePooled 뒤, GameStarted 전). 밝기만 씀
     transit: bool = False  # 레이드가 끝나고 트랜짓으로 다음 맵을 기다리는 중 (PVE transit hop 뒤, 다음 맵 로딩 전)
+    mode: str | None = None  # 마지막 서버 요청의 게임 모드. 바뀌면 다른 캐릭터라 이전 레이드 상태를 버림
 
     def __str__(self) -> str:
         when = f" ({self.since:%m-%d %H:%M:%S}부터)" if self.since else ""  # i18n-ok: 개발용 콘솔
@@ -267,6 +276,20 @@ def apply_line(state: MapState, line: str, lookup: MapLookup) -> bool:
             _bad_date_reported = True
         return False
 
+    # 모드 바꾸기는 로비에서만 됨 → 다른 모드의 서버 요청이 보이면 남아 있는 로딩·레이드·트랜짓은 끝 줄 없이 끊긴 것.
+    # '레이드 끝'으로 적지 않고 비움 (안 그러면 로비의 메모리 정리 줄이 새 모드에서 고른 퀘스트를 풀어 버림)
+    mode = quest_log.request_mode(line)
+    if mode and mode != state.mode:  # 같은 모드의 요청은 아래로 (local/end 도 서버 요청 줄)
+        previous, state.mode = state.mode, mode
+        if previous is None:
+            return False
+        _close_raid_end()
+        if state.status == LOBBY and not state.transit:
+            return False
+        state.status, state.map_id, state.map_name, state.since = LOBBY, None, None, when
+        state.cancelled, state.pooled, state.transit = True, False, False  # cancelled: 화면이 기다리지 않고 홈으로
+        return True
+
     # 트랜짓: 레이드가 끝난 줄은 보통 끝과 똑같고, 11~17초 뒤 이 줄이 나온 다음 2초 뒤 다음 맵 로딩 줄이 나온다
     # (2026-11-28 사용자 로그 트랜짓 6번 비교). 보통 끝에는 이 줄이 없음 → 시간 대신 이 줄로 트랜짓을 안다.
     # 두 곳에 씀: ① 화면이 홈으로 가지 않게 state.transit ② '이번 판' 고르기를 되살리게 _note_transit
@@ -349,14 +372,14 @@ class LogTail:
         self.lines_by_file = {}
         self.positions: dict[Path, int] = {}
         self.leftover: dict[Path, str] = {}
-        self.last_mode = None  # 이 폴더에서 마지막으로 본 게임 모드 ("pve"/"pvp"/"season"), 신고용 (PvP 거르기 전에 셈)
+        self.last_mode = None  # 이 폴더에서 마지막으로 본 게임 모드 ("pve"/"pvp"/"season"), 신고·화면 모드용
         self.mode_by_file: dict[Path, tuple[str, str]] = {}  # 파일마다 마지막 요청 (줄 시각, 모드). 파일 하나만 다시 읽혀도 나머지를 잊지 않게
 
     def _files(self) -> list[Path]:
         return ([] if self.backend_only else sorted(self.folder.glob("*application_*.log"))) + sorted(self.folder.glob("*backend_*.log"))
 
     def _update_mode(self) -> None:
-        """PvP 줄을 거르기 전에 파일마다 가장 나중 요청의 모드를 기억하고, 그중 가장 나중 것을 last_mode 로.
+        """파일마다 가장 나중 요청의 모드를 기억하고, 그중 가장 나중 것을 last_mode 로.
         교체·축소·삭제된 파일(reset_paths)은 그 파일 기록을 지우고 다시 읽은 줄로만 다시 셈 (Codex 115)"""
         for path in self.reset_paths:
             self.mode_by_file.pop(path, None)
@@ -412,9 +435,9 @@ class LogTail:
         # application, backend 두 파일의 줄을 시간 순서로 섞기
         lines.sort(key=lambda l: l[:23])
         if not self.backend_only:
+            # 게임 모드로 거르지 않는다: 지금 하는 레이드는 PvE·PvP·시즌 어느 것이든 화면이 따라가야 함.
+            # 퀘스트·체크 기록을 모드별로 나누는 일은 quest_log·progress 가 따로 함
             self._update_mode()
-            timeline = quest_log.mode_timeline(self.folder)
-            lines = [line for line in lines if quest_log.is_pve(timeline, quest_log.line_time(line))]
         return lines
 
 
@@ -436,7 +459,7 @@ def _reset_health() -> None:
 
 
 def _count_health(tail: "LogTail") -> None:
-    """PvE 거르기 전의 원래 줄로 센다 (형식이 바뀌면 거르기에서 다 빠지므로)"""
+    """시간 순서로 섞기 전, 파일에서 읽은 원래 줄로 센다"""
     lines = [line for rows in tail.lines_by_file.values() for line in rows]
     if not lines:
         return
@@ -572,7 +595,7 @@ def game_version() -> str | None:
 
 
 # 지금 게임 모드 (신고용, 2026-11-29): 지켜보는 로그 폴더에서 마지막으로 본 서버 요청 기준.
-# 게임을 새로 켜서 새 폴더가 되면 첫 요청이 올 때까지 None (모름). PvE 동작에는 쓰지 않음
+# 게임을 새로 켜서 새 폴더가 되면 첫 요청이 올 때까지 None (모름). 맵 상태 판단에는 쓰지 않음
 _mode_lock = threading.Lock()
 _mode = {"mode": None}
 
@@ -600,6 +623,13 @@ def _feed(tail: "LogTail", state: MapState, lookup: MapLookup, on_change=None) -
 
 def watch(interval: float = 1.0, on_change=print) -> None:
     """로그를 계속 지켜보다가 상태가 바뀌면 on_change(상태)를 부른다."""
+    for _ in watch_steps(on_change):
+        time.sleep(interval)
+
+
+def watch_steps(on_change=print):
+    """watch 의 한 번씩 부르는 모양. 처음 next() 는 지금 상태 맞추기, 그 뒤는 부를 때마다 한 번 확인.
+    웹(web/bridge.py)은 스레드가 없어 화면 타이머가 부름. send("lobby") = 로비로 ([로비로] 버튼, 게임 꺼짐을 알 수 없어서)"""
     lookup = MapLookup()
     state = MapState()
     folder = latest_log_folder()
@@ -613,7 +643,11 @@ def watch(interval: float = 1.0, on_change=print) -> None:
     on_change(state)
 
     while True:
-        time.sleep(interval)
+        command = yield
+        if command == "lobby":
+            state = MapState(cancelled=True, since=datetime.now())  # 취소와 같게: 화면이 기다리지 않고 홈으로
+            _reset_health()
+            on_change(state)
         newest = latest_log_folder()
         if newest != folder:  # 새 폴더나 설치 위치 변경은 빈 상태부터 다시 읽는다.
             folder, tail, state = newest, LogTail(newest) if newest else None, MapState()
