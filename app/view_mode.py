@@ -43,25 +43,48 @@ def end(token) -> None:
     _current.reset(token)
 
 
-def detect() -> str:
+def web_base(config: dict) -> str:
+    """웹에서 직접 고를 때의 로그 모드. 아직 로그를 모르면 처음 확인될 때까지 기다림."""
+    base = config.get("web_mode_base")
+    return base if base in (*MODES, "pending") else ""
+
+
+def detect(*, web: bool = False, new_visit: bool = False) -> str:
     """보여 줄 모드를 정한다: 로그로 아는 지금 모드, 모르면 마지막으로 본 모드.
     지금 모드가 마지막 모드와 다르면 설정에 기억하고, 이번 판 고르기를 비운다 (모드가 바뀌면 다른 캐릭터)"""
     from app import map_watch, raid_pick, settings
     now = map_watch.current_mode()
     try:
-        saved = settings.load().get("last_mode", "pve")
+        config = settings.load()
     except settings.DataReadError:
-        saved = "pve"  # 설정 파일을 못 읽으면 기본 (설정 오류 안내는 다른 곳에서)
+        config = {}  # 설정 파일을 못 읽으면 기본 (설정 오류 안내는 다른 곳에서)
+    saved = config.get("last_mode", "pve")
     if saved not in MODES:
         saved = "pve"
+    base = web_base(config) if web else ""
+    next_base = None
+    if base:
+        from app import game_state
+        status = game_state.get()["status"]
+        next_base = ""  # 로그 변경·새 방문·레이드 시작 때는 표시 모드가 같아도 기준을 지운다.
+        if new_visit or status in (map_watch.LOADING, map_watch.IN_RAID):
+            # 새 방문이나 레이드 시작 때 로그를 아직 모르면 마지막으로 알던 로그 모드로 돌아간다.
+            if now not in MODES and base in MODES:
+                now = base
+        elif now not in MODES or now == base:
+            return saved
+        elif base == "pending":
+            # 고를 때부터 미상이었다면 처음 확인한 로그를 비교 기준으로 삼는다.
+            next_base, now = now, saved
     if now not in MODES:
-        return saved
-    if now != saved:
+        now = saved
+    if now != saved or next_base is not None:
         # 이번 판 고르기를 먼저 비우고, 비운 뒤에만 새 모드를 기억한다 (Codex 119).
         # 어느 쪽이든 실패하면 기억하지 않으므로 다음 요청에서 둘 다 다시 시도 (비우기는 여러 번 해도 같음)
         try:
-            raid_pick.change(clear=True)
-            settings.save({"last_mode": now})
+            if now != saved:
+                raid_pick.change(clear=True)
+            settings.save({"last_mode": now}, web_mode_base=next_base)
         except Exception:
             pass  # 이번 화면은 지금 모드로
     return now

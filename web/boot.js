@@ -367,7 +367,9 @@
   async function showApp() {
     await restoring;
     clearTimeout(watchdog);
-    const res = await call("GET", "/");
+    // 새 탭·주소로 다시 방문하면 로그를 따르고, 모드 전환 등 새로고침은 직접 고른 모드를 유지한다.
+    const reload = performance.getEntriesByType("navigation")[0]?.type === "reload";
+    const res = await call("GET", reload ? "/" : "/?visit=1");
     if (!res.ok) return failed();
     const html = await res.text();
     document.open(); // window 는 그대로라 위의 fetch 연결이 남음

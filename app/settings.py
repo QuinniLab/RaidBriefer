@@ -175,7 +175,7 @@ def load() -> dict:
         return dict(_cache)
 
 
-def save(changes: dict) -> dict:
+def save(changes: dict, *, web_mode_base: str | None = None) -> dict:
     global _cache
     load()
     updates = {k: v for k, v in changes.items() if k in DEFAULTS}
@@ -201,6 +201,12 @@ def save(changes: dict) -> dict:
     with _lock:
         saved = read_saved(SETTINGS_FILE, _valid_saved)
         current = {**DEFAULTS, **saved, **updates}
+        # 웹에서만 마지막 모드와 함께 저장. 일반 설정 변경은 이 값을 건드리지 않는다.
+        if web_mode_base is not None:
+            if web_mode_base:
+                current["web_mode_base"] = web_mode_base
+            else:
+                current.pop("web_mode_base", None)
         if not _valid_saved(current):
             raise ValueError("settings-schema")
         write_saved(SETTINGS_FILE, current)
