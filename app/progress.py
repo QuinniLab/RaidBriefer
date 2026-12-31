@@ -1,6 +1,7 @@
 """사용자가 직접 체크한 내용을 저장하는 파일.
 
 - handed : 제출한 아이템            {"퀘스트id|아이템": true}
+- looking_for : 찾는 물건 고정 (아이템 묶음과 인레이드 조건별)
 - goals  : 해낸 목표 (직접 체크)     {"퀘스트id|목표id": true} (목표 id 없는 직접 적은 목표는 "#순서")
 - story  : 단계별 완료 {"단계id!": "done"}, 갈림길 {"챕터id@갈림길id": "선택지id"}
 - 저장 위치: 게임 모드마다 따로 (사람마다 다르니 Git에는 올리지 않음, docs/notes/game-modes.md)
@@ -20,7 +21,7 @@ from app import paths, quest_log, settings
 USER_DIR = paths.USER_DIR
 PROGRESS_FILE = USER_DIR / "progress.json"  # PvE 기록 (이름 그대로)
 MODES = ("pve", "pvp", "season")  # map_watch.current_mode / report_log.GAME_MODES 와 같은 이름
-KINDS = ("handed", "story", "hidden", "added", "gap_ok", "hideout", "hideout_got", "goals")
+KINDS = ("handed", "story", "hidden", "added", "gap_ok", "hideout", "hideout_got", "goals", "looking_for")
 # hideout    : 은신처 시설 레벨 {"시설id": 레벨(숫자)} (없으면 기본: 창고 1·약해 보이는 벽 1, 나머지 0)
 # hideout_got: 은신처 재료 '모았음' {"시설id|레벨|아이템id": true}
 # hidden: 안 할 퀘스트 {"퀘스트id": true}

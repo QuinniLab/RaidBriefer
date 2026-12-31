@@ -466,8 +466,7 @@ function renderHomeStory(list) {
   }
 }
 
-// 모아야 할 것: 진행 중 퀘스트 + 스토리 지금 구간의 "제출" 중 아직 제출 체크 안 한 것
-// 아직 제출 안 한 아이템 (퀘스트 + 진행 중 스토리). 홈 "뭘 모아 올까?"와 지도 서랍 "먹을 것"이 같이 씀
+// 홈과 지도에서 공통으로 쓰는 제출 전 물건과 은신처 재료
 // 돈(루블·달러·유로)은 레이드에서 먹는 물건이 아니라서 모아 올 목록에서 뺌 (퀘스트·스토리·은신처 모두)
 const MONEY_IDS = new Set(["5449016a4bdc2d6f028b456f", "5696686a4bdc2da3298b456a", "569668774bdc2da2298b4568"]);
 const MONEY_TEXT = /^(루블|달러|유로|roubles?|dollars?|euros?)(\s|\(|-|$)|\b(RUB|USD|EUR)\b/i; // i18n-ok: 데이터의 아이템 이름과 비교
@@ -477,13 +476,13 @@ function isMoney(p) {
 
 function neededItems() {
   const merged = new Map();
-  // from: 이 아이템이 필요한 곳 [{ type: "quest"|"story", id, name }]
+  // from: 이 아이템이 필요한 곳 [{ type: "quest"|"story"|"hideout", id, name }]
   const add = (p, from) => {
     if (isMoney(p)) return;
-    const key = `${p.text}|${p.fir}`;
+    const key = p.slot.key;
     const cur = merged.get(key) || { ...p, count: 0, from: [], ids: [] };
     cur.count += p.count ?? 1; // 개수가 없으면 1개, 0이면 0 (은신처 재료가 여러 시설에 걸칠 때 개수는 한 번만)
-    if (!cur.from.some((f) => f.id === from.id)) cur.from.push(from);
+    if (!cur.from.some((f) => f.type === from.type && f.id === from.id)) cur.from.push(from);
     (p.ids || []).forEach((id) => { if (!cur.ids.includes(id)) cur.ids.push(id); });
     merged.set(key, cur);
   };
@@ -499,51 +498,156 @@ function neededItems() {
   // 은신처 다음 레벨 재료 ('모았음' 체크한 건 이미 빠져 있음). 인레이드가 아니어도 전부 (사용자 결정)
   const hideoutTotals = (typeof hideout !== "undefined" && hideout.data && hideout.data.totals) || [];
   hideoutTotals.forEach((tot) => {
-    const p = { kind: "제출", text: tot.name, count: tot.count, fir: tot.fir, ids: [tot.id] };
+    const p = { kind: "제출", text: tot.name, count: tot.count, fir: tot.fir, ids: [tot.id], slot: tot.slot };
     tot.from.forEach((station, i) => add({ ...p, count: i === 0 ? tot.count : 0 }, { type: "hideout", id: `hideout:${station}`, name: t("home.hideoutSource", { station }) }));
   });
   return [...merged.values()];
 }
 
-function renderHomeCollect() {
-  const box = document.getElementById("home-collect");
-  box.replaceChildren();
-  const items = neededItems();
-  if (!items.length) {
-    box.append(el("p", "home-none", t("home.nothingToCollect")));
-    return;
-  }
-  // 인레이드(레이드에서 직접 찾아야 함) / 아무거나(사거나 가진 걸로 가능)
-  [[t("home.groupFir"), items.filter((i) => i.fir)], [t("home.groupAny"), items.filter((i) => !i.fir)]]
-    .forEach(([title, list]) => {
-      if (!list.length) return;
-      box.append(el("p", "home-label", t("home.groupCount", { title, n: list.length })));
-      // 아이콘 + 개수로 짧게 (은신처 재료까지 넣으면 글자 목록은 화면 한 장이 넘음). 이름은 마우스를 올리면
-      const row = el("div", "collect-icons");
-      list.sort((a, b) => b.count - a.count).forEach((p) => {
-        const chip = el("button", "collect-icon");
-        chip.type = "button";
-        chip.title = `${p.text}${p.count > 1 ? ` ×${p.count.toLocaleString()}` : ""}\n` +
-          t("home.collectNeededBy", { list: p.from.map((f) => f.name).join(", ") });
-        chip.addEventListener("click", () => goToSource(p.from));
-        const id = (p.ids || [])[0];
-        const short = p.text.split(" / ")[0].replace(/\s*\([^)]*\)/g, "").trim();
-        if (id) {
-          const img = el("img");
-          img.src = `https://assets.tarkov.dev/${id}-icon.webp`;
-          img.alt = short;
-          img.onerror = () => img.replaceWith(el("span", "collect-text", short));
-          chip.append(img);
-        } else {
-          chip.append(el("span", "collect-text", short)); // 아이콘을 모르면(아무 무기 등) 짧은 이름
-        }
-        if (p.count > 1) chip.append(el("b", "collect-count", `×${p.count.toLocaleString()}`));
-        if (p.from.some((f) => f.type === "hideout")) chip.append(el("i", "collect-ho", t("home.hideoutBadge"))); // 은신처 재료 표시
-        row.append(chip);
+const picker = document.getElementById("item-picker");
+const pickerSearch = document.getElementById("picker-search");
+const pickerList = document.getElementById("picker-list");
+let pickerKind = "all";
+let pinError = false;
+
+function toggleLookingFor(key) {
+  // 한 번에 한 칸만 저장한다. 제출·건설로 화면에서 사라진 고정값은 그대로 둔다.
+  return queueChecks(async () => {
+    const value = !state.looking_for[key];
+    try {
+      const res = await fetch("/api/check/looking_for", {
+        method: "POST", headers: { "Content-Type": "application/json", "X-RB-Mode": PAGE_MODE },
+        body: JSON.stringify({ key, value }),
       });
-      box.append(row);
-    });
+      if (!res.ok) throw new Error();
+      state.looking_for = await res.json();
+      pinError = false;
+    } catch {
+      pinError = true;
+      showCheckError("quest.saveCheckFailed");
+    }
+    notifyChanged("looking-for-changed");
+  });
 }
+
+function itemSources(p) {
+  return p.from.map(f => f.name).join(", ");
+}
+
+function itemName(p) {
+  const first = p.slot.name || p.text.split(" / ")[0];
+  return p.slot.more ? t("home.pickMore", { name: first, n: p.slot.more }) : first;
+}
+
+function itemButton(p, remove = false) {
+  const slot = el("button", "slot");
+  slot.type = "button";
+  slot.classList.toggle("slot-key", p.slot.is_key);
+  slot.dataset.pin = p.slot.key;
+  slot.setAttribute("aria-pressed", String(!!state.looking_for[p.slot.key]));
+  const count = "×" + p.count.toLocaleString();
+  const short = p.slot.short || p.slot.name || p.text.split(" / ")[0];
+  if (p.ids.length) {
+    const img = el("img");
+    img.alt = "";
+    img.addEventListener("error", () => img.remove());
+    img.src = `https://assets.tarkov.dev/${p.ids[0]}-icon.webp`;
+    slot.append(img);
+  }
+  slot.append(el("span", "slot-name", short), el("span", "slot-count", count));
+  if (p.fir) slot.append(el("span", "slot-fir"));
+  if (remove) slot.append(el("span", "slot-remove", "✕"));
+  appTip.item(slot, itemName(p), [
+    [t("home.pickCount"), count],
+    [t("home.pickCondition"), t(p.fir ? "home.groupFir" : "home.groupAny")],
+    [t("home.pickNeed"), itemSources(p)],
+  ]);
+  slot.addEventListener("click", () => toggleLookingFor(p.slot.key));
+  return slot;
+}
+
+// 홈과 지도에서 각각 현재 필요한 것만 골라 같은 모양으로 그린다.
+function renderPins(panel, items, title, action) {
+  const pins = items.filter(p => state.looking_for[p.slot.key]);
+  const label = el("div", "item-label", title);
+  label.append(el("b", "", pins.length));
+  const body = el("div", "item-body");
+  const row = el("div", "item-row pinned");
+  if (!pins.length) row.append(el("div", "item-empty", t("home.pinsEmpty")));
+  for (const p of pins) {
+    const button = itemButton(p, true);
+    if (panel.id === "loot-bar" || pins.length > 4) {
+      row.append(button);
+    } else {
+      const card = el("div", "item-card");
+      const text = el("div");
+      text.append(el("b", "", itemName(p)), el("small", "", itemSources(p)));
+      card.append(button, text);
+      row.append(card);
+    }
+  }
+  body.append(row);
+  if (pinError) body.append(el("div", "pin-error", t("quest.saveCheckFailed")));
+  panel.replaceChildren(label, body, action);
+  return body;
+}
+
+function renderPicker(items) {
+  const y = pickerList.scrollTop;
+  const query = pickerSearch.value.trim().toLowerCase();
+  pickerList.replaceChildren();
+  for (const b of picker.querySelectorAll("[data-kind]")) {
+    b.setAttribute("aria-pressed", String(b.dataset.kind === pickerKind));
+  }
+  const active = el("div", "item-row");
+  const stations = el("div", "item-row");
+  for (const p of items) {
+    if (pickerKind !== "all" && !!p.fir !== (pickerKind === "fir")) continue;
+    if (![p.text, p.slot.short, p.slot.name, itemSources(p)].some(v => v && v.toLowerCase().includes(query))) continue;
+    // 퀘스트와 은신처 양쪽에 필요하면 첫 묶음에 한 번만 표시한다.
+    const row = p.from.some(f => f.type !== "hideout") ? active : stations;
+    row.append(itemButton(p));
+  }
+  for (const [row, title] of [[active, t("home.pickActive")], [stations, t("tabs.hideout")]]) {
+    if (row.childElementCount) {
+      pickerList.append(el("h3", "", t("home.pickGroup", { title, n: row.childElementCount })), row);
+    }
+  }
+  if (!pickerList.childElementCount) pickerList.append(el("div", "item-empty", t("home.pickEmpty")));
+  pickerList.scrollTop = y;
+}
+
+const openPicker = el("button", "item-action", t("home.pickButton"));
+openPicker.type = "button";
+openPicker.setAttribute("aria-haspopup", "dialog");
+openPicker.addEventListener("click", () => {
+  picker.showModal();
+  renderPicker(neededItems());
+});
+
+function renderHomeCollect(refreshPicker = true) {
+  const items = neededItems();
+  renderPins(document.getElementById("home-collect"), items, t("home.collectTitle"), openPicker);
+  if (refreshPicker && picker.open) renderPicker(items);
+}
+
+pickerSearch.addEventListener("input", () => renderPicker(neededItems()));
+picker.querySelectorAll("[data-kind]").forEach(button => button.addEventListener("click", () => {
+  pickerKind = button.dataset.kind;
+  renderPicker(neededItems());
+}));
+document.getElementById("picker-close").addEventListener("click", () => picker.close());
+document.addEventListener("looking-for-changed", () => {
+  // 고를 때는 목록을 다시 만들지 않아 스크롤과 키보드 초점을 유지한다.
+  pickerList.querySelectorAll("[data-pin]").forEach(b => {
+    b.setAttribute("aria-pressed", String(!!state.looking_for[b.dataset.pin]));
+  });
+  const error = picker.querySelector(".pin-error");
+  error.textContent = pinError ? t("quest.saveCheckFailed") : "";
+  error.hidden = !pinError;
+  renderHomeCollect(false);
+});
+renderHomeCollect();
 
 // 아이템을 누르면: 퀘스트에 필요하면 퀘스트 탭의 그 퀘스트들로, 스토리만이면 그 챕터로
 function goToSource(from) {
@@ -579,7 +683,7 @@ function renderHome() {
 }
 
 document.addEventListener("quests-changed", renderHome);
-document.addEventListener("hideout-changed", renderHome); // 은신처 체크·건설 완료하면 '뭘 모아 올까?'도 다시
+document.addEventListener("hideout-changed", renderHome); // 은신처 체크·건설 완료하면 '찾는 것'도 다시
 document.addEventListener("story-changed", renderHome);
 document.addEventListener("raid-pick-changed", renderHome); // '이번 판' 고르기 (지도 서랍에서 고르거나 레이드가 끝나 풀려도)
 

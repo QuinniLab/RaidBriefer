@@ -740,6 +740,11 @@ def build() -> dict:
                 prep["hand_id"] = "manual:" + str(index)
                 original = (details.get("prep") or [])[index]
                 prep["legacy_texts"] = list(dict.fromkeys(filter(None, [original.get("text"), original.get("text_en")])))
+            if prep["kind"] == "제출":
+                text = prep["text"]
+                if not prep.get("ids") and prep.get("legacy_texts"):
+                    text = prep["legacy_texts"][0]
+                prep["slot"] = tarkov_api.item_slot(prep.get("ids"), text, prep["fir"], item_tr)
         # 직접 적은 준비물이 dev 준비물을 바꿨으면, 없어진 '제출' 칩을 따라가던 목표는 직접 체크로 되돌림
         hand_ids = {p.get("hand_id") for p in entry["prep"] if p["kind"] == "제출"}
         for objective in entry["objectives"]:

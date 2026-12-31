@@ -208,11 +208,13 @@ def follow_game_mode():
 
 @app.before_request
 def require_page_mode():
-    """웹: 모드를 직접 고르므로, 옛 모드를 보여 주는 화면(다른 탭)은 조회도 저장도 지금 모드와 섞지 않는다.
-    화면의 모드는 web/boot.js 가 알려 주고, mode_changed 를 받으면 그 화면을 새로고침함.
+    """웹과 윈도 찾는 것: 모드 전환 중 옛 모드를 보여 주는 화면(다른 탭)은 조회도 저장도 지금 모드와 섞지 않는다.
+    웹은 web/boot.js, 윈도는 찾는 것 요청에서 화면의 모드를 보낸다.
     예외: /api/state(새로고침 신호), 위치 편집 도구(늘 PvE), 모드 바꾸기 요청"""
     path = request.path
-    if not app.config["RB_WEB"] or not path.startswith("/api/") or path == "/api/state":
+    if not app.config["RB_WEB"] and path != "/api/check/looking_for":
+        return None
+    if not path.startswith("/api/") or path == "/api/state":
         return None
     if path == "/api/editor" or path.startswith("/api/editor/"):
         return None

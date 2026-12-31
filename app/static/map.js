@@ -2359,96 +2359,52 @@ function highlightQuestPin() {
 // 옛 '레이드 중 목표 임시 숨기기'(v1.5.0~v1.9.0)가 이 PC 화면 저장소에 남긴 값 지우기 → 해낸 목표 체크(app.js goalCheck)로 바뀜
 try { if (!IS_WEB) localStorage.removeItem("tarkovhelper.goalHides"); } catch (e) { /* 저장소를 못 써도 상관없음 */ }
 
-// ---------- 먹을 것 (지도 위쪽 줄에 아이콘 + 바닥 생성 위치가 있으면 지도에 ◆) ----------
-const ICON_URL = (id) => `https://assets.tarkov.dev/${id}-icon.webp`; // tarkov.dev 아이템 아이콘
-
-// '윌스턴 담배 (Wilston cigarettes) / Malboro …' → '윌스턴 담배 등'
-function shortItem(text) {
-  const parts = text.split(" / ");
-  let name = parts[0].replace(/\s*\([^)]*\)/g, "").trim();
-  if (parts.length > 1 || /외 \d+종|and \d+ more/.test(text)) name += t("map.etc"); // i18n-ok: 서버가 만든 준비물 글자(server.andMore)와 비교
-  return name;
-}
-
+// ---------- 지도 필요템 ----------
 // 먹을 것: 퀘스트·스토리는 인레이드만, 은신처 재료는 인레이드가 아니어도 전부 (사용자 결정: 레벨마다 거래로 구할 수 있는 게 달라서)
 function lootItems() {
   if (typeof neededItems !== "function") return [];
   return neededItems().filter((i) => i.fir || i.from.some((f) => f.type === "hideout"));
 }
 
+const LOOT_COLLAPSE_STORAGE = storageKey("tarkovhelper.lootCollapsed");
+let lootCollapsed = true;
+try { lootCollapsed = localStorage.getItem(LOOT_COLLAPSE_STORAGE) !== "0"; } catch { /* 저장소를 못 쓰는 창 */ }
+
 function renderLootBar() {
   const bar = document.getElementById("loot-bar");
-  bar.replaceChildren();
   const items = lootItems();
   bar.hidden = !items.length;
-  if (!items.length) return;
-  bar.append(el("span", "loot-label", t("map.loot")));
-  const row = el("div", "loot-items");
-  bar.append(row);
-  items.forEach((item) => {
-    const chip = el("span", "loot-icon"); // 누르는 기능 없음 (지도 표시를 없앰, 2026-11-25 사용자)
-    chip.dataset.key = item.text;
-    // 마우스를 올리면 전체 이름 + 개수 + 필요한 곳
-    chip.title = `${item.text}${item.count > 1 ? ` ×${item.count}` : ""}\n` + t("map.lootNeededBy", { list: item.from.map((f) => f.name).join(", ") });
-    const id = (item.ids || [])[0];
-    if (id) {
-      const img = el("img");
-      img.src = ICON_URL(id);
-      img.alt = shortItem(item.text);
-      img.onerror = () => img.replaceWith(el("span", "loot-text", shortItem(item.text)));
-      chip.append(img);
-    } else {
-      chip.append(el("span", "loot-text", shortItem(item.text))); // 아이콘을 모르면(스토리 아이템 등) 짧은 이름
-    }
-    if (item.count > 1) chip.append(el("b", "loot-count", `×${item.count}`));
-    row.append(chip);
-  });
-  // 두 줄 이상일 때만 보이는 접기/펼치기 (접으면 첫 줄만, 상태는 기억)
-  const toggle = el("button", "loot-toggle");
+  if (bar.hidden) {
+    bar.replaceChildren();
+    return;
+  }
+  const toggle = el("button", "item-action loot-toggle");
   toggle.type = "button";
-  toggle.hidden = true;
-  toggle.append(icon("chevron-down", 14), el("span", "loot-toggle-text"));
+  const scroll = bar.querySelector(".item-body")?.scrollTop || 0;
+  const body = renderPins(bar, items, t("map.loot"), toggle);
+  const rest = el("div", "item-row item-rest");
+  body.append(rest);
+  function fold() {
+    toggle.setAttribute("aria-expanded", String(!lootCollapsed));
+    const arrow = icon(lootCollapsed ? "chevron-down" : "chevron-up", 14);
+    arrow.style.transform = "none"; // 방향을 직접 골랐으므로 기존 펼침 회전을 중복 적용하지 않는다.
+    toggle.replaceChildren(el("span", "", lootCollapsed ? t("map.lootExpand", { n: items.length }) : t("map.lootCollapse")), arrow);
+    rest.hidden = lootCollapsed;
+    if (!lootCollapsed && !rest.childElementCount) {
+      for (const p of items) {
+        if (!state.looking_for[p.slot.key]) rest.append(itemButton(p));
+      }
+    }
+  }
   toggle.addEventListener("click", () => {
     lootCollapsed = !lootCollapsed;
-    try { localStorage.setItem(LOOT_COLLAPSE_STORAGE, lootCollapsed ? "1" : "0"); } catch (e) { /* 저장소를 못 쓰는 창 */ }
-    animateLootFold(row, updateLootToggle);
+    try { localStorage.setItem(LOOT_COLLAPSE_STORAGE, lootCollapsed ? "1" : "0"); } catch { /* 저장소를 못 쓰는 창 */ }
+    fold();
   });
-  bar.append(toggle);
-  updateLootToggle();
+  fold();
+  body.scrollTop = scroll;
 }
-
-const LOOT_COLLAPSE_STORAGE = storageKey("tarkovhelper.lootCollapsed");
-let lootCollapsed = false;
-try { lootCollapsed = localStorage.getItem(LOOT_COLLAPSE_STORAGE) === "1"; } catch (e) { /* 무시 */ }
-
-// 접기·펼치기를 높이 변화로 부드럽게 (누를 때만, 다시 그릴 때는 바로). 끝나면 효과를 지워 CSS 상태만 남김
-function animateLootFold(row, apply) {
-  row.getAnimations?.().forEach((animation) => animation.cancel());
-  const from = row.getBoundingClientRect().height;
-  apply();
-  const to = row.getBoundingClientRect().height;
-  if (from === to || reducedMotion() || document.hidden || !row.animate) return;
-  row.style.overflow = "hidden"; // 펼치는 동안 아랫줄이 넘쳐 보이지 않게
-  const animation = row.animate([{ maxHeight: `${from}px` }, { maxHeight: `${to}px` }], { duration: 220, easing: "ease-out" });
-  const done = () => { row.style.overflow = ""; };
-  animation.onfinish = done;
-  animation.oncancel = done;
-}
-
-// 첫 줄 아래로 넘어간 아이콘 수를 세서 버튼 글자·보이기를 정함 (창 크기가 바뀌어도 다시 계산)
-function updateLootToggle() {
-  const bar = document.getElementById("loot-bar");
-  const toggle = bar.querySelector(".loot-toggle");
-  const chips = [...bar.querySelectorAll(".loot-items > .loot-icon")];
-  if (!toggle || !chips.length || bar.hidden) return;
-  const firstTop = chips[0].offsetTop;
-  const hiddenCount = chips.filter((c) => c.offsetTop > firstTop).length;
-  toggle.hidden = hiddenCount === 0;
-  const collapsed = lootCollapsed && hiddenCount > 0;
-  bar.classList.toggle("collapsed", collapsed);
-  toggle.querySelector(".loot-toggle-text").textContent = collapsed ? t("map.lootExpand", { n: hiddenCount }) : t("map.lootCollapse");
-  toggle.setAttribute("aria-expanded", String(!collapsed));
-}
+document.addEventListener("looking-for-changed", renderLootBar);
 
 // ---------- 겹친 핀: 묶지 않고 그 자리에 겹쳐 둠 (묶음 표시는 지도를 가려서 안 씀) ----------
 // 겹친 핀은 테두리 링으로 '여러 개'임을 알리고, 누르면 그 자리를 확대해서 떨어뜨림.
@@ -3520,7 +3476,6 @@ const lootBarObserver = new ResizeObserver(() => {
   if (lootBarFrame) return;
   lootBarFrame = requestAnimationFrame(() => {
     lootBarFrame = 0;
-    updateLootToggle();
     if (mapUI.leaflet && currentTab() === "map") {
       fitFull(mapUI.leaflet, false);
       if (mapStory.focused) focusStoryStep(mapStory.focused, false);
