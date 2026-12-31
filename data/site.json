@@ -3,13 +3,13 @@
   "version": "2.1.3",
   "date": "2026-12-31",
   "download": "https://github.com/QuinniLab/RaidBriefer/releases/latest",
-  "webapp": null,
+  "webapp": "https://quinnilab.dev/tarkov/raidbriefer/app",
   "intro": {
     "en": "Your quest objectives for the map you're on, on one screen.",
     "ko": "지금 들어간 맵에서 할 퀘스트 목표를 지도 한 화면에."
   },
   "news": {
-    "en": ["PvP/Season maps auto switch", "Updated The Ticket objectives"],
-    "ko": ["PvP·시즌 레이드 맵 자동 전환", "The Ticket 스토리 목표 갱신"]
+    "en": ["Web version is now open", "PvP/Season maps auto switch", "Updated The Ticket objectives"],
+    "ko": ["설치 없이 쓰는 웹 버전 공개", "PvP·시즌 레이드 맵 자동 전환", "The Ticket 스토리 목표 갱신"]
   }
 }

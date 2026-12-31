@@ -55,6 +55,7 @@ belong to Battlestate Games Limited.
 | Leaflet 1.9.4 | 지도 표시 (`app/static/vendor/leaflet/`에 포함) | BSD-2-Clause — [저작권 고지·라이선스 전문](app/static/vendor/leaflet/LICENSE) |
 | Pretendard 1.3.9 | 글꼴 (jsDelivr) | SIL Open Font License 1.1 |
 | Lucide | 아이콘 (`app/static/icons.js` 에 그림 데이터 포함) | ISC |
+| Pyodide 0.28.3 | 웹 버전의 파이썬 실행 환경 (jsDelivr 에서 받음) | MPL-2.0 |
 
 <details>
 <summary>Lucide ISC License</summary>
