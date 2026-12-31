@@ -12,6 +12,20 @@
   byId("boot-retry").textContent = texts.retry;
   byId("boot-retry").addEventListener("click", () => location.reload());
 
+  // document.open()은 창의 이벤트도 지운다. 설치 제안은 보관하고 새 화면에서도 다시 듣는다.
+  function watchInstall() {
+    window.addEventListener("beforeinstallprompt", (event) => {
+      event.preventDefault();
+      window.rbInstallPrompt = event;
+      window.dispatchEvent(new CustomEvent("rb-install"));
+    });
+    window.addEventListener("appinstalled", () => {
+      window.rbInstallPrompt = null;
+      window.dispatchEvent(new CustomEvent("rb-install"));
+    });
+  }
+  watchInstall();
+
   let watchdog = null;
   let worker;
   try {
@@ -47,7 +61,7 @@
   const FOLDER_DB = "raidbriefer.web.folder"; // 고른 폴더 손잡이만 (기록 저장소와 따로)
   const link = {
     state: typeof window.showDirectoryPicker === "function" ? "off" : "unsupported",
-    error: "", done: 0, total: 0, since: 0, diskReads: 0,
+    error: "", done: 0, total: 0, since: 0, diskReads: 0, requesting: false,
     shots: "off", shotsError: "", // 내 위치(스크린샷 폴더): off / permission / on
     shotsInfo: null, lastShot: null, // 메뉴의 상태 줄: {folder, count, at}, {at, result, drawnAt}
   };
@@ -80,6 +94,24 @@
     window.dispatchEvent(new CustomEvent("rb-link"));
   }
 
+  function permissionTitle() {
+    if (link.state === "permission") return link.shots === "permission" ? "permissionBoth" : "permissionGame";
+    return link.shots === "permission" ? "permissionShots" : "";
+  }
+
+  byId("boot-reconnect").textContent = texts.link.reconnect;
+  byId("boot-reconnect").addEventListener("click", () => window.rbLink.reconnect());
+  byId("boot-hint").textContent = texts.link.permissionBody;
+  byId("boot-denied").textContent = texts.link.retryPermission;
+  window.addEventListener("rb-link", () => {
+    const title = permissionTitle();
+    byId("boot-permission").hidden = !title || !byId("boot-retry").hidden;
+    if (!title) return;
+    byId("boot-folder").textContent = texts.link[title];
+    byId("boot-reconnect").disabled = link.requesting;
+    byId("boot-denied").hidden = link.error !== "denied" && link.shotsError !== "denied";
+  });
+
   function folderStore(mode, work) {
     return new Promise((resolve, reject) => {
       const open = indexedDB.open(FOLDER_DB, 1);
@@ -89,7 +121,10 @@
         try {
           const tx = open.result.transaction("handles", mode);
           const req = work(tx.objectStore("handles"));
-          tx.oncomplete = () => { open.result.close(); resolve(req.result); };
+          tx.oncomplete = () => {
+            open.result.close();
+            resolve(Array.isArray(req) ? req.map((item) => item.result) : req.result);
+          };
           tx.onerror = tx.onabort = () => { open.result.close(); reject(tx.error); };
         } catch (error) {
           open.result.close();
@@ -123,10 +158,6 @@
         console.error(error); // 다음에 다시 골라야 할 뿐
       }
       setLink({ state: "on", diskReads });
-      // 폴더 허락 창에서 스크린샷 폴더까지 함께 허락했으면 이어서 켬
-      if (link.shots === "permission" && await shotsFolder.queryPermission({ mode: "read" }) === "granted") {
-        await useShots(shotsFolder);
-      }
     } else {
       setLink({ state: folder ? "permission" : "off", error: result });
     }
@@ -148,20 +179,38 @@
     setShots("on");
   }
 
-  async function restoreShots() {
+  async function hasRead(handle) {
+    if (!handle) return false;
     try {
-      if (localStorage.getItem(SHOTS_FORGOTTEN_KEY) || localStorage.getItem(FORGOTTEN_KEY)) return;
-      const saved = await folderStore("readonly", (s) => s.get("shots"));
-      const handle = saved?.handle;
-      if (!handle || !await folderStore("readonly", (s) => s.get("game"))
-          || saved.gameId !== (await folderStore("readonly", (s) => s.get("gameId")) ?? "")) return;
-      shotsFolder = handle;
-      if (await handle.queryPermission({ mode: "read" }) !== "granted") return setShots("permission");
-      await useShots(handle);
+      return await handle.queryPermission({ mode: "read" }) === "granted";
     } catch (error) {
       console.error(error);
+      return false;
     }
   }
+
+  async function requestRead(handle) {
+    try {
+      if (await handle.requestPermission({ mode: "read" }) === "granted") return true;
+    } catch (error) {
+      // 두 번째 요청에 새 클릭이 필요한 브라우저도 있다.
+    }
+    // 첫 창에서 두 폴더를 함께 허용했다면 다시 누를 필요가 없다.
+    return hasRead(handle);
+  }
+
+  // 뒤로 가기로 메모리에 남은 화면을 복원하면 시작 코드가 다시 돌지 않는다.
+  async function checkRestoredPage(event) {
+    if (!event.persisted || link.requesting) return;
+    const game = link.state === "on" && folder;
+    const shots = link.shots === "on" && shotsFolder;
+    const [gameOk, shotsOk] = await Promise.all([hasRead(game), hasRead(shots)]);
+    const changes = {};
+    if (game && game === folder && !gameOk) changes.state = "permission";
+    if (shots && shots === shotsFolder && !shotsOk) changes.shots = "permission";
+    if (Object.keys(changes).length) setLink(changes);
+  }
+  window.addEventListener("pageshow", checkRestoredPage);
 
   window.rbLink = {
     // [내 위치 보기 켜기]: 게임 폴더를 연결한 뒤에만 보이는 버튼. 누른 그 순간에 불러야 창이 뜸
@@ -175,16 +224,8 @@
       }
       await useShots(handle, true);
     },
-    async shotsReconnect() {
-      if (link.shots !== "permission") return;
-      let granted = "denied";
-      try {
-        granted = await shotsFolder.requestPermission({ mode: "read" });
-      } catch (error) {
-        console.error(error);
-      }
-      if (granted !== "granted") return setShots("permission", "denied");
-      await useShots(shotsFolder);
+    shotsReconnect() {
+      return this.reconnect();
     },
     async shotsOff() {
       await command("shotsOff");
@@ -219,7 +260,7 @@
       const { result } = await command("shotsLook");
       setLink({ shotsInfo: result });
     },
-    view: () => ({ ...link }),
+    view: () => ({ ...link, permissionTitle: permissionTitle() }),
     // [자동 전환 켜기]: 반드시 버튼을 누른 그 순간에 불러야 폴더 고르기 창이 뜸
     async pick() {
       if (link.state === "reading" || link.state === "unsupported") return;
@@ -233,15 +274,22 @@
       await connect(handle, true);
     },
     async reconnect() {
-      if (link.state !== "permission" || !folder) return;
-      let granted = "denied";
+      if (link.requesting || !permissionTitle()) return;
+      const game = link.state === "permission" && folder;
+      const shots = link.shots === "permission" && shotsFolder;
+      setLink({ requesting: true });
       try {
-        granted = await folder.requestPermission({ mode: "read" });
-      } catch (error) {
-        console.error(error);
+        // 클릭 직후에 두 허락부터 이어서 묻는다. 로그 읽기나 저장을 기다리면 클릭 효력이 끝난다.
+        if (game && !await requestRead(game)) return setLink({ error: "denied" });
+        if (shots) {
+          if (await requestRead(shots)) await useShots(shots);
+          else setShots("permission", "denied");
+        }
+        // 게임 기록을 읽는 중에도 남은 스크린샷 권한은 다시 요청할 수 있게 한다.
+        if (game) return connect(game);
+      } finally {
+        setLink({ requesting: false });
       }
-      if (granted !== "granted") return setLink({ error: "denied" });
-      await connect(folder);
     },
     async disconnect() {
       if (shotsFolder) await this.shotsOff(); // 게임 폴더를 끊으면 내 위치도 끔
@@ -268,17 +316,27 @@
     lobby: () => command("lobby"),
   };
 
-  // 지난번에 고른 폴더: 허락이 남아 있으면 화면을 그리기 전에 연결, 아니면 [다시 연결]
+  // 파이썬 준비와 동시에 저장된 폴더 둘과 연결 번호를 한 번에 읽는다.
+  // 작업자는 준비가 끝나야 명령을 처리하지만, 허락 안내와 요청은 바로 할 수 있다.
   async function restoreFolder() {
     if (link.state === "unsupported") return;
-    await restoreShots();
     try {
       if (localStorage.getItem(FORGOTTEN_KEY)) return;
-      const handle = await folderStore("readonly", (s) => s.get("game"));
-      if (!handle) return;
-      folder = handle;
-      if (await handle.queryPermission({ mode: "read" }) !== "granted") return setLink({ state: "permission" });
-      await connect(handle);
+      const [game, saved, gameId] = await folderStore("readonly", (s) => [
+        s.get("game"), s.get("shots"), s.get("gameId"),
+      ]);
+      if (!game) return;
+      folder = game;
+      if (!localStorage.getItem(SHOTS_FORGOTTEN_KEY) && saved?.gameId === (gameId ?? "")) {
+        shotsFolder = saved.handle;
+      }
+      const [gameOk, shotsOk] = await Promise.all([hasRead(game), hasRead(shotsFolder)]);
+      setLink({
+        state: gameOk ? "reading" : "permission",
+        shots: shotsFolder && !shotsOk ? "permission" : "off",
+      });
+      if (shotsOk) await useShots(shotsFolder);
+      if (gameOk) await connect(game);
     } catch (error) {
       console.error(error);
     }
@@ -302,16 +360,19 @@
     byId("boot-title").textContent = texts.loadFailed;
     byId("boot-note").textContent = "";
     byId("boot-bar").hidden = true;
+    byId("boot-permission").hidden = true;
     byId("boot-retry").hidden = false;
   }
 
   async function showApp() {
-    await restoreFolder();
+    await restoring;
     clearTimeout(watchdog);
     const res = await call("GET", "/");
     if (!res.ok) return failed();
     const html = await res.text();
     document.open(); // window 는 그대로라 위의 fetch 연결이 남음
+    watchInstall();
+    window.addEventListener("pageshow", checkRestoredPage);
     document.write(html);
     document.close();
   }
@@ -362,4 +423,5 @@
   };
   watch(); // 작업자 파일 자체가 안 오는 경우까지
   worker.postMessage({ type: "boot", wheels: BOOT.wheels });
+  const restoring = restoreFolder();
 })();

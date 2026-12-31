@@ -69,6 +69,27 @@ async function sendSettings(body) {
   }
 }
 
+// 브라우저가 보내 준 설치 제안은 한 번만 쓸 수 있다. 시작 화면에서 먼저 온 제안도 표시한다.
+if (IS_WEB) {
+  const section = document.getElementById("web-install");
+  const drawInstall = () => {
+    section.hidden = !window.rbInstallPrompt || !document.querySelector('.settings-tab.active[data-stab="general"]');
+  };
+  window.addEventListener("rb-install", drawInstall);
+  document.getElementById("web-install-button").addEventListener("click", async () => {
+    const prompt = window.rbInstallPrompt;
+    if (!prompt) return;
+    window.rbInstallPrompt = null;
+    drawInstall();
+    try {
+      await prompt.prompt();
+    } catch (error) {
+      console.error(error);
+    }
+  });
+  drawInstall();
+}
+
 // 설정 탭 (일반 / 기록 관리 / 정보): 고른 탭의 칸만 보이게
 function showSettingsTab(name) {
   if (name === "records") loadShots();
@@ -78,6 +99,7 @@ function showSettingsTab(name) {
   }
   document.querySelectorAll(".settings-tab").forEach((b) => b.classList.toggle("active", b.dataset.stab === name));
   document.querySelectorAll(".settings-item[data-stab]").forEach((s) => { s.hidden = s.dataset.stab !== name; });
+  if (IS_WEB) window.dispatchEvent(new CustomEvent("rb-install"));
 }
 document.querySelectorAll(".settings-tab").forEach((b) => b.addEventListener("click", () => showSettingsTab(b.dataset.stab)));
 

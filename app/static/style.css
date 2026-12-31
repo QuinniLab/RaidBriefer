@@ -2936,6 +2936,12 @@ button.mode-chip { justify-content: center; border: 0; background: transparent; 
 button.mode-chip:not(.current):hover { color: var(--text); }
 /* 게임 폴더 연결 안내: 한 줄, 자세한 것은 [자세히] */
 .web-link { display: block; padding: 6px 12px; }
+#web-permission .web-link { margin: 6px 12px 8px; padding: 10px 14px; background: var(--surface); }
+#web-permission .web-link-row { flex-wrap: wrap; }
+#web-permission .web-link-row b { flex-basis: 200px; word-break: keep-all; }
+#web-permission .web-link-row .primary { padding: 7px 16px; font-size: 14px; }
+#web-install .settings-actions { margin: 0 0 6px; }
+#web-install .settings-help { margin: 0; }
 .web-link [hidden] { display: none !important; }
 .web-link-row { display: flex; align-items: center; gap: 8px; }
 .web-link-row b { flex: 1; min-width: 0; font-size: 14px; }
@@ -2945,7 +2951,7 @@ button.mode-chip:not(.current):hover { color: var(--text); }
 .web-link-path code { user-select: all; overflow-wrap: anywhere; color: var(--text); }
 .web-link-path a { font-size: 13px; color: var(--text-dim); }
 .web-link .web-link-error { color: var(--accent); font-weight: 700; }
-html[data-web]:not([data-shots]) .map-hint { display: none; }  /* 내 위치를 켜지 않았으면 */
+html[data-web]:not([data-shots="on"]) .map-hint { display: none; }  /* 다시 연결 안내는 상단에 한 번만 */
 .web-link button:not(.primary) { border: 1px solid var(--accent); background: transparent; color: var(--accent); }
 /* 연결한 뒤: 게임 상태 알약이 누르는 버튼 (오른쪽 작은 세모) */
 html[data-web][data-linked] #raid-state { position: relative; cursor: pointer; }
