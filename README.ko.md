@@ -22,6 +22,7 @@
 <p align="center">
   <a href="https://github.com/QuinniLab/RaidBriefer/releases/latest"><b>⬇ 최신 버전 다운로드 (Windows)</b></a>
   &nbsp;·&nbsp; <a href="#설치">설치 방법</a>
+  &nbsp;·&nbsp; <a href="https://quinnilab.github.io/RaidBriefer/"><b>🌐 웹에서 바로 쓰기</b></a>
   &nbsp;·&nbsp; <a href="https://github.com/QuinniLab/RaidBriefer/releases">모든 버전</a>
   &nbsp;·&nbsp; <a href="https://discord.gg/8MYr8QABYU">💬 디스코드</a>
 </p>
@@ -109,6 +110,15 @@ RaidBriefer는 아래 것들만 사용해요.
 - **필요한 것**: Windows 10/11, 인터넷 연결, Escape from Tarkov (PvE·PvP·시즌)
 - **기록**은 폴더 안의 `user_data` 에 저장돼요. **지울 때**는 폴더를 통째로 지우면 끝이에요.
 - **소스로 실행**: Python 3.12 이상에서 `install.bat` → `run.bat`
+
+## 웹 버전 (설치 없이)
+
+**[https://quinnilab.github.io/RaidBriefer/](https://quinnilab.github.io/RaidBriefer/)** 에서 바로 써요. PC의 **Chrome·Edge** 에서 게임 폴더를 연결하면 자동 전환이 돼요.
+
+- 다른 브라우저는 폴더를 연결할 수 없어서 퀘스트와 맵을 직접 골라요.
+- 폴더는 **읽기만** 하고, 기록은 브라우저 안에 저장해요. 윈도 앱의 기록과는 따로예요.
+- 폴더 허락을 다시 물으면 **'방문할 때마다 허용'** 을 고르세요. 설정에서 **앱으로 설치**하면 허락이 유지돼요.
+- 게임 밝기, 스크린샷 정리, 자동 업데이트는 윈도 앱에만 있어요.
 
 ## 문제 신고·질문
 

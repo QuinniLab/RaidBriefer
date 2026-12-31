@@ -22,6 +22,7 @@
 <p align="center">
   <a href="https://github.com/QuinniLab/RaidBriefer/releases/latest"><b>⬇ Download the latest version (Windows)</b></a>
   &nbsp;·&nbsp; <a href="#install">How to install</a>
+  &nbsp;·&nbsp; <a href="https://quinnilab.github.io/RaidBriefer/"><b>🌐 Use it in your browser</b></a>
   &nbsp;·&nbsp; <a href="https://github.com/QuinniLab/RaidBriefer/releases">All releases</a>
   &nbsp;·&nbsp; <a href="https://discord.gg/8MYr8QABYU">💬 Discord</a>
 </p>
@@ -109,6 +110,15 @@ RaidBriefer only uses:
 - **Requirements**: Windows 10/11, an internet connection, Escape from Tarkov (PvE, PvP or Seasonal)
 - **Records** are saved in the `user_data` folder inside. **To uninstall**, just delete the whole folder.
 - **Run from source**: Python 3.12+, then `install.bat` → `run.bat`
+
+## Web version (no install)
+
+Open **[https://quinnilab.github.io/RaidBriefer/](https://quinnilab.github.io/RaidBriefer/)**. Connect your game folder in **Chrome or Edge** on your PC and maps switch automatically.
+
+- Other browsers can't connect folders, so you pick quests and maps yourself.
+- Folders are **read only** and records stay in your browser, separate from the Windows app.
+- If it asks for folder access again, choose **Allow on every visit**. **Installing it as an app** (in Settings) keeps the permission.
+- Game brightness, screenshot clean-up and auto-update are in the Windows app only.
 
 ## Bugs and questions
 
