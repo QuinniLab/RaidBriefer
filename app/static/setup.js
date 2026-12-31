@@ -85,19 +85,22 @@ function openSetup(mode = null, gameDirOk = false) {
   const newMode = mode !== "pve";
   setupUI.get("setup-mode-note").hidden = !newMode;
   if (newMode) setupUI.get("setup-mode-note").textContent = t("setup.modeNote", { mode: t(`report.mode_${mode}`) });
-  if (IS_WEB || (newMode && gameDirOk)) {  // 웹에는 게임 폴더 단계가 없음
+  // 웹의 1단계는 폴더 연결. 폴더 둘 다 이미 연결했으면 PvP·시즌 첫 확인은 2단계부터
+  const link = IS_WEB ? window.rbLink?.view() : null;
+  if (newMode && (IS_WEB ? link?.state === "on" && link.shots === "on" : gameDirOk)) {
     openSetupQuests();
   } else {
     showSetupPage(1);
-    setupFindGame(false);
+    if (!IS_WEB) setupFindGame(false);
   }
 }
 
-async function finishSetup() {
+// skipped: 웹의 [건너뛰기] → 확인하지 않았으니 '로그가 지워진 것 같아요' 단서는 남김
+async function finishSetup(skipped) {
   try {
     // 2단계까지 확인했으면 '로그가 지워진 것 같아요' 단서들은 확인한 것으로 저장 (다시 안 띄움)
     const gap = setupQuests.data?.log_gap || [];
-    if (gap.length) {
+    if (gap.length && skipped !== true) {
       const res = await fetch("/api/log-gap/ok", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -124,9 +127,9 @@ async function finishSetup() {
 setupUI.get("setup-next-1").addEventListener("click", () => openSetupQuests());
 setupUI.get("setup-back-2").addEventListener("click", () => showSetupPage(1));
 setupUI.get("setup-finish").addEventListener("click", () => afterQuestStep());
-setupUI.get("setup-find").addEventListener("click", () => setupFindGame(true));
-setupUI.get("setup-check").addEventListener("click", setupCheckTyped);
-setupUI.get("setup-game-dir").addEventListener("keydown", (e) => {
+setupUI.get("setup-find")?.addEventListener("click", () => setupFindGame(true));
+setupUI.get("setup-check")?.addEventListener("click", setupCheckTyped);
+setupUI.get("setup-game-dir")?.addEventListener("keydown", (e) => {
   if (e.key === "Enter") setupCheckTyped();
 });
 
@@ -357,7 +360,7 @@ async function openSetupQuests() {
 }
 
 setupUI.get("setup-search").addEventListener("input", renderSetupSearch);
-setupUI.get("setup-skip")?.addEventListener("click", finishSetup);  // 웹에만 있는 [건너뛰기]
+setupUI.get("setup-skip")?.addEventListener("click", () => finishSetup(true));  // 웹에만 있는 [건너뛰기]
 setupUI.get("setup-yes").addEventListener("click", () => afterQuestStep());
 setupUI.get("setup-no").addEventListener("click", () => {
   showSetupFix(true);

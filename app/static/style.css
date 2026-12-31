@@ -2961,6 +2961,20 @@ html[data-web][data-linked] #raid-state::after {
 .to-lobby[hidden] { display: none; }
 button.mode-chip:disabled { cursor: default; }
 #setup-skip { margin-right: auto; }
+/* 처음 설정 1단계: 폴더 연결 */
+.setup-folder { margin-top: 12px; padding: 0 12px 12px; border: 1px solid var(--border); border-radius: var(--radius); }
+.setup-folder p { margin: 6px 0; }
+.setup-folder .setup-path-hint { margin: 8px 0 -2px; font-size: 12px; color: var(--text-dim); }
+.setup-folder .web-link-path { flex-wrap: nowrap; }
+.setup-folder .web-link-path code { min-width: 0; font-size: 13px; }
+.setup-folder .web-link-path button { flex: none; }
+.setup-folder .web-link-path button {
+  padding: 4px 12px; font-size: 13px; border: 1px solid var(--accent); border-radius: var(--radius); background: transparent; color: var(--accent);
+}
+.setup-folder-status { font-size: 14px; font-weight: 700; color: var(--text-dim); }
+.setup-folder-status.ok { color: var(--ok); }
+.setup-folder-status.bad { color: var(--accent); }
+.setup-folder [hidden], #setup-web-folders[hidden] { display: none !important; }
 
 /* 웹: [로비로] 가 보일 때도 960px 상단바 한 줄 (영어 화면) */
 html[data-web] .topbar:has(.to-lobby:not([hidden])) .to-lobby { padding: 2px 6px; }

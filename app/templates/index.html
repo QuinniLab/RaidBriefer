@@ -323,19 +323,58 @@
   <!-- 처음 설정: 프로그램을 처음 켤 때만 뜸 (⚙ 설정에서 다시 열 수 있음) -->
   <section class="setup" id="setup" hidden>
     <h1 class="setup-title">{{ t('setup.title') }}</h1>
-    <p class="setup-sub">{{ t(pre ~ 'setup.sub')|safe }}</p>
+    <p class="setup-sub" data-words="setup.sub">{{ t(pre ~ 'setup.sub')|safe }}</p>
 
     <ol class="setup-steps" id="setup-steps">
-      <li data-step="1" class="app-only">{{ t('setup.step1') }}</li>
+      <li data-step="1">{{ t('web.setup.step1' if web else 'setup.step1') }}</li>
       <li data-step="2">{{ t('setup.step2') }}</li>
       <li data-step="3">{{ t('setup.step3') }}</li>
     </ol>
 
-    <!-- 1단계: 게임 설치 위치 -->
+    <!-- 1단계: 게임 설치 위치 (웹은 폴더 연결) -->
     <div class="setup-card" data-page="1">
-      {%- if not web %}
+      {%- if web %}
+      <!-- 웹: 언어·게임 모드를 고르고 폴더 둘을 연결 (둘 다 건너뛸 수 있음). 버튼은 data-link, 그리기는 topbar.js drawSetup -->
       <div class="edition-pick lang-pick" id="setup-lang" aria-label="{{ t('settings.langTitle') }}"></div>
-      {%- endif %}
+      <div class="edition-pick" role="group" aria-label="{{ t('web.pickMode') }}">
+        {%- for mode, label in [('pve', 'report.mode_pve'), ('pvp', 'report.mode_pvp'), ('season', 'topbar.modeSeason')] %}
+        <button type="button" data-pick-mode="{{ mode }}"{% if mode == view_mode %} class="on"{% endif %}>{{ t(label) }}</button>
+        {%- endfor %}
+      </div>
+      <h2>{{ t('web.setup.step1') }}</h2>
+      <p class="settings-help" id="setup-web-unsupported" hidden>{{ t('web.setup.unsupported') }}</p>
+      <div id="setup-web-folders">
+        <p class="settings-help">{{ t('web.setup.help') }}</p>
+        <div class="setup-folder">
+          <h3 class="setup-h3">{{ t('web.setup.gameTitle') }}</h3>
+          <p class="settings-help">{{ t('web.setup.gameUse') }}</p>
+          <p class="setup-path-hint">{{ t('web.setup.pathHint') }}</p>
+          <p class="web-link-path">
+            <code>C:\Battlestate Games\Escape from Tarkov</code>
+            <button type="button" data-link="copy">{{ t('web.link.copy') }}</button>
+          </p>
+          <p class="settings-help">{{ t('web.link.blocked') }}</p>
+          <p class="setup-folder-status" id="setup-game-status" role="status"></p>
+          <div class="settings-actions"><button type="button" class="primary" id="setup-game-pick"></button></div>
+        </div>
+        <div class="setup-folder">
+          <h3 class="setup-h3">{{ t('web.setup.shotsTitle') }}</h3>
+          <p class="settings-help">{{ t('web.setup.shotsUse') }}</p>
+          <p class="setup-path-hint">{{ t('web.setup.pathHint') }}</p>
+          <p class="web-link-path">
+            <code>%USERPROFILE%\Documents\Escape from Tarkov\Screenshots</code>
+            <button type="button" data-link="copy">{{ t('web.link.copy') }}</button>
+          </p>
+          <p class="settings-help">{{ t('web.setup.shotsLater') }}</p>
+          <p class="setup-folder-status" id="setup-shots-status" role="status"></p>
+          <div class="settings-actions"><button type="button" class="primary" id="setup-shots-pick"></button></div>
+        </div>
+      </div>
+      <div class="setup-nav">
+        <button type="button" class="primary" id="setup-next-1">{{ t('setup.next') }}</button>
+      </div>
+      {%- else %}
+      <div class="edition-pick lang-pick" id="setup-lang" aria-label="{{ t('settings.langTitle') }}"></div>
       <h2>{{ t('setup.step1') }}</h2>
       <p class="settings-help">{{ t('setup.dirHelp')|safe }}</p>
       <div class="setup-found" id="setup-found">
@@ -357,19 +396,11 @@
       <div class="setup-nav">
         <button type="button" class="primary" id="setup-next-1" disabled>{{ t('setup.next') }}</button>
       </div>
+      {%- endif %}
     </div>
 
     <!-- 2단계: 진행 중인 퀘스트 확인 + 빠진 것 추가 -->
     <div class="setup-card" data-page="2" hidden>
-      {%- if web %}
-      <!-- 웹은 1단계(게임 폴더)가 없어 언어·게임 모드를 여기서 고름 -->
-      <div class="edition-pick lang-pick" id="setup-lang" aria-label="{{ t('settings.langTitle') }}"></div>
-      <div class="edition-pick" role="group" aria-label="{{ t('web.pickMode') }}">
-        {%- for mode, label in [('pve', 'report.mode_pve'), ('pvp', 'report.mode_pvp'), ('season', 'topbar.modeSeason')] %}
-        <button type="button" data-pick-mode="{{ mode }}"{% if mode == view_mode %} class="on"{% endif %}>{{ t(label) }}</button>
-        {%- endfor %}
-      </div>
-      {%- endif %}
       <h2>{{ t('setup.step2') }}</h2>
       <!-- PvP·시즌을 처음 볼 때만: 이 모드는 처음이라 한 번 확인 (setup.js openSetup) -->
       <p class="settings-help" id="setup-mode-note" hidden></p>
@@ -377,7 +408,7 @@
       <div class="setup-ask">
         <p class="setup-ask-count" id="setup-ask-count">{{ t('common.loading') }}</p>
         <div class="setup-trader-counts" id="setup-trader-counts"></div>
-        <p class="settings-help">{{ t(pre ~ 'setup.questHelp')|safe }}</p>
+        <p class="settings-help" data-words="setup.questHelp">{{ t(pre ~ 'setup.questHelp')|safe }}</p>
         <div class="setup-ask-buttons log-only">
           <button type="button" class="primary" id="setup-yes">{{ t('setup.yes') }}</button>
           <button type="button" id="setup-no">{{ t('setup.no') }}</button>
@@ -389,15 +420,15 @@
         <h3 class="setup-h3">{{ t('setup.addedTitle') }} <b id="setup-added-count">0</b></h3>
         <div class="setup-quests" id="setup-added-quests"></div>
 
-        <h3 class="setup-h3">{{ t(pre ~ 'setup.addTitle') }}</h3>
-        <p class="settings-help">{{ t(pre ~ 'setup.addHelp')|safe }}</p>
+        <h3 class="setup-h3" data-words="setup.addTitle">{{ t(pre ~ 'setup.addTitle') }}</h3>
+        <p class="settings-help" data-words="setup.addHelp">{{ t(pre ~ 'setup.addHelp')|safe }}</p>
         <input type="search" class="setup-search" id="setup-search" aria-label="{{ t('setup.searchPlaceholder') }}" placeholder="{{ t('setup.searchPlaceholder') }}" autocomplete="off">
         <div class="map-filter setup-traders" id="setup-traders"></div>
         <ul class="setup-results" id="setup-results"></ul>
       </div>
 
       <div class="setup-nav">
-        <button type="button" class="app-only" id="setup-back-2">{{ t('setup.back') }}</button>
+        <button type="button" id="setup-back-2">{{ t('setup.back') }}</button>
         {%- if web %}
         <button type="button" id="setup-skip">{{ t('web.skip') }}</button>
         {%- endif %}

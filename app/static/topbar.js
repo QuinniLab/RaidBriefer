@@ -409,6 +409,7 @@ if (IS_WEB && window.rbLink) {
       window.dispatchEvent(new CustomEvent("settings-changed"));  // 퀘스트·지도를 다시 불러옴
     }
     drawShots(link);
+    drawSetup(link);
     drawLobbyButton();
     drawDetails();
   };
@@ -431,6 +432,51 @@ if (IS_WEB && window.rbLink) {
     document.getElementById("link-shots-status").textContent = shotsStatus(link);
     if (link.shots === "off") delete document.documentElement.dataset.shots;
     else document.documentElement.dataset.shots = link.shots;
+  };
+
+  // 처음 설정 1단계: 폴더 둘의 상태와 버튼. 문장은 연결에 맞춰 (윈도 앱 문장 ↔ web.replace)
+  const drawSetup = (link) => {
+    const byId = (id) => document.getElementById(id);
+    document.querySelectorAll("#setup [data-words]").forEach((node) => { node.innerHTML = t(node.dataset.words); });
+    const unsupported = link.state === "unsupported";
+    byId("setup-web-unsupported").hidden = !unsupported;
+    byId("setup-web-folders").hidden = unsupported;
+    const linked = link.state === "on";
+    const reading = link.state === "reading";
+    // 2단계에서 연결이 풀리면 [네]·[아니요]가 숨으니 직접 고르는 칸을 바로 엶 (기록 다시 읽기를 안 기다림)
+    if (!linked && !reading && !document.querySelector('#setup [data-page="2"]').hidden) showSetupFix(true);
+    const next = byId("setup-next-1");
+    next.disabled = reading;
+    next.textContent = t(unsupported || linked || reading ? "setup.next" : "web.setup.skipNext");
+    const status = (id, text, tone = "") => {
+      byId(id).textContent = text;
+      byId(id).className = `setup-folder-status ${tone}`;
+    };
+    const button = (id, action, label, hidden) => {
+      const node = byId(id);
+      node.dataset.link = action;  // 누르면 아래의 data-link 처리
+      node.textContent = t(label);
+      node.parentElement.hidden = hidden;
+    };
+
+    const again = link.state === "permission";
+    button("setup-game-pick", again ? "reconnect" : "pick", again ? "web.link.reconnect" : "web.setup.pickGame",
+      linked || reading);
+    if (link.error) status("setup-game-status", t(`web.link.${LINK_ERRORS[link.error] || "errorFailed"}`), "bad");
+    else if (reading) {
+      status("setup-game-status", link.total > 0
+        ? `${t("logReading.title")} · ${t("logReading.folders", { done: link.done, total: link.total })}`
+        : t("web.link.readingTitle"));
+    } else if (linked) status("setup-game-status", t("web.setup.connected"), "ok");
+    else status("setup-game-status", t(again ? "web.link.permissionTitle" : "web.setup.notYet"), again ? "bad" : "");
+
+    const shotsAgain = link.shots === "permission";
+    button("setup-shots-pick", shotsAgain ? "shotsReconnect" : "shotsPick",
+      shotsAgain ? "web.shots.reconnect" : "web.setup.pickShots", !linked || link.shots === "on");
+    if (link.shotsError) status("setup-shots-status", t(`web.shots.${SHOT_ERRORS[link.shotsError] || "errorFailed"}`), "bad");
+    else if (!linked) status("setup-shots-status", t("web.setup.gameFirst"));
+    else if (link.shots === "on") status("setup-shots-status", t("web.setup.connected"), "ok");
+    else status("setup-shots-status", t(shotsAgain ? "web.link.permissionTitle" : "web.setup.notYet"), shotsAgain ? "bad" : "");
   };
 
   // 내 위치 상태 줄: 켜졌는지, 어느 폴더의 좌표 사진 몇 장인지, 마지막 사진이 어떻게 됐는지
