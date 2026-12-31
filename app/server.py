@@ -275,7 +275,10 @@ def home():
         lang = i18n.system_lang()
     words, web = i18n.bundle(lang), app.config["RB_WEB"]
     if web:  # 웹에서는 게임 폴더·로그를 말하는 문장을 바꿔 씀 (사전 web.replace)
-        words = i18n._merge(words, words["web"]["replace"])
+        replaced = words["web"]["replace"]
+        original = {key: words[key] for key in replaced}  # 게임 폴더를 연결하면 화면이 원래 문장으로 (topbar.js)
+        words = i18n._merge(words, replaced)
+        words["web"] = {**words["web"], "original": original}
     return render_template("index.html", lang=lang, i18n=words, t=lambda key, **v: i18n.t(key, lang, **v),
                            web=web, view_mode=view_mode.get())  # 첫 화면부터 그 모드 색 (깜빡임 없이)
 

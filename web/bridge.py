@@ -3,11 +3,13 @@
 app/ 의 코드는 그대로 두고, 브라우저에서 안 되는 것만 여기서 바꿔 끼운다.
 - 뒤에서 도는 일(스레드): 브라우저에는 스레드가 없어서 요청에 답한 뒤에 하나씩 부른다 (_start_thread)
 - 데이터 받기: 일꾼(worker.js)이 미리 받아 둔 것을 쓰고, 없으면 그 자리에서 받는다 (_get)
+- 게임 폴더: web/logs.js 가 고른 Logs 를 가상 폴더에 비추고, 화면 타이머가 watch_step 을 부른다 (판단 규칙은 app/ 그대로)
 """
 
 import json
 import sys
 import threading
+from datetime import datetime
 from pathlib import Path
 
 assert sys.platform == "emscripten", "web/bridge.py 는 브라우저에서만 씀"  # i18n-ok 개발용 오류
@@ -15,7 +17,7 @@ assert sys.platform == "emscripten", "web/bridge.py 는 브라우저에서만 �
 import requests
 from js import XMLHttpRequest, navigator
 
-from app import alerts, editor, i18n, map_views, raid_pick, report_log, settings, tarkov_api
+from app import alerts, editor, game_state, i18n, map_views, map_watch, paths, progress, quest_log, raid_pick, report_log, settings, tarkov_api
 
 # github.com/.../raw/ 주소는 다른 사이트(브라우저)에서 못 받아서 원본 파일 주소로 바꿈
 _SPT_FROM = "https://github.com/SP-Tushonka/server-csharp/raw/refs/heads/"
@@ -113,6 +115,8 @@ def _views_saved() -> bool:
 def _needed_now(thread) -> bool:
     """저장본이 없어 앱이 이 일이 끝나기를 잠금으로 기다리게 되는 일. 스레드가 없어 미루면 그대로 멈춘다"""
     name = getattr(getattr(thread, "_target", None), "__name__", "")
+    if thread.name == "log-revision":  # 퀘스트 알림 크기 확인은 가벼움 → 바로 (미루면 화면에 한 박자 늦게 반영)
+        return True
     if name == "_refresh_worker":
         return not tarkov_api._all_saved(thread._args[0])
     return name == "_refresh_views" and not _views_saved()
@@ -197,6 +201,153 @@ def storage_state(loaded: bool, saved: bool) -> None:
 def save_failed_body() -> str:
     """저장 실패 응답 내용. 윈도 앱(server.py 의 SaveWriteError 처리)과 같은 모양"""
     return json.dumps({"error": str(settings.SaveWriteError())})
+
+
+# ---------- 게임 폴더 연결 ----------
+LOGS = Path("/rbgame/Logs")  # web/logs.js 의 LOG_ROOT
+_linked = False
+_watch = None  # map_watch.watch_steps
+_progress = None  # 로그 읽는 중 숫자를 화면에 알리는 함수 (worker.js)
+
+_game_logs_dir = settings.logs_dir
+settings.logs_dir = lambda: LOGS if _linked else _game_logs_dir()
+
+
+# 색인은 파일 이름·크기·수정 시각으로 '안 바뀜'을 판단. 가상 폴더의 만든 시각·파일 번호는 열 때마다 달라서 뺌
+_scan_folder_files = quest_log._scan_folder_files
+
+
+def _stable_scan(folder):
+    return tuple([(path, (sig[0], sig[1], 0, 0)) for path, sig in group] for group in _scan_folder_files(folder))
+
+
+quest_log._scan_folder_files = _stable_scan
+
+_advance = quest_log._advance_log_reading
+
+
+def _advance_and_tell():
+    _advance()
+    now = quest_log.log_reading()
+    if _progress and now:
+        _progress(now["done"], now["total"])
+
+
+quest_log._advance_log_reading = _advance_and_tell
+
+
+# 못 읽은 로그가 남아 있으면 조회를 '불완전'으로 → 프레스티지 판단으로 기록을 지우지 않음 (progress.py)
+_missing = None  # web/logs.js 의 incomplete
+_prestige_status = quest_log.prestige_status
+
+
+def _web_prestige_status(mode: str = "pve"):
+    when, complete = _prestige_status(mode)
+    return when, complete and not (_missing and _missing())
+
+
+quest_log.prestige_status = _web_prestige_status
+
+
+# 로그를 다 못 읽은 동안(연결 전 포함) 한 체크는 시각을 적어 둠 ("late"). 나중에 더 최근 초기화가 확인돼도
+# 그 초기화보다 뒤에 한 체크는 남김. 윈도 앱의 progress.py 는 그대로
+_read_progress = progress._read
+_set_checks = progress.set_checks
+_STAMP = "%Y-%m-%d %H:%M:%S"  # progress 의 초기화 기준과 같은 모양 (글자 비교 = 시각 비교)
+
+
+def _web_read_progress(prestige=progress._AUTO_PRESTIGE, mode: str = "pve") -> dict:
+    saved = settings.read_saved(progress.mode_file(mode), progress._valid_saved)
+    data = _read_progress(prestige, mode)
+    old = saved.get("prestige")
+    if old is None or data.get("prestige") == old:
+        return data
+    kept = {}  # 초기화로 비워짐 → 그 뒤에 한 체크를 되살림
+    for kind, times in saved.get("late", {}).items():
+        for key, at in times.items():
+            if at >= data["prestige"] and key in saved.get(kind, {}):
+                data[kind][key] = saved[kind][key]
+                kept.setdefault(kind, {})[key] = at
+    if kept:
+        data["late"] = kept
+    return data
+
+
+def _web_set_checks(kind: str, changes: dict, *, mode: str | None = None) -> dict:
+    mode = progress._mode(mode)
+    result = _set_checks(kind, changes, mode=mode)
+    if not quest_log.reset_status(mode)[1]:
+        with progress._lock:
+            data = settings.read_saved(progress.mode_file(mode), progress._valid_saved)
+            times = data.setdefault("late", {}).setdefault(kind, {})
+            times.update({key: datetime.now().strftime(_STAMP) for key, value in changes.items() if value})
+            progress._write(data, mode)
+    return result
+
+
+progress._read = _web_read_progress
+progress.set_checks = _web_set_checks
+
+
+def reread() -> None:
+    """못 읽었던 파일이 들어옴 → 색인을 다시 맞춤 (저장해 둔 색인에서 바뀐 폴더만 다시 읽음)"""
+    with quest_log._log_cache_lock:
+        if quest_log._index_state is not None:
+            quest_log._index_state.stop.set()
+        quest_log._index_state = None
+    server._invalidate_quests_cache()
+
+
+def watch_step(command: str = "") -> str:
+    """로그를 한 번 확인 (command "lobby" = [로비로]). 화면이 달라질 값을 돌려줌"""
+    global _watch
+    if not _linked:
+        return ""
+    try:
+        if _watch is None:
+            for info in tarkov_api.load("maps")["maps"].values():
+                game_state._raid_minutes[info["id"]] = info.get("raidDuration")
+            game_state._first_report = True
+            _watch = map_watch.watch_steps(game_state._on_change)
+            next(_watch)
+        else:
+            _watch.send(command or None)
+    except Exception:
+        _watch = None  # 다음 회차에 처음부터 (윈도의 game_state._run 과 같은 다시 시도)
+        raise
+    report_log.note_mode(map_watch.current_mode())
+    state = game_state.get()
+    return json.dumps([state["status"], state["map_id"], state["since"], state["transit"], state["cancelled"],
+                       state["pooled"], state["log_problem"], map_watch.current_mode(), quest_log.log_rev(),
+                       map_watch.notification_problem()])
+
+
+def link(progress, missing) -> None:
+    """가상 폴더가 채워진 뒤: 지난 로그를 읽어 색인을 만들고(있으면 새 부분만) 감시를 시작"""
+    global _linked, _watch, _progress, _missing
+    _linked, _watch, _progress, _missing = True, None, progress, missing
+    # 게임 켜짐은 알 수 없음 → 연결한 동안은 켜진 것으로 (끝난 뒤에는 [로비로])
+    game_state._note_process(True)
+    try:
+        quest_log.prestige_status()
+        watch_step()
+    finally:
+        _progress = None
+        server._invalidate_quests_cache()
+
+
+def unlink(forget: bool) -> None:
+    """연결 끊기 (forget: 로그로 만든 색인도 지움). 직접 체크한 기록은 그대로"""
+    global _linked, _watch, _missing
+    _linked, _watch, _missing = False, None, None
+    map_watch._set_mode(None)
+    map_watch._reset_health()
+    map_watch._check_notifications(None)
+    game_state._on_change(map_watch.MapState())
+    game_state._note_process(False)
+    if forget:
+        (paths.CACHE_DIR / "log_index.json").unlink(missing_ok=True)
+    server._invalidate_quests_cache()
 
 
 def request(method: str, url: str, body, script_name: str, mode: str = ""):

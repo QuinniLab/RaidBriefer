@@ -4,6 +4,10 @@
 
 // 웹 버전: 게임 폴더·로그가 없음 (app/server.py 가 html 에 data-web 을 붙임)
 const IS_WEB = document.documentElement.hasAttribute("data-web");
+// 웹에서 게임 폴더를 연결하지 않음 = 퀘스트를 직접 고르는 화면 (연결하면 html 에 data-linked)
+const isManualOnly = () => IS_WEB && !document.documentElement.hasAttribute("data-linked");
+
+let drawLinkButtons = () => {};  // 웹에서 게임 폴더를 연결했을 때의 버튼 상태 (아래에서 채움)
 
 const topbar = {
   state: { status: "off" },
@@ -48,6 +52,7 @@ function drawClock(id, time) {
 }
 
 function drawTopbar() {
+  drawLinkButtons();
   const now = Date.now();
   drawClock("clock-a", tarkovTime(now, 0));
   drawClock("clock-b", tarkovTime(now, 12));
@@ -215,7 +220,8 @@ function drawGameMode(mode) {
   });
 }
 drawGameMode(document.documentElement.dataset.mode);
-// 웹: 모드를 직접 고름 (상단바 + 처음 설정). 저장하고 그 모드 기록으로 새로 불러옴
+// 웹: 모드를 직접 고름 (상단바 + 처음 설정). 저장하고 그 모드 기록으로 새로 불러옴.
+// 게임 폴더를 연결해 로그로 모드를 알면 윈도 앱처럼 로그를 따름 (버튼은 눌리지 않음)
 if (IS_WEB) {
   document.querySelectorAll("[data-pick-mode]").forEach((button) => button.addEventListener("click", async () => {
     const mode = button.dataset.pickMode;
@@ -311,6 +317,125 @@ function pollState() {
     statePollTimer = setTimeout(pollState, topbar.state.log_reading ? 250 : 2000);
   });
   return statePollPromise;
+}
+
+// ---------- 웹: 게임 폴더 연결 (고르기·읽기는 web/boot.js 의 rbLink) ----------
+if (IS_WEB && window.rbLink) {
+  const LINK_ERRORS = { no_logs: "errorNoLogs", denied: "errorDenied", failed: "errorFailed", forget: "errorForget" };
+  const TITLES = { off: "offTitle", unsupported: "unsupportedTitle", permission: "permissionTitle", reading: "readingTitle", on: "onTitle" };
+  const BODIES = { off: "offBody", unsupported: "unsupportedBody", permission: "permissionBody", reading: "readingBody" };
+  let wasLinked = false;
+
+  // 연결하면 게임 기록을 말하는 문장도 윈도 앱 것으로 (server.py 의 web.original)
+  const swapWords = (from) => {
+    const merge = (target, over) => Object.entries(over).forEach(([key, value]) => {
+      if (value && typeof value === "object") merge(target[key] ||= {}, value);
+      else target[key] = value;
+    });
+    merge(window.I18N, JSON.parse(JSON.stringify(from)));
+  };
+
+  const drawLobbyButton = () => {
+    document.getElementById("link-lobby-top").hidden =
+      !(wasLinked && (topbar.state.status === "raid" || topbar.state.status === "loading"));
+    const known = wasLinked && !!topbar.state.game_mode;
+    document.querySelectorAll("[data-pick-mode]").forEach((button) => { button.disabled = known; });
+    const pill = document.getElementById("raid-state");
+    if (wasLinked) {
+      pill.setAttribute("role", "button");
+      pill.setAttribute("tabindex", "0");
+      pill.setAttribute("aria-haspopup", "true");
+    } else {
+      ["role", "tabindex", "aria-haspopup"].forEach((name) => pill.removeAttribute(name));
+      showMenu(false);
+    }
+  };
+
+  // 게임 상태 알약을 누르면 [로비로]·[연결 끊기]
+  const showMenu = (open) => {
+    const menu = document.getElementById("link-menu");
+    if (open) {
+      const box = document.getElementById("raid-state").getBoundingClientRect();
+      menu.style.left = `${box.left}px`;
+      menu.style.top = `${box.bottom + 4}px`;
+    }
+    menu.hidden = !open;
+    document.getElementById("raid-state").setAttribute("aria-expanded", String(open));
+  };
+  const toggleMenu = () => showMenu(wasLinked && document.getElementById("link-menu").hidden);
+  document.getElementById("raid-state").addEventListener("click", toggleMenu);
+  document.getElementById("raid-state").addEventListener("keydown", (event) => {
+    if (event.key !== "Enter" && event.key !== " ") return;
+    event.preventDefault();
+    toggleMenu();
+  });
+  document.addEventListener("click", (event) => {
+    if (!event.target.closest("#raid-state, #link-menu")) showMenu(false);
+  });
+  document.addEventListener("keydown", (event) => { if (event.key === "Escape") showMenu(false); });
+  window.addEventListener("scroll", () => showMenu(false));
+
+  // 홈의 한 줄 칸: [자세히]
+  let openDetails = false;
+  const drawDetails = () => {
+    document.getElementById("web-link-details").hidden = !openDetails;
+    const more = document.getElementById("web-link-more");
+    more.textContent = t(`web.link.${openDetails ? "less" : "more"}`);
+    more.setAttribute("aria-expanded", String(openDetails));
+  };
+  document.getElementById("web-link-more").addEventListener("click", () => { openDetails = !openDetails; drawDetails(); });
+
+  const drawLink = () => {
+    const link = window.rbLink.view();
+    const box = document.getElementById("web-link");
+    if (box.dataset.state !== link.state) openDetails = link.error === "forget";  // 그때는 [연결 끊기]가 보여야 함
+    box.dataset.state = link.state;
+    box.hidden = link.state === "on";
+    box.querySelectorAll("[data-show]").forEach((node) => { node.hidden = !node.dataset.show.split(" ").includes(link.state); });
+    document.getElementById("web-link-title").textContent = t(`web.link.${TITLES[link.state]}`);
+    document.getElementById("web-link-body").textContent = BODIES[link.state] ? t(`web.link.${BODIES[link.state]}`) : "";
+    const error = document.getElementById("web-link-error");
+    error.hidden = !link.error;
+    if (link.error) error.textContent = t(`web.link.${LINK_ERRORS[link.error] || "errorFailed"}`);
+    logReadingNotice.update(link.state === "reading"
+      ? { done: link.done, total: link.total, elapsed_ms: Date.now() - link.since } : null);
+
+    const linked = link.state === "on";
+    if (linked !== wasLinked && link.state !== "reading") {
+      wasLinked = linked;
+      document.documentElement.toggleAttribute("data-linked", linked);
+      swapWords(linked ? window.I18N.web.original : window.I18N.web.replace);
+      window.dispatchEvent(new CustomEvent("settings-changed"));  // 퀘스트·지도를 다시 불러옴
+    }
+    drawLobbyButton();
+    drawDetails();
+  };
+
+  // 켤 때 이미 연결돼 있으면 다른 화면 코드가 그리기 전에 표시
+  if (window.rbLink.view().state === "on") {
+    wasLinked = true;
+    document.documentElement.setAttribute("data-linked", "");
+    swapWords(window.I18N.web.original);
+  }
+  window.addEventListener("rb-link", drawLink);
+  // 작업자 타이머가 알려 주면 바로 확인 (가려진 탭은 화면 타이머가 늦어짐)
+  window.addEventListener("rb-log-changed", () => Promise.resolve(statePollPromise).then(pollState));
+  drawLinkButtons = drawLobbyButton;  // 상단바를 그릴 때마다 (로비에서 모드만 알게 되는 때도)
+  document.addEventListener("click", async (event) => {
+    const button = event.target.closest("[data-link]");
+    if (!button) return;
+    const action = button.dataset.link;
+    if (action !== "copy") showMenu(false);
+    if (action === "copy") {
+      try {
+        await navigator.clipboard.writeText(button.previousElementSibling.textContent);
+        button.textContent = t("web.link.copied");
+      } catch (error) { /* 복사가 막히면 경로를 직접 고름 */ }
+      return;
+    }
+    await window.rbLink[action]();
+  });
+  drawLink();
 }
 
 pollState();

@@ -45,7 +45,7 @@ WHEELS = {
 # 파이썬이 읽는 파일만 (data/site.json 은 홈페이지용이라 넣지 않음)
 APP_FILES = ("app/*.py", "app/i18n/*.json", "app/templates/*.html", "data/corrections.json",
              "data/ko_overrides.json", "data/release_notes.json", "data/story/*.json", "data/guides/*.json")
-BOOT_KEYS = ("loading", "firstNote", "loadFailed", "retry")
+BOOT_KEYS = ("loading", "firstNote", "loadFailed", "retry", "reading")
 
 
 def wheel(name: str) -> bytes:
@@ -97,9 +97,9 @@ def build() -> None:
     shutil.copyfile(ROOT / "app" / "static" / "icons" / "favicon.svg", OUT / "favicon.svg")
     for name in ("LICENSE", "NOTICE.md"):
         shutil.copyfile(ROOT / name, OUT / name)
-    sources = b"".join((WEB / n).read_bytes() for n in ("boot.js", "worker.js", "index.html"))
+    sources = b"".join((WEB / n).read_bytes() for n in ("boot.js", "worker.js", "logs.js", "index.html"))
     build_id = hashlib.sha256(packed + sources).hexdigest()[:12]
-    for name in ("boot.js", "worker.js"):
+    for name in ("boot.js", "worker.js", "logs.js"):
         text = (WEB / name).read_text(encoding="utf-8")
         if name == "worker.js":  # 새로 올리면 옛 저장본(브라우저 캐시)을 쓰지 않게
             text = text.replace('bytes("app.zip")', f'bytes("app.zip?v={build_id}")')

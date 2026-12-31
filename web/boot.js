@@ -35,6 +35,122 @@
     ? call(init.method || "GET", input, init.body, init.signal)
     : realFetch(input, init));
 
+  // ---------- 게임 폴더 연결 (읽기 전용). 화면 쪽 모양은 app/static/topbar.js ----------
+  const FORGOTTEN_KEY = "raidbriefer.web.forgotten"; // 끊었는데 손잡이를 못 지웠을 때의 표시
+  const FOLDER_DB = "raidbriefer.web.folder"; // 고른 폴더 손잡이만 (기록 저장소와 따로)
+  const link = {
+    state: typeof window.showDirectoryPicker === "function" ? "off" : "unsupported",
+    error: "", done: 0, total: 0, since: 0, diskReads: 0,
+  };
+  let folder = null;
+  function setLink(changes) {
+    Object.assign(link, changes);
+    window.dispatchEvent(new CustomEvent("rb-link"));
+  }
+
+  function folderStore(mode, work) {
+    return new Promise((resolve, reject) => {
+      const open = indexedDB.open(FOLDER_DB, 1);
+      open.onupgradeneeded = () => open.result.createObjectStore("handles");
+      open.onerror = () => reject(open.error);
+      open.onsuccess = () => {
+        try {
+          const tx = open.result.transaction("handles", mode);
+          const req = work(tx.objectStore("handles"));
+          tx.oncomplete = () => { open.result.close(); resolve(req.result); };
+          tx.onerror = tx.onabort = () => { open.result.close(); reject(tx.error); };
+        } catch (error) {
+          open.result.close();
+          reject(error); // 바로 난 오류도 알림 (안 그러면 끝없이 기다림)
+        }
+      };
+    });
+  }
+
+  function command(type, handle) {
+    return new Promise((resolve) => {
+      const id = ++nextId;
+      waiting.set(id, resolve);
+      worker.postMessage({ type, id, handle });
+    });
+  }
+
+  async function connect(handle) {
+    setLink({ state: "reading", error: "", done: 0, total: 0, since: Date.now() });
+    const { result, diskReads } = await command("link", handle);
+    if (result === "ok") {
+      folder = handle;
+      try {
+        await folderStore("readwrite", (s) => s.put(handle, "game"));
+        localStorage.removeItem(FORGOTTEN_KEY);
+      } catch (error) {
+        console.error(error); // 다음에 다시 골라야 할 뿐
+      }
+      setLink({ state: "on", diskReads });
+    } else {
+      setLink({ state: folder ? "permission" : "off", error: result });
+    }
+  }
+
+  window.rbLink = {
+    view: () => ({ ...link }),
+    // [자동 전환 켜기]: 반드시 버튼을 누른 그 순간에 불러야 폴더 고르기 창이 뜸
+    async pick() {
+      if (link.state === "reading" || link.state === "unsupported") return;
+      let handle;
+      try {
+        handle = await window.showDirectoryPicker({ id: "raidbriefer-game", mode: "read" });
+      } catch (error) {
+        if (error.name !== "AbortError") setLink({ error: "denied" }); // 취소는 그대로
+        return;
+      }
+      await connect(handle);
+    },
+    async reconnect() {
+      if (link.state !== "permission" || !folder) return;
+      let granted = "denied";
+      try {
+        granted = await folder.requestPermission({ mode: "read" });
+      } catch (error) {
+        console.error(error);
+      }
+      if (granted !== "granted") return setLink({ error: "denied" });
+      await connect(folder);
+    },
+    async disconnect() {
+      await command("unlink");
+      try {
+        await folderStore("readwrite", (s) => s.delete("game"));
+      } catch (error) {
+        console.error(error);
+        try {
+          localStorage.setItem(FORGOTTEN_KEY, "1"); // 저장본이 남아도 다음에 연결하지 않게
+        } catch (again) {
+          console.error(again);
+          return setLink({ state: "permission", error: "forget" }); // 끊겼다고 말하지 않음
+        }
+      }
+      folder = null;
+      setLink({ state: typeof window.showDirectoryPicker === "function" ? "off" : "unsupported", error: "" });
+    },
+    lobby: () => command("lobby"),
+  };
+
+  // 지난번에 고른 폴더: 허락이 남아 있으면 화면을 그리기 전에 연결, 아니면 [다시 연결]
+  async function restoreFolder() {
+    if (link.state === "unsupported") return;
+    try {
+      if (localStorage.getItem(FORGOTTEN_KEY)) return;
+      const handle = await folderStore("readonly", (s) => s.get("game"));
+      if (!handle) return;
+      folder = handle;
+      if (await handle.queryPermission({ mode: "read" }) !== "granted") return setLink({ state: "permission" });
+      await connect(handle);
+    } catch (error) {
+      console.error(error);
+    }
+  }
+
   // 켜는 동안 한 단계(파이썬 → 모듈 → 앱 파일 → 정보)가 이 시간 안에 안 끝나면 '다시 시도'.
   // 작업자 안의 받기(importScripts·Pyodide)는 제한 시간을 걸 수 없어 여기서 지켜본다.
   // 첫 단계 약 6MB 를 0.3Mbps 로 받아도 되는 값
@@ -58,6 +174,8 @@
   }
 
   async function showApp() {
+    await restoreFolder();
+    clearTimeout(watchdog);
     const res = await call("GET", "/");
     if (!res.ok) return failed();
     const html = await res.text();
@@ -72,10 +190,24 @@
       watch();
       byId("boot-bar")?.setAttribute("value", String(data.step));
     } else if (data.type === "ready") {
-      clearTimeout(watchdog);
       showApp().catch(failed);
     } else if (data.type === "failed") {
       failed();
+    } else if (data.type === "reading") {
+      if (byId("boot-title")) { // 화면을 그리기 전: 로딩 화면에 숫자
+        watch();
+        byId("boot-title").textContent = texts.reading;
+        byId("boot-note").textContent = data.total ? `${data.done} / ${data.total}` : "";
+      }
+      setLink({ done: data.done, total: data.total });
+    } else if (data.type === "changed") {
+      window.dispatchEvent(new CustomEvent("rb-log-changed"));
+    } else if (data.type === "lost") {
+      setLink({ state: folder ? "permission" : "off", error: data.reason === "NotAllowedError" ? "" : "failed" });
+    } else if (data.type === "done") {
+      const resolve = waiting.get(data.id);
+      waiting.delete(data.id);
+      resolve?.(data);
     } else if (data.type === "reply") {
       const resolve = waiting.get(data.id);
       if (!resolve) return;

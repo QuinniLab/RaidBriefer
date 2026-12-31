@@ -8,6 +8,8 @@ const DB_NAME = "raidbriefer.web.files"; // 홈페이지와 같은 출처여도 
 const LOCK_NAME = "raidbriefer.web.files";
 const ROOT = "/rb";
 const FOLDERS = ["user_data", "cache"]; // 새로고침 뒤에도 남길 폴더 (user_data 먼저 저장)
+const WATCH_MS = 1000; // 윈도 앱의 로그 확인 간격과 같음. 가려진 탭에서도 작업자 타이머는 늦어지지 않음
+importScripts(`logs.js${self.location.search}`);
 
 let py = null;
 let bridge = null;
@@ -285,6 +287,90 @@ function call({ method, url, body, mode }) {
   return withFiles(work, method === "GET" || method === "HEAD" ? null : failed);
 }
 
+// ---------- 게임 폴더 지켜보기 (화면이 아니라 이 작업자의 타이머가 주도) ----------
+let mirror = null;
+let watchTimer = null;
+let watchState = "";
+let watchChain = Promise.resolve(); // 연결·끊기·확인이 겹치지 않게
+const inTurn = (work) => {
+  const result = watchChain.then(work);
+  watchChain = result.catch(() => {});
+  return result;
+};
+
+async function step(command) {
+  const state = await withFiles(() => bridge.watch_step(command));
+  if (state !== watchState) {
+    watchState = state;
+    postMessage({ type: "changed" }); // 화면이 바로 /api/state 를 다시 물음
+  }
+  scheduleJobs();
+}
+
+function scheduleWatch() {
+  clearTimeout(watchTimer);
+  watchTimer = setTimeout(() => inTurn(async () => {
+    if (!mirror) return;
+    try {
+      if (await mirror.sync()) await withFiles(() => bridge.reread());
+      await step("");
+    } catch (error) {
+      console.error(error);
+      // 권한이 없어졌거나 폴더가 사라짐 → 멈추고 화면에 알림
+      if (error.name === "NotAllowedError" || error.name === "NotFoundError") {
+        await unlink(false);
+        postMessage({ type: "lost", reason: error.name });
+        return;
+      }
+    }
+    scheduleWatch();
+  }), WATCH_MS);
+}
+
+async function unlink(forget) {
+  clearTimeout(watchTimer);
+  const had = mirror;
+  mirror = null;
+  watchState = "";
+  if (had || forget) await withFiles(() => bridge.unlink(forget));
+  had?.remove();
+  scheduleJobs();
+}
+
+async function link(picked) {
+  await unlink(false);
+  const logs = await findLogs(picked);
+  if (!logs) return "no_logs";
+  const progress = (done, total) => postMessage({ type: "reading", done, total });
+  const next = makeMirror(py.FS, logs);
+  try {
+    await next.sync(progress);
+    await withFiles(() => bridge.link(progress, next.incomplete));
+  } catch (error) {
+    await withFiles(() => bridge.unlink(false));
+    next.remove();
+    throw error;
+  }
+  mirror = next;
+  scheduleWatch();
+  scheduleJobs();
+  return "ok";
+}
+
+async function folderCommand(message) {
+  if (message.type === "link") {
+    try {
+      return await link(message.handle);
+    } catch (error) {
+      console.error(error);
+      return error.name === "NotAllowedError" ? "denied" : "failed";
+    }
+  }
+  if (message.type === "unlink") await unlink(true);
+  else if (mirror) await step("lobby");
+  return "ok";
+}
+
 let ready = null;
 onmessage = async ({ data: message }) => {
   if (message.type === "boot") {
@@ -297,6 +383,17 @@ onmessage = async ({ data: message }) => {
       console.error(error);
       postMessage({ type: "failed" });
     }
+    return;
+  }
+  if (message.type === "link" || message.type === "unlink" || message.type === "lobby") {
+    let result = "failed";
+    try {
+      await ready;
+      result = await inTurn(() => folderCommand(message));
+    } catch (error) {
+      console.error(error);
+    }
+    postMessage({ type: "done", id: message.id, result, diskReads: mirror?.stats.diskReads ?? 0 });
     return;
   }
   try {

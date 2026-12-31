@@ -224,7 +224,7 @@ function renderSetupQuests() {
   // 목록 대신 개수로 물어봄 (직접 추가한 것도 포함 → 추가할 때마다 다시 비교)
   const ask = setupUI.get("setup-ask-count");
   ask.replaceChildren(...tNodes("setup.foundQuests", { n: el("b", "", t("setup.questCount", { n: inProgress.length })) }));
-  if (added.length && !IS_WEB) ask.append(el("small", "", t("setup.foundDetail", { log: fromLog.length, added: added.length })));
+  if (added.length && !isManualOnly()) ask.append(el("small", "", t("setup.foundDetail", { log: fromLog.length, added: added.length })));
 
   // 상인별 개수: 다른 상인만 게임에서 확인하면 됨
   const byTrader = {};
@@ -249,7 +249,7 @@ function renderSetupQuests() {
   });
   closeTraderPop();
   // 이미 직접 추가한 게 있으면 고치는 칸을 펼쳐 둠 (웹은 직접 고르는 것뿐이라 늘 펼침)
-  if (added.length || IS_WEB) showSetupFix(true);
+  if (added.length || isManualOnly()) showSetupFix(true);
 
   // 직접 추가한 것: ✕ 로 빼기
   setupUI.get("setup-added-count").textContent = added.length;
@@ -342,7 +342,7 @@ window.addEventListener("log-reading", (event) => showSetupReading(event.detail)
 
 async function openSetupQuests() {
   showSetupPage(2);
-  showSetupFix(IS_WEB);
+  showSetupFix(isManualOnly());
   setupQuestsLoading = true;
   showSetupReading(null);
   setupUI.get("setup-trader-counts").replaceChildren();

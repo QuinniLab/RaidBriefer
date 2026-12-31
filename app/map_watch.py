@@ -600,6 +600,13 @@ def _feed(tail: "LogTail", state: MapState, lookup: MapLookup, on_change=None) -
 
 def watch(interval: float = 1.0, on_change=print) -> None:
     """로그를 계속 지켜보다가 상태가 바뀌면 on_change(상태)를 부른다."""
+    for _ in watch_steps(on_change):
+        time.sleep(interval)
+
+
+def watch_steps(on_change=print):
+    """watch 의 한 번씩 부르는 모양. 처음 next() 는 지금 상태 맞추기, 그 뒤는 부를 때마다 한 번 확인.
+    웹(web/bridge.py)은 스레드가 없어 화면 타이머가 부름. send("lobby") = 로비로 ([로비로] 버튼, 게임 꺼짐을 알 수 없어서)"""
     lookup = MapLookup()
     state = MapState()
     folder = latest_log_folder()
@@ -613,7 +620,11 @@ def watch(interval: float = 1.0, on_change=print) -> None:
     on_change(state)
 
     while True:
-        time.sleep(interval)
+        command = yield
+        if command == "lobby":
+            state = MapState(cancelled=True, since=datetime.now())  # 취소와 같게: 화면이 기다리지 않고 홈으로
+            _reset_health()
+            on_change(state)
         newest = latest_log_folder()
         if newest != folder:  # 새 폴더나 설치 위치 변경은 빈 상태부터 다시 읽는다.
             folder, tail, state = newest, LogTail(newest) if newest else None, MapState()

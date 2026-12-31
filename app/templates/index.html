@@ -33,7 +33,7 @@
         {%- endfor %}
       </span>
       <!-- 게임 상태: 로비 / 로딩 / 레이드 중 · 맵 (topbar.js 가 2초마다 갱신) -->
-      <span class="state-pill app-only" id="raid-state" data-status="off" title="{{ t('topbar.stateOff') }}">
+      <span class="state-pill log-only" id="raid-state" data-status="off" title="{{ t('topbar.stateOff') }}">
         <svg class="state-mark" viewBox="0 0 16 16" aria-hidden="true">
           <g class="mark-off"><circle cx="8" cy="8" r="3"/></g>
           <g class="mark-lobby"><circle class="mark-dot mark-breathe" cx="8" cy="8" r="3"/></g>
@@ -54,7 +54,11 @@
         </svg>
         <span id="raid-state-text">{{ t('topbar.stateOff') }}</span>
       </span>
-      <span class="raid-time idle app-only" id="raid-time">
+      {%- if web %}
+      <!-- 웹: 게임이 꺼진 것을 알 수 없어서 직접 누르는 버튼 (연결했고 로딩·레이드 중일 때만, topbar.js) -->
+      <button type="button" class="to-lobby log-only" id="link-lobby-top" data-link="lobby" title="{{ t('web.link.lobbyHint') }}" hidden>{{ t('web.link.lobby') }}</button>
+      {%- endif %}
+      <span class="raid-time idle log-only" id="raid-time">
         <span class="label">{{ t('topbar.left') }}</span> <b id="raid-left">-- : --</b>
       </span>
       <!-- 타르코프 게임 속 시각 (레이드 시간대 두 개) -->
@@ -111,6 +115,15 @@
         </section>
       </div>
       <button type="button" class="settings-button" id="settings-open" aria-label="{{ t('topbar.settings') }}" title="{{ t('topbar.settings') }}"><span data-icon="settings" data-size="17"></span></button>
+      {%- if web %}
+      <!-- 웹: 게임 상태 알약을 누르면 뜨는 칸 (연결했을 때만) -->
+      <div class="link-menu" id="link-menu" hidden>
+        <b>{{ t('web.link.onTitle') }}</b>
+        <button type="button" data-link="lobby" title="{{ t('web.link.lobbyHint') }}">{{ t('web.link.lobby') }}</button>
+        <button type="button" data-link="disconnect">{{ t('web.link.disconnect') }}</button>
+        <p>{{ t('web.link.lobbyHint') }}</p>
+      </div>
+      {%- endif %}
     </header>
     <!-- 남은 레이드 시간: 왼쪽부터 줄어들어 오른쪽 끝으로 모임 -->
     <div class="raid-bar" id="raid-bar" hidden><div class="raid-bar-fill" id="raid-bar-fill"></div></div>
@@ -138,13 +151,27 @@
     <!-- 홈 탭: 레이드 전 요약 -->
     <section id="tab-home" class="panel">
       {%- if web %}
-      <!-- 웹에서만: 윈도 앱 내려받기 안내 (한 곳) -->
-      <div class="gap-banner web-app-banner">
-        <div>
-          <b>{{ t('web.appTitle') }}</b>
-          <p>{{ t('web.appBody') }}</p>
+      <!-- 웹에서만: 게임 폴더 연결. 연결 전·끊긴 때만 한 줄로 보이고, 켜지면 상단바 게임 상태 알약이 대신함 (topbar.js drawLink) -->
+      <div class="gap-banner web-link" id="web-link" role="status">
+        <div class="web-link-row">
+          <b id="web-link-title"></b>
+          <button type="button" class="primary" data-link="pick" data-show="off">{{ t('web.link.pick') }}</button>
+          <button type="button" class="primary" data-link="reconnect" data-show="permission">{{ t('web.link.reconnect') }}</button>
+          <button type="button" id="web-link-more" data-show="off unsupported permission" aria-expanded="false" aria-controls="web-link-details">{{ t('web.link.more') }}</button>
         </div>
-        <a href="https://github.com/QuinniLab/RaidBriefer/releases/latest" target="_blank" rel="noopener">{{ t('web.appDownload') }}</a>
+        <p class="web-link-error" id="web-link-error" hidden></p>
+        <div id="web-link-details" hidden>
+          <p id="web-link-body"></p>
+          <p class="web-link-path" data-show="off permission">
+            <code>C:\Battlestate Games\Escape from Tarkov</code>
+            <button type="button" data-link="copy">{{ t('web.link.copy') }}</button>
+          </p>
+          <p data-show="off">{{ t('web.link.blocked') }}</p>
+          <p class="web-link-path" data-show="off unsupported permission">
+            <button type="button" data-link="disconnect" data-show="permission">{{ t('web.link.disconnect') }}</button>
+            <a href="https://github.com/QuinniLab/RaidBriefer/releases/latest" target="_blank" rel="noopener" data-show="off unsupported">{{ t('web.appDownload') }}</a>
+          </p>
+        </div>
       </div>
       {%- endif %}
       <!-- 로그 일부가 지워진 것 같을 때만 뜸 (시작 기록 없이 끝난 퀘스트가 있음) -->
@@ -338,7 +365,7 @@
         <p class="setup-ask-count" id="setup-ask-count">{{ t('common.loading') }}</p>
         <div class="setup-trader-counts" id="setup-trader-counts"></div>
         <p class="settings-help">{{ t(pre ~ 'setup.questHelp')|safe }}</p>
-        <div class="setup-ask-buttons app-only">
+        <div class="setup-ask-buttons log-only">
           <button type="button" class="primary" id="setup-yes">{{ t('setup.yes') }}</button>
           <button type="button" id="setup-no">{{ t('setup.no') }}</button>
         </div>
@@ -432,7 +459,7 @@
       <div class="edition-pick" id="settings-edition"></div>
     </section>
 
-    <section class="settings-item app-only" data-stab="general">
+    <section class="settings-item log-only" data-stab="general">
       <h3>{{ t('settings.raidBorderTitle') }}</h3>
       <p class="settings-help">{{ t('settings.raidBorderHelp') }}</p>
       <div id="settings-raid-border"></div>
