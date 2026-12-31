@@ -161,7 +161,7 @@ editor.enabled = lambda: False  # 위치 편집 도구는 웹에 없음
 _report_info = alerts.report_info
 alerts.report_info = lambda: {**_report_info(), "windows": "web"}  # 브라우저 안에서는 Windows 판을 알 수 없음
 
-from app import server  # noqa: E402  (위에서 바꿔 끼운 뒤에 불러옴)
+from app import server, view_mode  # noqa: E402  (위에서 바꿔 끼운 뒤에 불러옴)
 
 server.app.config["RB_WEB"] = True  # 화면을 웹에 맞춰 그림
 _client = server.app.test_client()
@@ -361,6 +361,8 @@ def watch_step(command: str = "") -> str:
         _watch = None  # 다음 회차에 처음부터 (윈도의 game_state._run 과 같은 다시 시도)
         raise
     report_log.note_mode(map_watch.current_mode())
+    # 가려진 탭이 다음 화면 요청 전에 로딩·모드 변경을 지나쳐도 직접 고르기를 끝낸다.
+    view_mode.detect(web=True)
     if _shots:
         shot_watch._tick(folders=[SHOTS])  # 윈도의 shot_watch._run 과 같은 한 번
     position = shot_watch.latest()

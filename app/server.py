@@ -201,7 +201,9 @@ def follow_game_mode():
     """요청마다 보여 줄 게임 모드를 한 번 정한다 (view_mode.py). 데이터·기록은 이 모드로 읽음.
     위치 편집 도구는 개발용이라 늘 PvE"""
     editor = request.path == "/api/editor" or request.path.startswith("/api/editor/")
-    g.view_mode_token = view_mode.begin("pve" if editor else view_mode.detect())
+    web = app.config["RB_WEB"]
+    new_visit = web and request.path == "/" and request.args.get("visit") == "1"
+    g.view_mode_token = view_mode.begin("pve" if editor else view_mode.detect(web=web, new_visit=new_visit))
 
 
 @app.before_request
@@ -720,16 +722,26 @@ def api_settings_set():
     """보내는 내용: {"game_dir": "D:\\Battlestate Games\\Escape from Tarkov"}
     또는 {"find": true} → 모든 드라이브에서 자동으로 찾기"""
     body = request.get_json(silent=True) or {}
-    if "view_mode" in body:  # 웹: 게임 로그가 없어 모드를 직접 고름 → 화면은 새로고침
+    if "view_mode" in body:  # 웹: 로비에서 모드를 직접 고름 → 화면은 새로고침
         if not app.config["RB_WEB"] or body["view_mode"] not in view_mode.MODES:
             return jsonify({"error": i18n.t("server.badRequest")}), 400
+        status = game_state.get()["status"]
+        if status in (map_watch.LOADING, map_watch.IN_RAID):
+            return jsonify({"error": i18n.t("server.modeChanged"), "mode_changed": True}), 409
         before = view_mode.get()
         if body["view_mode"] != before:  # 같은 모드면 아무것도 안 바꿈
-            settings.save({"last_mode": body["view_mode"]})  # 저장에 실패하면 이번 판 고르기는 그대로
+            previous = view_mode.web_base(settings.load())
+            log_mode = map_watch.current_mode()
+            base = ""
+            if log_mode in view_mode.MODES:
+                base = log_mode
+            elif status != game_state.GAME_OFF:
+                base = previous or "pending"
+            settings.save({"last_mode": body["view_mode"]}, web_mode_base=base)
             try:
                 raid_pick.change(clear=True)  # 다른 캐릭터의 고르기가 따라가지 않게
             except Exception:
-                settings.save({"last_mode": before})  # 못 비우면 모드도 되돌림
+                settings.save({"last_mode": before}, web_mode_base=previous)  # 못 비우면 모드도 되돌림
                 raise
             _invalidate_quests_cache()
         return jsonify({"view_mode": body["view_mode"]})

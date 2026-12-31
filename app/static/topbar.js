@@ -219,10 +219,16 @@ function drawGameMode(mode) {
 }
 drawGameMode(document.documentElement.dataset.mode);
 // 웹: 모드를 직접 고름 (상단바 + 처음 설정). 저장하고 그 모드 기록으로 새로 불러옴.
-// 게임 폴더를 연결해 로그로 모드를 알면 윈도 앱처럼 로그를 따름 (버튼은 눌리지 않음)
+// 게임 폴더를 연결해도 로비에서는 고를 수 있다.
 if (IS_WEB) {
-  document.querySelectorAll("[data-pick-mode]").forEach((button) => button.addEventListener("click", async () => {
-    const mode = button.dataset.pickMode;
+  let waitingMode = null;
+  const pickMode = async (mode) => {
+    // 폴더를 읽는 도중 새로고침하면 연결이 끊긴다. 연결 결과를 받은 뒤 마지막 선택을 적용한다.
+    if (window.rbLink?.view().state === "reading") {
+      waitingMode = mode;
+      return;
+    }
+    waitingMode = null;
     if (mode === PAGE_MODE) return;
     try {
       const res = await fetch("/api/settings", {
@@ -235,7 +241,13 @@ if (IS_WEB) {
     }
     try { sessionStorage.setItem(MODE_MOVED_KEY, PAGE_MODE); } catch (error) { /* 안내만 빠짐 */ }
     location.reload();
-  }));
+  };
+  document.querySelectorAll("[data-pick-mode]").forEach((button) => {
+    button.addEventListener("click", () => pickMode(button.dataset.pickMode));
+  });
+  window.addEventListener("rb-link", () => {
+    if (waitingMode) pickMode(waitingMode);
+  });
 }
 (() => {
   let from = null;
@@ -274,7 +286,7 @@ function pollState() {
           !!next.transit !== !!topbar.state.transit;
         const questLog = next.quest_rev !== topbar.state.quest_rev; // 퀘스트 알림 로그가 늘어남
         // 게임 모드가 바뀌면(PvE·PvP·시즌 = 다른 캐릭터) 퀘스트·지도·은신처·체크를 모두 그 모드로 다시 불러옴.
-        // 모드는 로비의 모드 고르기에서만 바뀌어 레이드 중에 새로고침되는 일은 없음
+        // 웹은 맵을 불러올 때도 직접 고른 모드에서 로그 모드로 돌아갈 수 있음
         // 화면을 받은 모드(PAGE_MODE, app.js)와 비교: 첫 확인 전에 모드가 바뀐 경우도 새로고침 (Codex 127.
         // 안 하면 화면 모드가 옛 모드로 남아 퀘스트·은신처 알림 기준이 계속 멈춤)
         if (next.view_mode && next.view_mode !== PAGE_MODE) {
@@ -334,10 +346,9 @@ if (IS_WEB && window.rbLink) {
   };
 
   const drawLobbyButton = () => {
-    document.getElementById("link-lobby-top").hidden =
-      !(wasLinked && (topbar.state.status === "raid" || topbar.state.status === "loading"));
-    const known = wasLinked && !!topbar.state.game_mode;
-    document.querySelectorAll("[data-pick-mode]").forEach((button) => { button.disabled = known; });
+    const locked = topbar.state.status === "raid" || topbar.state.status === "loading";
+    document.getElementById("link-lobby-top").hidden = !(wasLinked && locked);
+    document.querySelectorAll("[data-pick-mode]").forEach((button) => { button.disabled = locked; });
     const pill = document.getElementById("raid-state");
     if (wasLinked) {
       pill.setAttribute("role", "button");
