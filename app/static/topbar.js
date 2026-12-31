@@ -321,7 +321,7 @@ function pollState() {
 if (IS_WEB && window.rbLink) {
   const LINK_ERRORS = { no_logs: "errorNoLogs", denied: "errorDenied", failed: "errorFailed", forget: "errorForget" };
   const TITLES = { off: "offTitle", unsupported: "unsupportedTitle", permission: "permissionTitle", reading: "readingTitle", on: "onTitle" };
-  const BODIES = { off: "offBody", unsupported: "unsupportedBody", permission: "permissionBody", reading: "readingBody" };
+  const BODIES = { off: "offBody", unsupported: "unsupportedBody", reading: "readingBody" };
   let wasLinked = false;
 
   // 연결하면 게임 기록을 말하는 문장도 윈도 앱 것으로 (server.py 의 web.original)
@@ -387,15 +387,27 @@ if (IS_WEB && window.rbLink) {
   const drawLink = () => {
     const link = window.rbLink.view();
     const box = document.getElementById("web-link");
-    if (box.dataset.state !== link.state) openDetails = link.error === "forget";  // 그때는 [연결 끊기]가 보여야 함
-    box.dataset.state = link.state;
-    box.hidden = link.state === "on";
-    box.querySelectorAll("[data-show]").forEach((node) => { node.hidden = !node.dataset.show.split(" ").includes(link.state); });
-    document.getElementById("web-link-title").textContent = t(`web.link.${TITLES[link.state]}`);
-    document.getElementById("web-link-body").textContent = BODIES[link.state] ? t(`web.link.${BODIES[link.state]}`) : "";
+    // 허락이 풀렸을 때만 홈의 연결 안내를 모든 탭에서 보이는 자리로 옮긴다.
+    const title = link.permissionTitle;
+    const state = link.shots === "permission" && link.state !== "permission" ? "shots" : link.state;
+    const host = document.getElementById(title ? "web-permission" : "web-link-home");
+    if (box.parentElement !== host) host.append(box);
+    if (box.dataset.state !== state) openDetails = link.error === "forget";
+    box.dataset.state = state;
+    box.hidden = state === "on";
+    box.querySelectorAll("[data-show]").forEach((node) => { node.hidden = !node.dataset.show.split(" ").includes(state); });
+    box.querySelector('[data-link="reconnect"]').disabled = link.requesting;
+    document.querySelectorAll('[data-link="disconnect"], [data-link="shotsOff"]').forEach((node) => {
+      node.disabled = link.requesting;
+    });
+    document.getElementById("web-link-title").textContent = t(`web.link.${title || TITLES[state]}`);
+    document.getElementById("web-link-body").textContent = BODIES[state] ? t(`web.link.${BODIES[state]}`) : "";
     const error = document.getElementById("web-link-error");
-    error.hidden = !link.error;
-    if (link.error) error.textContent = t(`web.link.${LINK_ERRORS[link.error] || "errorFailed"}`);
+    const reason = state === "shots" ? link.shotsError : link.error;
+    error.hidden = !reason;
+    if (reason === "denied" && title) error.textContent = t("web.link.retryPermission");
+    else if (reason && state === "shots") error.textContent = t(`web.shots.${SHOT_ERRORS[reason] || "errorFailed"}`);
+    else if (reason) error.textContent = t(`web.link.${LINK_ERRORS[reason] || "errorFailed"}`);
     logReadingNotice.update(link.state === "reading"
       ? { done: link.done, total: link.total, elapsed_ms: Date.now() - link.since } : null);
 
@@ -439,12 +451,13 @@ if (IS_WEB && window.rbLink) {
     const unsupported = link.state === "unsupported";
     byId("setup-web-unsupported").hidden = !unsupported;
     byId("setup-web-folders").hidden = unsupported;
+    byId("setup-permission").hidden = !link.permissionTitle;
     const linked = link.state === "on";
     const reading = link.state === "reading";
     // 2단계에서 연결이 풀리면 [네]·[아니요]가 숨으니 직접 고르는 칸을 바로 엶 (기록 다시 읽기를 안 기다림)
     if (!linked && !reading && !document.querySelector('#setup [data-page="2"]').hidden) showSetupFix(true);
     const next = byId("setup-next-1");
-    next.disabled = reading;
+    next.disabled = reading || link.requesting;
     next.textContent = t(unsupported || linked || reading ? "setup.next" : "web.setup.skipNext");
     const status = (id, text, tone = "") => {
       byId(id).textContent = text;
@@ -453,6 +466,7 @@ if (IS_WEB && window.rbLink) {
     const button = (id, action, label, hidden) => {
       const node = byId(id);
       node.dataset.link = action;  // 누르면 아래의 data-link 처리
+      node.disabled = link.requesting;
       node.textContent = t(label);
       node.parentElement.hidden = hidden;
     };

@@ -19,6 +19,7 @@
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
   <!-- 화면 글자 사전 (app/i18n/<언어>.json). i18n.js 의 t() 가 씀 -->
   {% if web %}
+  <link rel="manifest" href="./manifest.webmanifest">
   <script type="application/json" id="web-i18n">{{ i18n|tojson }}</script>
   {% else %}
   <script>window.I18N = {{ i18n|tojson }};</script>
@@ -162,6 +163,7 @@
     {%- if web %}
       {{ back_to_site() }}
     </div>
+    <div id="web-permission"></div>
     {%- endif %}
     <!-- 새 버전 안내 (로비·게임 꺼짐일 때만, update.js) -->
     <div class="update-banner app-only" id="update-banner" hidden>
@@ -179,16 +181,18 @@
     <section id="tab-home" class="panel">
       {%- if web %}
       <!-- 웹에서만: 게임 폴더 연결. 연결 전·끊긴 때만 한 줄로 보이고, 켜지면 상단바 게임 상태 알약이 대신함 (topbar.js drawLink) -->
-      <div class="gap-banner web-link" id="web-link" role="status">
+      <div id="web-link-home"></div>
+      <div class="gap-banner web-link" id="web-link" role="status" hidden>
         <div class="web-link-row">
           <b id="web-link-title"></b>
           <button type="button" class="primary" data-link="pick" data-show="off">{{ t('web.link.pick') }}</button>
-          <button type="button" class="primary" data-link="reconnect" data-show="permission">{{ t('web.link.reconnect') }}</button>
+          <button type="button" class="primary" data-link="reconnect" data-show="permission shots">{{ t('web.link.reconnect') }}</button>
           <button type="button" id="web-link-more" data-show="off unsupported permission" aria-expanded="false" aria-controls="web-link-details">{{ t('web.link.more') }}</button>
         </div>
+        <p data-show="permission shots">{{ t('web.link.permissionBody') }}</p>
         <p class="web-link-error" id="web-link-error" hidden></p>
         <div id="web-link-details" hidden>
-          <p id="web-link-body"></p>
+          <p id="web-link-body" data-show="off unsupported"></p>
           <p class="web-link-path" data-show="off permission">
             <code>C:\Battlestate Games\Escape from Tarkov</code>
             <button type="button" data-link="copy">{{ t('web.link.copy') }}</button>
@@ -361,6 +365,7 @@
       <h2>{{ t('web.setup.step1') }}</h2>
       <p class="settings-help" id="setup-web-unsupported" hidden>{{ t('web.setup.unsupported') }}</p>
       <div id="setup-web-folders">
+        <p class="settings-help" id="setup-permission" hidden>{{ t('web.link.permissionBody') }}</p>
         <p class="settings-help">{{ t('web.setup.help') }}</p>
         <div class="setup-folder">
           <h3 class="setup-h3">{{ t('web.setup.gameTitle') }}</h3>
@@ -502,6 +507,14 @@
       <p class="settings-help">{{ t('settings.langHelp') }}</p>
       <div class="edition-pick lang-pick" id="settings-lang"></div>
     </section>
+    {%- if web %}
+    <section class="settings-item" id="web-install" hidden>
+      <div class="settings-actions">
+        <button type="button" class="primary" id="web-install-button" aria-describedby="web-install-help">{{ t('web.install') }}</button>
+      </div>
+      <p class="settings-help" id="web-install-help">{{ t('web.installHelp') }}</p>
+    </section>
+    {%- endif %}
 
     <section class="settings-item app-only" data-stab="general">
       <h3>{{ t('settings.dirTitle') }}</h3>

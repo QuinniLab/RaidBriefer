@@ -5,12 +5,13 @@
   <!-- 화면을 다시 쓴 뒤에도 적용됨. 작업자 자체는 같은 출처에서만 시작하고, 그 안의 통신은 이 정책 밖이다. -->
   <meta http-equiv="Content-Security-Policy" content="
     default-src 'none'; base-uri 'self'; object-src 'none'; form-action 'none';
-    script-src 'self' 'sha256-{{BOOT_HASH}}'; worker-src 'self'; connect-src 'none';
+    script-src 'self' 'sha256-{{BOOT_HASH}}'; worker-src 'self'; connect-src 'none'; manifest-src 'self';
     style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/;
     font-src https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/;
     img-src 'self' data: https://assets.tarkov.dev https://maps.tarkov.dev https://static.wikia.nocookie.net/escapefromtarkov_gamepedia/;">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>RaidBriefer</title>
+  <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" type="image/svg+xml" href="./static/icons/favicon.svg?v={{BUILD}}">
   <style>
     /* 앱 화면(static/style.css)의 색을 그대로 */
@@ -24,6 +25,11 @@
     button { display: inline-flex; align-items: center; justify-content: center; padding: 8px 20px;
              border: 1px solid #59646d; border-radius: 6px; background: transparent; color: inherit;
              font: inherit; cursor: pointer; }
+    #boot-permission { max-width: 440px; margin: 8px auto 20px; padding: 16px; border: 1px solid #c8b27a;
+                       border-radius: 8px; background: #242320; word-break: keep-all; }
+    #boot-permission p { margin: 8px 0 0; font-size: 14px; line-height: 1.5; }
+    #boot-reconnect { margin-top: 12px; background: #c8b27a; color: #121517; font-weight: 700; }
+    #boot-reconnect:disabled { opacity: .65; cursor: wait; }
     [hidden] { display: none !important; }
   </style>
   <script>
@@ -36,6 +42,12 @@
   <main>
     <a id="boot-back" href="https://quinnilab.dev/tarkov/raidbriefer">{{BACK_TO_SITE}}</a>
     <h1>RaidBriefer</h1>
+    <div id="boot-permission" role="status" hidden>
+      <strong id="boot-folder"></strong>
+      <p id="boot-hint"></p>
+      <p id="boot-denied" hidden></p>
+      <button type="button" id="boot-reconnect"></button>
+    </div>
     <p id="boot-title"></p>
     <progress id="boot-bar" max="5" value="0"></progress>
     <p id="boot-note"></p>

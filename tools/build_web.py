@@ -82,6 +82,8 @@ def boot_texts() -> dict:
     for lang in ("ko", "en"):
         words = json.loads((ROOT / "app" / "i18n" / f"{lang}.json").read_text(encoding="utf-8"))["web"]
         out[lang] = {"lang": lang, **{key: words[key] for key in BOOT_KEYS}}
+        out[lang]["link"] = {key: words["link"][key] for key in (
+            "reconnect", "permissionGame", "permissionShots", "permissionBoth", "permissionBody", "retryPermission")}
     return out
 
 
@@ -103,6 +105,9 @@ def build() -> None:
     shutil.copyfile(ROOT / "app" / "static" / "icons" / "favicon.svg", OUT / "favicon.svg")
     for name in ("LICENSE", "NOTICE.md"):
         shutil.copyfile(ROOT / name, OUT / name)
+    # 웹 설치 아이콘은 app/static/icons/favicon.svg 를 크기별 PNG 로 변환한 것
+    for name in ("manifest.webmanifest", "icon-192.png", "icon-512.png"):
+        shutil.copyfile(WEB / name, OUT / name)
     for name in ("boot.js", "worker.js", "logs.js"):
         text = (WEB / name).read_text(encoding="utf-8")
         (OUT / name).write_text(text, encoding="utf-8", newline="\n")
@@ -133,6 +138,7 @@ class Handler(SimpleHTTPRequestHandler):
     protocol_version = "HTTP/1.1"
     TYPES = {".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8",
              ".css": "text/css; charset=utf-8", ".json": "application/json", ".svg": "image/svg+xml",
+             ".webmanifest": "application/manifest+json",
              ".png": "image/png", ".ico": "image/x-icon", ".md": "text/plain; charset=utf-8"}
 
     def do_GET(self):
