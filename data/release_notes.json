@@ -458,5 +458,20 @@
       "PvP and Seasonal raids now switch to the map you're in, too",
       "The Ticket story: the two co-op extract objectives are now 'eliminate 5 PMCs', matching the wiki"
     ]
+  },
+  "2.2.0": {
+    "date": "2027-01-01",
+    "ko": [
+      "찾는 것: 모아야 할 물건 중 정말 필요한 것만 눌러 고정해요. 홈의 '＋ 고르기'에서 이름 검색과 함께 고를 수 있어요",
+      "지도: 필요템 줄에 고정한 것만 작은 칸으로 보여 지도가 넓어졌어요. '전체'를 누르면 나머지도 펴져요",
+      "칸에 짧은 이름·개수·인레이드 점이 보이고 열쇠는 노란 띠로 구분돼요",
+      "말풍선을 앱 전체에서 새 모양으로 바꿨어요"
+    ],
+    "en": [
+      "Looking for: pin only the items you really need. Pick them with '+ Pick' on Home, with search",
+      "Map: the needed-items bar shows just your pinned items as small slots, so the map gets more room. Open the rest with 'All'",
+      "Slots show a short name, count and found-in-raid dot, and keys have a yellow strip",
+      "A new tooltip style across the whole app"
+    ]
   }
 }

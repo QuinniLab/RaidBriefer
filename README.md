@@ -49,7 +49,7 @@
 
 - **When you load into a map, it switches to that map automatically**, and goes back to Home after the raid. You barely have to touch it.
 - **Your quest objectives are numbered on the map**, together with extracts, transits, locked doors, key spawns and floors.
-- **Home, before a raid**: what to collect, where to go, what to bring, and boss chances at a glance.
+- **Home, before a raid**: your pinned items to find, where to go, what to bring, and boss chances at a glance.
 - **Hideout items, storyline progress with ending paths, and a Terminal guide** — all in one program.
 - **English and Korean**, with one-click updates.
 
@@ -66,7 +66,8 @@
 - Terminal: entry preparation and steps, key, electrical panel, toolset and explosive spots, Black Division spawns with head counts, the boss location
 
 **Home · Quests**
-- Home: what to collect, where to go (tasks per map), what to bring for each task on the selected map (bring all / gear up / nothing to bring), boss spawn chances. Gather quests in the This raid tray at the top and the map shows only those
+- Looking for: pin only the items you need (search, found-in-raid filter); the same short list sits above the map
+- Home: where to go (tasks per map), what to bring for each task on the selected map (bring all / gear up / nothing to bring), boss spawn chances. Gather quests in the This raid tray at the top and the map shows only those
 - Quests: accepted and completed quests are picked up from the game log automatically; filter by map tag; search by name, trader, objective or item; wiki link beside each name
 - Prestige is detected and progress starts fresh
 
