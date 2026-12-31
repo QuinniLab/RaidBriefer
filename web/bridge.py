@@ -9,6 +9,7 @@ app/ 의 코드는 그대로 두고, 브라우저에서 안 되는 것만 여기
 import json
 import sys
 import threading
+import time
 from datetime import datetime
 from pathlib import Path
 
@@ -17,7 +18,7 @@ assert sys.platform == "emscripten", "web/bridge.py 는 브라우저에서만 �
 import requests
 from js import XMLHttpRequest, navigator
 
-from app import alerts, editor, game_state, i18n, map_views, map_watch, paths, progress, quest_log, raid_pick, report_log, settings, tarkov_api
+from app import alerts, editor, game_state, i18n, map_views, map_watch, paths, progress, quest_log, raid_pick, report_log, settings, shot_watch, tarkov_api
 
 # github.com/.../raw/ 주소는 다른 사이트(브라우저)에서 못 받아서 원본 파일 주소로 바꿈
 _SPT_FROM = "https://github.com/SP-Tushonka/server-csharp/raw/refs/heads/"
@@ -85,7 +86,6 @@ def _data_urls(dev: str) -> list[str]:
 
 def _spt_urls() -> list[str]:
     # 하루가 안 지났으면 update_spt_names 가 받지 않으므로 미리 받지도 않는다
-    import time
     saved = tarkov_api._read_spt_names()
     now = time.time()
 
@@ -298,6 +298,39 @@ def reread() -> None:
     server._invalidate_quests_cache()
 
 
+# ---------- 내 위치 (스크린샷 파일 이름) ----------
+SHOTS = Path("/rbgame/Shots")  # web/logs.js 의 SHOT_ROOT (이름·시각만 옮긴 빈 파일)
+_shots = False
+
+
+def shots(on: bool) -> None:
+    global _shots
+    _shots = bool(on)
+    if not on:
+        with shot_watch._lock:
+            shot_watch._latest = None
+
+
+def shot_names(names: str) -> str:
+    """좌표가 든 이름만 (판단은 윈도 앱과 같은 parse_name)"""
+    return json.dumps([name for name in json.loads(names) if shot_watch.parse_name(name)])
+
+
+def shot_result(taken: float):
+    """메뉴의 상태 줄용: 레이드 중에 처음 본 사진(수정 시각, 초)을 위치로 쓸 수 있는지.
+    판단 기준은 shot_watch._tick 과 같음. 레이드가 아니면 None"""
+    state = game_state.get()
+    if state["status"] != "raid" or not state["since"]:
+        return None
+    if taken < state["since"] / 1000 - shot_watch.START_SLACK:
+        return "before"
+    return "late" if time.time() - taken > shot_watch.SHOW_SECONDS else "read"
+
+
+def in_raid() -> bool:
+    return game_state.get()["status"] == "raid"
+
+
 def watch_step(command: str = "") -> str:
     """로그를 한 번 확인 (command "lobby" = [로비로]). 화면이 달라질 값을 돌려줌"""
     global _watch
@@ -316,10 +349,13 @@ def watch_step(command: str = "") -> str:
         _watch = None  # 다음 회차에 처음부터 (윈도의 game_state._run 과 같은 다시 시도)
         raise
     report_log.note_mode(map_watch.current_mode())
+    if _shots:
+        shot_watch._tick(folders=[SHOTS])  # 윈도의 shot_watch._run 과 같은 한 번
+    position = shot_watch.latest()
     state = game_state.get()
     return json.dumps([state["status"], state["map_id"], state["since"], state["transit"], state["cancelled"],
                        state["pooled"], state["log_problem"], map_watch.current_mode(), quest_log.log_rev(),
-                       map_watch.notification_problem()])
+                       map_watch.notification_problem(), position and position["id"]])
 
 
 def link(progress, missing) -> None:

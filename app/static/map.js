@@ -3287,7 +3287,7 @@ const ME_WAVE_MS = 3000;    // 막 찍은 위치만 파동 (다시 그릴 때는
 const SHOT_HINT_STORAGE = "tarkovhelper.shotHint";
 const SHOT_HINT_TIMES = 3;  // 안내는 처음 몇 번의 레이드만. 한 번이라도 찍어 봤으면 다시 안 띄움
 const SHOT_HINT_MS = 12000;
-const mapMe = { pos: null, marker: null, timer: null, moveTo: false, hintSince: null, hintUntil: 0, hintTimer: null };
+const mapMe = { pos: null, marker: null, timer: null, moveTo: false, hintKey: "map.shotHint", hintSince: null, hintUntil: 0, hintTimer: null };
 
 function clearMe() {
   clearTimeout(mapMe.timer);
@@ -3310,10 +3310,13 @@ function drawMe(fresh) {
   const pos = mapMe.pos, leaf = mapUI.leaflet, m = mapUI.current;
   if (!pos || !leaf || !m || mapEditor.active || !m.ids.includes(pos.map_id)) return;
   const age = Math.max(0, Date.now() - pos.at);
-  if (age >= ME_SHOW_MS) { mapMe.pos = null; return; }
+  if (age >= ME_SHOW_MS) { mapMe.pos = null; if (IS_WEB) window.rbLink?.shotSkipped(pos.at, "late"); return; }
   const latlng = L.latLng(gamePos([pos.x, pos.z]));
   // 이 맵의 범위를 한참 벗어난 좌표는 그리지 않음 (다른 맵의 스크린샷 등)
-  if (mapUI.bounds && !mapUI.bounds.pad(0.25).contains(latlng)) return;
+  if (mapUI.bounds && !mapUI.bounds.pad(0.25).contains(latlng)) {
+    if (IS_WEB) window.rbLink?.shotSkipped(pos.at, "outside");
+    return;
+  }
   const angle = meAngle(leaf, pos);
   const wave = age < ME_WAVE_MS && !reducedMotion() ? '<i class="me-wave"></i><i class="me-wave"></i><i class="me-wave"></i>' : "";
   const shape = angle === null
@@ -3324,6 +3327,7 @@ function drawMe(fresh) {
     html: `<span class="me-fade" style="animation-delay:-${Math.round(age)}ms"><i class="me-halo"></i>${wave}${shape}</span>`,
   });
   mapMe.marker = L.marker(latlng, { icon, interactive: false, keyboard: false, zIndexOffset: ME_PIN_Z }).addTo(leaf);
+  if (IS_WEB) window.rbLink?.shotDrawn(pos.at); // 메뉴의 상태 줄 (web/boot.js)
   mapMe.timer = setTimeout(() => { if (mapMe.pos === pos) mapMe.pos = null; clearMe(); }, ME_SHOW_MS - age);
   if (fresh) pickFloor(floorOf([pos.x, pos.z, pos.y])); // 새로 찍은 위치: 층만 맞춤 (내가 실제로 있는 층이라 되돌리지 않음)
 }
@@ -3347,7 +3351,7 @@ function drawShotHint() {
   document.querySelector("#map-view .map-hint")?.remove();
   const left = mapMe.hintUntil - Date.now();
   if (left <= 0 || !mapUI.leaflet) return;
-  document.getElementById("map-view").append(el("p", "map-hint", t("map.shotHint")));
+  document.getElementById("map-view").append(el("p", "map-hint", t(mapMe.hintKey)));
   mapMe.hintTimer = setTimeout(drawShotHint, left);
 }
 
@@ -3379,6 +3383,7 @@ function onPlayerPosition(pos) {
   const here = mapUI.current && mapUI.current.ids.includes(pos.map_id);
   if (here && mapUI.leaflet && !mapUI.dirty) drawMe(true);
   else { clearMe(); mapMe.moveTo = true; } // 옛 표시와 그 만료 타이머를 지움 (옛 타이머가 새 위치까지 지우지 않게)
+  if (IS_WEB && !here && !away) window.rbLink?.shotSkipped(pos.at, "map"); // 지도 탭에서 다른 맵을 보는 중
   if (away) goTab("map");
 }
 window.addEventListener("player-position", (e) => onPlayerPosition(e.detail));
@@ -3386,6 +3391,7 @@ window.addEventListener("player-position", (e) => onPlayerPosition(e.detail));
 // 레이드가 시작되면 안내 한 줄 (처음 몇 번만), 레이드가 아니면 내 위치를 지움
 function updateMeForState(s) {
   if (s.status !== "raid") {
+    if (IS_WEB) window.rbLink?.raidOver();
     mapMe.pos = null;
     mapMe.moveTo = false;
     mapMe.hintUntil = 0;
@@ -3395,9 +3401,15 @@ function updateMeForState(s) {
   }
   if (mapMe.hintSince === s.since) return;
   mapMe.hintSince = s.since;
-  const hint = shotHintState();
-  if (hint.used || hint.shown >= SHOT_HINT_TIMES) return;
-  saveShotHint({ ...hint, shown: hint.shown + 1 });
+  // 웹: 내 위치를 켠 사람에게만. 폴더 허락이 풀렸으면 다시 연결하라고 매번 알림
+  const shots = IS_WEB ? document.documentElement.dataset.shots : "on";
+  if (!shots) return;
+  if (shots === "on") {
+    const hint = shotHintState();
+    if (hint.used || hint.shown >= SHOT_HINT_TIMES) return;
+    saveShotHint({ ...hint, shown: hint.shown + 1 });
+  }
+  mapMe.hintKey = shots === "on" ? "map.shotHint" : "web.shots.reconnectHint";
   mapMe.hintUntil = Date.now() + SHOT_HINT_MS;
   drawShotHint();
 }

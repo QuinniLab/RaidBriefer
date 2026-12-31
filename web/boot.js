@@ -41,8 +41,33 @@
   const link = {
     state: typeof window.showDirectoryPicker === "function" ? "off" : "unsupported",
     error: "", done: 0, total: 0, since: 0, diskReads: 0,
+    shots: "off", shotsError: "", // 내 위치(스크린샷 폴더): off / permission / on
+    shotsInfo: null, lastShot: null, // 메뉴의 상태 줄: {folder, count, at}, {at, result, drawnAt}
   };
+  const LAST_SHOT_KEY = "raidbriefer.web.lastShot"; // 새로고침 뒤에도 마지막 결과를 보여 줌
+  try {
+    link.lastShot = JSON.parse(localStorage.getItem(LAST_SHOT_KEY));
+  } catch (error) { /* 상태 줄만 비어 있음 */ }
+  function setLastShot(lastShot) {
+    try {
+      if (lastShot) localStorage.setItem(LAST_SHOT_KEY, JSON.stringify(lastShot));
+      else localStorage.removeItem(LAST_SHOT_KEY);
+    } catch (error) { /* 새로고침하면 사라질 뿐 */ }
+    setLink({ lastShot });
+  }
+  const sameShot = (at) => link.lastShot && Math.abs(link.lastShot.at - at) < 1000;
+  const wasDrawn = () => ["drawn", "hidden"].includes(link.lastShot.result);
+  // 마지막 사진의 결과를 적음. 한 번 지도에 그린 사진은 '못 그린 이유'로 덮지 않음. drawnAt = 마지막으로 그린 사진
+  function noteShot(at, result) {
+    const drawn = result === "drawn" || result === "hidden";
+    if (sameShot(at) && (link.lastShot.result === result || (wasDrawn() && !drawn))) return;
+    setLastShot({ at, result, drawnAt: drawn ? at : link.lastShot?.drawnAt });
+  }
+
+  const SHOTS_FORGOTTEN_KEY = "raidbriefer.web.shotsForgotten";
   let folder = null;
+  let shotsFolder = null;
+  const setShots = (shots, shotsError = "") => setLink({ shots, shotsError });
   function setLink(changes) {
     Object.assign(link, changes);
     window.dispatchEvent(new CustomEvent("rb-link"));
@@ -75,24 +100,118 @@
     });
   }
 
-  async function connect(handle) {
+  // fresh = 게임 폴더를 새로 고름 → 새 연결 번호 (옛 연결에 저장한 스크린샷 폴더는 되살리지 않음)
+  async function connect(handle, fresh = false) {
     setLink({ state: "reading", error: "", done: 0, total: 0, since: Date.now() });
     const { result, diskReads } = await command("link", handle);
     if (result === "ok") {
       folder = handle;
       try {
-        await folderStore("readwrite", (s) => s.put(handle, "game"));
+        await folderStore("readwrite", (s) => {
+          if (fresh) s.put(crypto.randomUUID(), "gameId");
+          return s.put(handle, "game");
+        });
         localStorage.removeItem(FORGOTTEN_KEY);
       } catch (error) {
         console.error(error); // 다음에 다시 골라야 할 뿐
       }
       setLink({ state: "on", diskReads });
+      // 폴더 허락 창에서 스크린샷 폴더까지 함께 허락했으면 이어서 켬
+      if (link.shots === "permission" && await shotsFolder.queryPermission({ mode: "read" }) === "granted") {
+        await useShots(shotsFolder);
+      }
     } else {
       setLink({ state: folder ? "permission" : "off", error: result });
     }
   }
 
+  // ---------- 스크린샷 폴더 (게임 폴더와 따로, 파일 이름·시각만) ----------
+  async function useShots(handle, fresh = false) {
+    const { result } = await command("shots", handle);
+    if (result !== "ok") return setShots(link.shots, result);
+    shotsFolder = handle;
+    if (fresh) setLastShot(null); // 새로 고른 폴더
+    try {
+      const gameId = await folderStore("readonly", (s) => s.get("gameId")) ?? "";
+      await folderStore("readwrite", (s) => s.put({ handle, gameId }, "shots"));
+      localStorage.removeItem(SHOTS_FORGOTTEN_KEY);
+    } catch (error) {
+      console.error(error); // 다음에 다시 골라야 할 뿐
+    }
+    setShots("on");
+  }
+
+  async function restoreShots() {
+    try {
+      if (localStorage.getItem(SHOTS_FORGOTTEN_KEY) || localStorage.getItem(FORGOTTEN_KEY)) return;
+      const saved = await folderStore("readonly", (s) => s.get("shots"));
+      const handle = saved?.handle;
+      if (!handle || !await folderStore("readonly", (s) => s.get("game"))
+          || saved.gameId !== (await folderStore("readonly", (s) => s.get("gameId")) ?? "")) return;
+      shotsFolder = handle;
+      if (await handle.queryPermission({ mode: "read" }) !== "granted") return setShots("permission");
+      await useShots(handle);
+    } catch (error) {
+      console.error(error);
+    }
+  }
+
   window.rbLink = {
+    // [내 위치 보기 켜기]: 게임 폴더를 연결한 뒤에만 보이는 버튼. 누른 그 순간에 불러야 창이 뜸
+    async shotsPick() {
+      let handle;
+      try {
+        handle = await window.showDirectoryPicker({ id: "raidbriefer-shots", mode: "read", startIn: "documents" });
+      } catch (error) {
+        if (error.name !== "AbortError") setShots(link.shots, "denied");
+        return;
+      }
+      await useShots(handle, true);
+    },
+    async shotsReconnect() {
+      if (link.shots !== "permission") return;
+      let granted = "denied";
+      try {
+        granted = await shotsFolder.requestPermission({ mode: "read" });
+      } catch (error) {
+        console.error(error);
+      }
+      if (granted !== "granted") return setShots("permission", "denied");
+      await useShots(shotsFolder);
+    },
+    async shotsOff() {
+      await command("shotsOff");
+      try {
+        await folderStore("readwrite", (s) => s.delete("shots"));
+      } catch (error) {
+        console.error(error);
+        try {
+          localStorage.setItem(SHOTS_FORGOTTEN_KEY, "1");
+        } catch (again) {
+          console.error(again);
+          return setShots("permission", "forget"); // 껐다고 말하지 않음
+        }
+      }
+      shotsFolder = null;
+      setLastShot(null);
+      setShots("off");
+    },
+    // 지도가 위치 표시를 실제로 그림 (app/static/map.js). window 이벤트는 화면을 다시 쓸 때(showApp) 지워져 직접 부름
+    shotDrawn(at) {
+      if (sameShot(at) && wasDrawn()) return; // 지도를 다시 그릴 때마다 오는 것
+      noteShot(at, document.hidden ? "hidden" : "drawn");
+    },
+    // 위치를 받고도 안 그린 이유 (map.js)
+    shotSkipped: (at, why) => noteShot(at, why),
+    // 읽은 사진을 그리기 전에 레이드가 끝남 (map.js)
+    raidOver() {
+      if (link.lastShot?.result === "read") noteShot(link.lastShot.at, "ended");
+    },
+    async shotsLook() {
+      if (link.shots !== "on") return;
+      const { result } = await command("shotsLook");
+      setLink({ shotsInfo: result });
+    },
     view: () => ({ ...link }),
     // [자동 전환 켜기]: 반드시 버튼을 누른 그 순간에 불러야 폴더 고르기 창이 뜸
     async pick() {
@@ -104,7 +223,7 @@
         if (error.name !== "AbortError") setLink({ error: "denied" }); // 취소는 그대로
         return;
       }
-      await connect(handle);
+      await connect(handle, true);
     },
     async reconnect() {
       if (link.state !== "permission" || !folder) return;
@@ -118,9 +237,13 @@
       await connect(folder);
     },
     async disconnect() {
+      if (shotsFolder) await this.shotsOff(); // 게임 폴더를 끊으면 내 위치도 끔
       await command("unlink");
       try {
-        await folderStore("readwrite", (s) => s.delete("game"));
+        await folderStore("readwrite", (s) => {
+          s.delete("gameId");
+          return s.delete("game");
+        });
       } catch (error) {
         console.error(error);
         try {
@@ -131,6 +254,8 @@
         }
       }
       folder = null;
+      shotsFolder = null;
+      setShots("off"); // 스크린샷 저장본을 못 지웠어도 연결 번호가 없어져 다시 켜지지 않음
       setLink({ state: typeof window.showDirectoryPicker === "function" ? "off" : "unsupported", error: "" });
     },
     lobby: () => command("lobby"),
@@ -139,6 +264,7 @@
   // 지난번에 고른 폴더: 허락이 남아 있으면 화면을 그리기 전에 연결, 아니면 [다시 연결]
   async function restoreFolder() {
     if (link.state === "unsupported") return;
+    await restoreShots();
     try {
       if (localStorage.getItem(FORGOTTEN_KEY)) return;
       const handle = await folderStore("readonly", (s) => s.get("game"));
@@ -202,6 +328,13 @@
       setLink({ done: data.done, total: data.total });
     } else if (data.type === "changed") {
       window.dispatchEvent(new CustomEvent("rb-log-changed"));
+    } else if (data.type === "tick") {
+      window.dispatchEvent(new CustomEvent("rb-tick"));
+    } else if (data.type === "shot") {
+      if (!(sameShot(data.at) && link.lastShot.result !== "read")) noteShot(data.at, data.result); // 화면이 먼저 적었으면 그대로
+    } else if (data.type === "shotsLost") {
+      const denied = data.reason === "NotAllowedError";
+      setShots(denied ? "permission" : "off", denied ? "" : "no_shots");
     } else if (data.type === "lost") {
       setLink({ state: folder ? "permission" : "off", error: data.reason === "NotAllowedError" ? "" : "failed" });
     } else if (data.type === "done") {

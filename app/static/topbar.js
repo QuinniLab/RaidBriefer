@@ -360,6 +360,7 @@ if (IS_WEB && window.rbLink) {
       menu.style.top = `${box.bottom + 4}px`;
     }
     menu.hidden = !open;
+    if (open) window.rbLink.shotsLook();  // 상태 줄: 폴더를 지금 한 번 살펴봄
     document.getElementById("raid-state").setAttribute("aria-expanded", String(open));
   };
   const toggleMenu = () => showMenu(wasLinked && document.getElementById("link-menu").hidden);
@@ -407,8 +408,48 @@ if (IS_WEB && window.rbLink) {
       swapWords(linked ? window.I18N.web.original : window.I18N.web.replace);
       window.dispatchEvent(new CustomEvent("settings-changed"));  // 퀘스트·지도를 다시 불러옴
     }
+    drawShots(link);
     drawLobbyButton();
     drawDetails();
+  };
+
+  // 내 위치: 메뉴 안의 버튼 + html data-shots (지도 안내가 봄, map.js)
+  const SHOT_ERRORS = { no_shots: "errorNone", denied: "errorDenied", failed: "errorFailed", forget: "errorForget" };
+  let lookedShots = false;
+  const drawShots = (link) => {
+    if (link.shots !== "on") lookedShots = false;
+    else if (!lookedShots) {
+      lookedShots = true;
+      window.rbLink.shotsLook();
+    }
+    document.querySelectorAll("#link-menu [data-shots]").forEach((node) => {
+      node.hidden = !node.dataset.shots.split(" ").includes(link.shots);
+    });
+    const error = document.getElementById("link-shots-error");
+    error.hidden = !link.shotsError;
+    if (link.shotsError) error.textContent = t(`web.shots.${SHOT_ERRORS[link.shotsError] || "errorFailed"}`);
+    document.getElementById("link-shots-status").textContent = shotsStatus(link);
+    if (link.shots === "off") delete document.documentElement.dataset.shots;
+    else document.documentElement.dataset.shots = link.shots;
+  };
+
+  // 내 위치 상태 줄: 켜졌는지, 어느 폴더의 좌표 사진 몇 장인지, 마지막 사진이 어떻게 됐는지
+  const shotsStatus = (link) => {
+    if (link.shots !== "on") return t(`web.shots.status_${link.shots}`);
+    const info = link.shotsInfo;
+    if (!info) return t("web.shots.status_checking");
+    const head = t("web.shots.status_on", { folder: info.folder, count: info.count });
+    if (!info.count) return `${head}\n${t("web.shots.lastNone")}`;
+    const last = link.lastShot;
+    // 레이드 중에 본 것이 폴더의 가장 새 사진보다 옛것이면, 새 사진은 읽은 적이 없는 것
+    const read = last && last.at > info.at - 1000;
+    const at = new Date(read ? last.at : info.at);
+    const day = at.toDateString() === new Date().toDateString() ? "" : `${at.getMonth() + 1}/${at.getDate()} `;
+    const time = day + at.toTimeString().slice(0, 8);
+    const line = `${head}\n${t("web.shots.last", { time, result: t(`web.shots.result_${read ? last.result : "unread"}`) })}`;
+    // 마지막 사진을 못 그렸어도 그리기 자체는 됐는지 알 수 있게
+    if (!last?.drawnAt || (read && last.drawnAt === last.at)) return line;
+    return `${line}\n${t("web.shots.lastDrawn", { time: new Date(last.drawnAt).toTimeString().slice(0, 8) })}`;
   };
 
   // 켤 때 이미 연결돼 있으면 다른 화면 코드가 그리기 전에 표시
@@ -421,11 +462,12 @@ if (IS_WEB && window.rbLink) {
   // 작업자 타이머가 알려 주면 바로 확인 (가려진 탭은 화면 타이머가 늦어짐)
   window.addEventListener("rb-log-changed", () => Promise.resolve(statePollPromise).then(pollState));
   drawLinkButtons = drawLobbyButton;  // 상단바를 그릴 때마다 (로비에서 모드만 알게 되는 때도)
+  window.addEventListener("rb-tick", drawTopbar);  // 남은 시간 경고가 가려진 탭에서도 제때
   document.addEventListener("click", async (event) => {
     const button = event.target.closest("[data-link]");
     if (!button) return;
     const action = button.dataset.link;
-    if (action !== "copy") showMenu(false);
+    if (action !== "copy" && !action.startsWith("shots")) showMenu(false); // 내 위치는 결과를 메뉴에서 봄
     if (action === "copy") {
       try {
         await navigator.clipboard.writeText(button.previousElementSibling.textContent);

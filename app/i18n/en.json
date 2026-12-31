@@ -46,6 +46,35 @@
       }
     },
     "reading": "Reading game logs…",
+    "shots": {
+      "title": "My position",
+      "help": "Pick your screenshot folder to see your position on the map when you take a screenshot in raid. Only file names are read.",
+      "on": "Press the screenshot key in raid to see it on the map.",
+      "pick": "Show my position",
+      "reconnect": "Reconnect position",
+      "off": "Turn position off",
+      "reconnectHint": "To see your position, click the game status in the top bar and reconnect",
+      "errorNone": "No Screenshots folder found. Take one screenshot in the game, then pick that folder.",
+      "errorDenied": "Folder reading was not allowed. Click again and allow it.",
+      "errorFailed": "Could not read the screenshot folder. Pick it again.",
+      "errorForget": "Could not delete the saved folder. Click [Turn position off] again. To block it right away, remove this site's file permission from the icon at the left of the address bar.",
+      "status_off": "Status: off",
+      "status_permission": "Status: reconnect needed",
+      "status_checking": "Status: on · checking",
+      "status_on": "Status: on · {folder} folder · position photos: {count}",
+      "lastNone": "No photo with a position yet",
+      "last": "Last position photo {time} · {result}",
+      "result_drawn": "shown on map",
+      "result_read": "read, not on the map yet",
+      "result_before": "taken before the raid, not shown",
+      "result_late": "read after 30s, not shown",
+      "result_unread": "never read during a raid",
+      "result_hidden": "shown while the window was covered (gone after 30s)",
+      "result_ended": "raid ended before it was shown",
+      "result_map": "not drawn, another map is open",
+      "result_outside": "not drawn, outside this map",
+      "lastDrawn": "Last photo shown on map {time}"
+    },
     "link": {
       "offTitle": "Connect the game folder for auto switching",
       "offBody": "Pick the install folder once: quests update and the screen follows the map you enter. Read-only, and your logs never leave this PC.",
@@ -69,7 +98,7 @@
       "errorNoLogs": "No Logs in that folder. Pick the game install folder (Escape from Tarkov).",
       "errorDenied": "Reading the folder was not allowed. Press again and allow it. The browser blocks system folders.",
       "errorFailed": "Couldn't read the logs. Reload the page and try again.",
-      "errorForget": "Couldn't remove the saved folder. Clear this site's data in your browser, or press [Disconnect] again."
+      "errorForget": "Couldn't remove the saved folder. Press [Disconnect] again. To block it right away, remove this site's file permission from the icon at the left of the address bar."
     }
   },
   "common": {

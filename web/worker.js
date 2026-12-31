@@ -298,6 +298,47 @@ const inTurn = (work) => {
   return result;
 };
 
+// ---------- 내 위치: 레이드 중에만 스크린샷 폴더의 새 파일 이름을 확인 ----------
+let shots = null;
+
+function stopShots() {
+  shots?.remove();
+  shots = null;
+  bridge.shots(false);
+}
+
+// 시각 읽기가 늦어도 로그 판단·경고·끄기가 기다리지 않게 기다리지 않고 따로 돌림 (폴더마다 한 번에 하나)
+function checkShots() {
+  const mine = shots;
+  if (!mine || mine.busy || !bridge.in_raid()) return;
+  mine.busy = true;
+  mine.sync().then(() => {
+    const at = mine.newest();
+    if (mine !== shots || !at || at === mine.told) return;
+    const result = bridge.shot_result(at / 1000);
+    if (!result) return; // 그사이 레이드가 끝남
+    mine.told = at;
+    postMessage({ type: "shot", at, result });
+  }).catch((error) => {
+    console.error(error);
+    if (mine !== shots) return; // 그사이 껐거나 다른 폴더를 고름
+    // 권한이 없어졌거나 폴더가 사라짐 → 내 위치만 끄고 로그 감시는 계속
+    if (error.name === "NotAllowedError" || error.name === "NotFoundError") {
+      stopShots();
+      postMessage({ type: "shotsLost", reason: error.name });
+    }
+  }).finally(() => { mine.busy = false; });
+}
+
+async function useShots(picked) {
+  const folder = await findShots(picked);
+  if (!folder) return "no_shots";
+  shots?.remove();
+  shots = makeShots(py.FS, folder, (names) => JSON.parse(bridge.shot_names(JSON.stringify(names))));
+  bridge.shots(true);
+  return "ok";
+}
+
 async function step(command) {
   const state = await withFiles(() => bridge.watch_step(command));
   if (state !== watchState) {
@@ -313,7 +354,10 @@ function scheduleWatch() {
     if (!mirror) return;
     try {
       if (await mirror.sync()) await withFiles(() => bridge.reread());
+      checkShots();
       await step("");
+      // 남은 시간은 화면 타이머 대신 이것으로도 다시 그림 (가려진 탭은 화면 타이머가 60초까지 늘어짐)
+      if (bridge.in_raid()) postMessage({ type: "tick" });
     } catch (error) {
       console.error(error);
       // 권한이 없어졌거나 폴더가 사라짐 → 멈추고 화면에 알림
@@ -366,7 +410,16 @@ async function folderCommand(message) {
       return error.name === "NotAllowedError" ? "denied" : "failed";
     }
   }
-  if (message.type === "unlink") await unlink(true);
+  if (message.type === "shots") {
+    try {
+      return await useShots(message.handle);
+    } catch (error) {
+      console.error(error);
+      return error.name === "NotAllowedError" ? "denied" : "failed";
+    }
+  }
+  if (message.type === "shotsOff") stopShots();
+  else if (message.type === "unlink") await unlink(true);
   else if (mirror) await step("lobby");
   return "ok";
 }
@@ -385,7 +438,19 @@ onmessage = async ({ data: message }) => {
     }
     return;
   }
-  if (message.type === "link" || message.type === "unlink" || message.type === "lobby") {
+  if (message.type === "shotsLook") {
+    // 시각 읽기가 늦어도 다른 일이 기다리지 않게 차례 줄(inTurn) 밖에서
+    let result = null;
+    try {
+      await ready;
+      result = shots ? await shots.look() : null;
+    } catch (error) {
+      console.error(error);
+    }
+    postMessage({ type: "done", id: message.id, result });
+    return;
+  }
+  if (["link", "unlink", "lobby", "shots", "shotsOff"].includes(message.type)) {
     let result = "failed";
     try {
       await ready;

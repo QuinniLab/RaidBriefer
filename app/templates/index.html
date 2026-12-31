@@ -122,6 +122,19 @@
         <button type="button" data-link="lobby" title="{{ t('web.link.lobbyHint') }}">{{ t('web.link.lobby') }}</button>
         <button type="button" data-link="disconnect">{{ t('web.link.disconnect') }}</button>
         <p>{{ t('web.link.lobbyHint') }}</p>
+        <!-- 내 위치 (스크린샷 폴더는 따로 고름) -->
+        <b>{{ t('web.shots.title') }}</b>
+        <p class="link-menu-status" id="link-shots-status"></p>
+        <p data-shots="on">{{ t('web.shots.on') }}</p>
+        <p data-shots="off">{{ t('web.shots.help') }}</p>
+        <button type="button" data-link="shotsPick" data-shots="off">{{ t('web.shots.pick') }}</button>
+        <button type="button" data-link="shotsReconnect" data-shots="permission">{{ t('web.shots.reconnect') }}</button>
+        <button type="button" data-link="shotsOff" data-shots="on permission">{{ t('web.shots.off') }}</button>
+        <p class="link-menu-error" id="link-shots-error" role="status" hidden></p>
+        <p class="web-link-path" data-shots="off">
+          <code>%USERPROFILE%\Documents\Escape from Tarkov\Screenshots</code>
+          <button type="button" data-link="copy">{{ t('web.link.copy') }}</button>
+        </p>
       </div>
       {%- endif %}
     </header>

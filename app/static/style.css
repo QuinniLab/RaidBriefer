@@ -2929,7 +2929,7 @@ button.mode-chip:not(.current):hover { color: var(--text); }
 .web-link-path code { user-select: all; overflow-wrap: anywhere; color: var(--text); }
 .web-link-path a { font-size: 13px; color: var(--text-dim); }
 .web-link .web-link-error { color: var(--accent); font-weight: 700; }
-html[data-web] .map-hint { display: none; }  /* 내 위치(스크린샷)는 아직 윈도 앱만 */
+html[data-web]:not([data-shots]) .map-hint { display: none; }  /* 내 위치를 켜지 않았으면 */
 .web-link button:not(.primary) { border: 1px solid var(--accent); background: transparent; color: var(--accent); }
 /* 연결한 뒤: 게임 상태 알약이 누르는 버튼 (오른쪽 작은 세모) */
 html[data-web][data-linked] #raid-state { position: relative; cursor: pointer; }
@@ -2948,6 +2948,11 @@ html[data-web][data-linked] #raid-state::after {
   border: 1px solid var(--accent); border-radius: var(--radius); background: transparent; color: var(--accent);
 }
 .link-menu p { margin: 0; font-size: 12px; color: var(--text-dim); }
+.link-menu [hidden] { display: none !important; }
+.link-menu .link-menu-status { white-space: pre-line; overflow-wrap: anywhere; color: var(--text); }
+.link-menu b:not(:first-child) { margin-top: 4px; padding-top: 8px; border-top: 1px solid var(--border); }
+.link-menu .link-menu-error { color: var(--accent); font-weight: 700; }
+.link-menu .web-link-path button { height: auto; }
 .to-lobby {
   display: inline-flex; align-items: center; justify-content: center; flex: none; padding: 2px 10px;
   border: 1px solid var(--accent); border-radius: var(--radius); background: transparent; color: var(--accent);

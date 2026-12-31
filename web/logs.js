@@ -29,6 +29,107 @@ async function eachLimited(items, limit, work) {
   }));
 }
 
+// ---------- 스크린샷 폴더: 파일 이름·수정 시각만 비춘다 (그림 내용은 읽지 않음) ----------
+const SHOT_ROOT = "/rbgame/Shots";
+const SHOT_KEEP_MS = 120000; // 이보다 오래된 것은 가상 폴더에 두지 않음 (위치로 보여 주는 것은 30초, shot_watch.py)
+
+// 고른 폴더 → Screenshots 손잡이. 그 폴더 자체이거나 바로 위(문서의 'Escape from Tarkov'). 없으면 null
+async function findShots(picked) {
+  try {
+    return await picked.getDirectoryHandle("Screenshots");
+  } catch (error) {
+    if (error.name !== "NotFoundError" && error.name !== "TypeMismatchError") throw error;
+  }
+  return picked.name.toLowerCase() === "screenshots" ? picked : null;
+}
+
+// wanted(이름 목록) = 좌표가 든 이름만 (파이썬 shot_watch.parse_name). 스크린샷이 수천 장이어도
+// 시각은 처음 본 이름과 지금 옮겨 둔(최근) 것만 물어본다
+function makeShots(FS, folder, wanted) {
+  const seen = new Set();
+  const placed = new Map(); // 파일 이름 → 수정 시각
+  let closed = false; // 껐거나 폴더를 바꿈 → 늦게 끝난 읽기는 아무것도 남기지 않음
+
+  FS.mkdirTree(SHOT_ROOT);
+  for (const name of FS.readdir(SHOT_ROOT)) {
+    if (name !== "." && name !== "..") FS.unlink(`${SHOT_ROOT}/${name}`);
+  }
+
+  function drop(name) {
+    FS.unlink(`${SHOT_ROOT}/${name}`);
+    placed.delete(name);
+  }
+
+  async function sync() {
+    const present = new Set();
+    const look = []; // 시각을 볼 것
+    for await (const [name, handle] of folder.entries()) {
+      if (handle.kind !== "file") continue;
+      present.add(name);
+      // 옮겨 둔 것은 매번: 지웠다가 같은 이름으로 다시 생기면 시각이 바뀜
+      if (!seen.has(name) || placed.has(name)) look.push([name, handle]);
+    }
+    if (closed) return;
+    const unknown = look.map(([name]) => name).filter((name) => !placed.has(name));
+    const good = new Set([...placed.keys(), ...(unknown.length ? wanted(unknown) : [])]);
+    await eachLimited(look, 16, async ([name, handle]) => {
+      if (closed) return;
+      if (good.has(name)) {
+        let file;
+        try {
+          file = await handle.getFile(); // 수정 시각을 알려고. 내용은 읽지 않음
+        } catch (error) {
+          if (error.name === "NotAllowedError") throw error;
+          return; // 쓰는 중이거나 그사이 지워짐 → 다음 회차에 다시
+        }
+        if (closed) return;
+        if (file.lastModified < Date.now() - SHOT_KEEP_MS) {
+          if (placed.has(name)) drop(name);
+        } else if (placed.get(name) !== file.lastModified) {
+          const path = `${SHOT_ROOT}/${name}`;
+          FS.writeFile(path, new Uint8Array(0));
+          FS.utime(path, file.lastModified, file.lastModified);
+          placed.set(name, file.lastModified);
+        }
+      }
+      seen.add(name);
+    });
+    if (closed) return;
+    for (const name of [...seen]) {
+      if (!present.has(name)) seen.delete(name); // 다시 생기면 새 파일로
+    }
+    for (const [name, mtime] of [...placed]) {
+      if (!present.has(name) || mtime < Date.now() - SHOT_KEEP_MS) drop(name);
+    }
+  }
+
+  // 메뉴의 상태 줄: 좌표 사진이 몇 장이고 가장 새 것이 언제 것인지 (sync 의 기억은 안 건드림)
+  async function look() {
+    const files = new Map();
+    for await (const [name, handle] of folder.entries()) {
+      if (handle.kind === "file") files.set(name, handle);
+    }
+    const names = files.size ? wanted([...files.keys()]) : [];
+    // 이름 앞이 '날짜[시-분]' → 가장 늦은 분에 찍힌 것만 시각을 물어봄
+    const minute = names.reduce((max, name) => (name.slice(0, 17) > max ? name.slice(0, 17) : max), "");
+    let at = 0;
+    for (const name of names.filter((name) => name.startsWith(minute))) {
+      at = Math.max(at, (await files.get(name).getFile()).lastModified);
+    }
+    return { folder: folder.name, count: names.length, at };
+  }
+
+  return {
+    sync,
+    look,
+    newest: () => Math.max(0, ...placed.values()), // 방금 sync 로 옮겨 둔 것 가운데 가장 새 시각
+    remove() {
+      closed = true;
+      [...placed.keys()].forEach(drop);
+    },
+  };
+}
+
 function makeMirror(FS, logs) {
   const folders = new Map(); // 폴더 이름 → {handle, files: 파일 이름 → {size, mtime, lazy, ops}}
   const stats = { diskReads: 0 }; // 파이썬이 옛 파일을 실제로 읽은 횟수 (시험에서 확인)
