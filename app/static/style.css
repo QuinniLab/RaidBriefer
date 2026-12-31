@@ -319,16 +319,6 @@ main { flex: 1; padding: 16px 20px; }
 /* ---------- 홈 탭 ---------- */
 .home-title { margin: 4px 0 10px; font-size: 15px; font-weight: 600; color: var(--text-dim); }
 .home-title small { font-size: 12px; font-weight: 400; color: var(--text-faint); }
-.home-collect {
-  margin-bottom: 18px;
-  padding: 4px 16px 14px;
-  border-radius: var(--radius);
-  border: 1px solid var(--border);
-  background: var(--surface);
-}
-.collect-item { cursor: pointer; font: inherit; font-size: 13px; color: var(--text); }
-.collect-item:hover { border-color: var(--ok); }
-
 /* 야간에만 되는 맵 태그 */
 .tag.night { color: #c9c4ef; background: #26243a; }
 .tag .moon { color: #e8d98a; }
@@ -948,37 +938,114 @@ body.map-mode .scroll-buttons { display: none; }
 .drawer-quest.flash { animation: drawer-flash 1.4s ease; }
 @keyframes drawer-flash { 0%, 40% { background: var(--accent-bg); } 100% { background: transparent; } }
 
-/* 도구 줄 아래 필요템: 왼쪽 제목을 고정하고 모든 아이콘을 여러 줄로 표시한다. */
-.loot-strip {
-  flex: none; min-width: 0; display: flex; align-items: flex-start; gap: 8px;
-  padding: 5px 8px 8px; margin-bottom: 6px;
-  border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface);
+/* 홈과 지도에서 함께 쓰는 찾는 것 */
+.item-panel {
+  flex: none; min-width: 0; display: flex; gap: 10px; align-items: flex-start;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+  padding: 8px 10px; margin-bottom: 8px;
 }
-.loot-items { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; gap: 7px 4px; align-items: center; }
-.loot-strip > .loot-label { flex: none; line-height: 32px; }
-.loot-items > .loot-icon { flex: none; }
-.loot-items .loot-text { min-width: 0; max-width: 100%; padding: 0 2px; }
-.loot-strip[hidden] { display: none; }
-/* 접으면 첫 줄만 (아이콘 32px), 버튼은 오른쪽 끝 */
-.loot-strip.collapsed .loot-items { max-height: 32px; overflow: hidden; }
-.loot-toggle {
-  flex: none; height: 32px; padding: 0 10px; border: 1px solid var(--border-strong); border-radius: 5px;
-  background: transparent; color: var(--text-dim); font: inherit; font-size: 12px; white-space: nowrap; cursor: pointer;
+.item-panel[hidden], .item-rest[hidden], .item-rest:empty { display: none; }
+.item-label {
+  flex: none; width: 52px; height: 64px; display: flex; flex-direction: column; align-items: center;
+  justify-content: center; color: var(--text-faint); font-size: 12px; text-align: center; line-height: 1.2;
+  border-right: 1px solid var(--border); padding-right: 8px;
 }
-.loot-toggle:hover { color: var(--text); background: var(--surface-2); }
-.loot-toggle[hidden] { display: none; }
-.loot-label { font-size: 12px; font-weight: 700; color: var(--accent); margin-right: 2px; white-space: nowrap; }
-.loot-icon {
-  position: relative; display: inline-grid; place-items: center;
-  min-width: 34px; height: 34px; padding: 1px; border-radius: 6px;
-  border: 1px solid var(--border); background: #1a1c1e;
+html[lang="en"] .item-label { width: 66px; }
+.item-label b { font-size: 20px; color: var(--accent); }
+.item-body { flex: 1; min-width: 0; }
+.item-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.item-rest { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border); }
+/* 많이 고정하거나 전체를 펼쳐도 지도를 가리지 않게 한다. */
+#loot-bar .item-body { max-height: 32vh; overflow: auto; }
+.item-empty { min-height: 64px; display: flex; align-items: center; color: var(--text-faint); }
+.item-card {
+  display: flex; align-items: center; gap: 10px; min-width: 0; width: calc(50% - 3px);
+  background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 4px 12px 4px 4px;
 }
-.loot-icon img { width: 30px; height: 30px; object-fit: contain; }
-.loot-text { padding: 0 6px; font-size: 11px; color: var(--text-dim); max-width: 7em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.loot-count {
-  position: absolute; right: -3px; bottom: -4px; padding: 0 3px; border-radius: 4px;
-  font-size: 10px; font-weight: 700; line-height: 14px; background: var(--bg); color: var(--text); border: 1px solid var(--border);
+.item-card > div { min-width: 0; }
+.item-card b, .item-card small { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.item-card b { font-size: 14px; line-height: 1.4; }
+.item-card small { color: var(--text-faint); font-size: 12px; }
+.slot {
+  position: relative; width: 64px; height: 64px; padding: 0; flex: none;
+  border: 1px solid var(--border); border-radius: 4px; color: var(--text);
+  background: color-mix(in srgb, var(--bg), var(--surface)) repeating-linear-gradient(45deg, #ffffff05 0 2px, transparent 2px 6px);
 }
+.slot img { position: absolute; left: 4px; top: 12px; width: 54px; height: 48px; object-fit: contain; }
+.slot-name {
+  position: absolute; left: 0; right: 0; top: 0; padding: 1px 3px; font-size: 10px; line-height: 12px;
+  text-align: right; white-space: nowrap; overflow: hidden; color: var(--text-dim); background: #000a;
+}
+.slot-key .slot-name { background: #e8c46a; color: #19170f; font-weight: 700; text-align: center; }
+.slot-count {
+  position: absolute; right: 2px; bottom: 1px; font-size: 13px; line-height: 1.4; font-weight: 700;
+  text-shadow: 0 0 3px #000, 0 0 3px #000, 0 0 3px #000;
+}
+.slot-fir {
+  position: absolute; left: 3px; bottom: 3px; width: 8px; height: 8px; border-radius: 50%;
+  background: var(--accent); box-shadow: 0 0 0 1px #000;
+}
+.slot:hover, #item-picker .slot[aria-pressed="true"] { border-color: var(--accent); }
+#item-picker .slot[aria-pressed="true"] { box-shadow: 0 0 0 1px var(--accent); }
+.slot-remove {
+  position: absolute; left: -1px; top: -1px; width: 20px; height: 20px; display: none;
+  align-items: center; justify-content: center; background: var(--accent); color: var(--bg);
+  border-radius: 4px 0 4px 0; font-size: 12px; font-weight: 700; z-index: 2;
+}
+.slot:hover .slot-remove, .slot:focus-visible .slot-remove { display: flex; }
+.item-action, .picker-head button {
+  font: inherit; font-size: 14px; color: var(--text); background: var(--surface-2);
+  border: 1px solid var(--border-strong); border-radius: 6px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 32px; padding: 0 12px;
+}
+.item-action { flex: none; align-self: center; min-width: 84px; padding: 0 6px; }
+.item-action:hover, .picker-head button:hover { border-color: var(--accent); }
+.pin-error { color: var(--bad); padding: 6px 12px; }
+#item-picker {
+  padding: 0; width: calc(100vw - 40px); height: calc(100vh - 72px); max-width: none; max-height: none;
+  color: var(--text); background: var(--bg); border: 1px solid var(--border-strong); border-radius: 12px; overflow: hidden;
+}
+#item-picker[open] { display: flex; flex-direction: column; }
+#item-picker::backdrop { background: #000b; }
+.picker-head { display: flex; align-items: center; gap: 8px; padding: 12px 14px; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+#picker-title { font-size: 17px; }
+#picker-search {
+  font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--border-strong);
+  border-radius: 6px; padding: 4px 10px; width: 200px; height: 32px;
+}
+.picker-filters { margin-left: auto; display: flex; gap: 6px; }
+.picker-filters [aria-pressed="true"] { color: var(--accent); background: var(--accent-bg); border-color: var(--accent); }
+#picker-close { width: 34px; padding: 0; }
+#picker-list { overflow: auto; padding: 0 14px 20px; }
+#picker-list h3 { font-size: 12px; color: var(--text-faint); margin: 12px 0 6px; font-weight: 700; }
+@media (max-width: 620px) {
+  .item-card { width: 100%; }
+  .item-panel { gap: 6px; padding: 6px; }
+  .picker-head button { padding: 0 6px; font-size: 12px; }
+  #picker-search { flex: 1; min-width: 95px; }
+  .picker-filters { margin-left: 0; }
+}
+
+/* 일반 말풍선과 지도 말풍선. 지도에 늘 붙어 있는 지명은 제외한다. */
+.app-tip, .leaflet-tooltip:not(.feature-label) {
+  background: var(--surface-2); color: var(--text); border: 1px solid var(--accent);
+  border-radius: 8px; padding: 10px 12px; box-shadow: 0 8px 24px #000a;
+  font-size: 13px; line-height: 1.4; overflow-wrap: anywhere;
+}
+.leaflet-tooltip-top:not(.feature-label)::before { border-top-color: var(--accent); }
+.leaflet-tooltip-bottom:not(.feature-label)::before { border-bottom-color: var(--accent); }
+.leaflet-tooltip-right:not(.feature-label)::before { border-right-color: var(--accent); }
+.leaflet-tooltip-left:not(.feature-label)::before { border-left-color: var(--accent); }
+.app-tip {
+  position: fixed; z-index: 100000; width: 240px; max-width: calc(100vw - 16px);
+  max-height: calc(100vh - 16px); overflow: hidden; pointer-events: none; white-space: pre-wrap; text-align: left;
+}
+.leaflet-tooltip:not(.feature-label) > b:first-child { font-size: 14px; }
+.app-tip b { display: block; font-size: 14px; }
+.app-tip b:not(:only-child) { margin-bottom: 6px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+.app-tip div { display: flex; gap: 8px; }
+.app-tip .tip-label { color: var(--text-faint); flex: none; width: 44px; }
+html[lang="en"] .app-tip .tip-label { width: 70px; }
 
 .loot-pin span {
   display: block; width: 10px; height: 10px; transform: rotate(45deg);
@@ -1202,25 +1269,6 @@ body.map-mode .scroll-buttons { display: none; }
 /* 홈·지도에서 찾아온 은신처 시설 카드: 잠깐 반짝임 */
 .ho-card.flash { animation: drawer-flash 1.4s ease; }
 
-/* 홈 '뭘 모아 올까?': 아이콘 + 개수 (이름은 마우스를 올리면) */
-.collect-icons { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
-.collect-icon {
-  position: relative; display: inline-grid; place-items: center; min-width: 44px; height: 44px; padding: 0;
-  border-radius: 6px; border: 1px solid var(--border); background: #1a1c1e;
-}
-.collect-icon img { width: 38px; height: 38px; object-fit: contain; }
-.collect-icon:hover { border-color: var(--text-dim); }
-.collect-text { padding: 0 6px; font-size: 11px; color: var(--text-dim); max-width: 8em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.collect-count {
-  position: absolute; right: -3px; bottom: -5px; padding: 0 3px; border-radius: 4px;
-  font-size: 10px; font-weight: 700; line-height: 14px; background: var(--bg); color: var(--text); border: 1px solid var(--border);
-}
-/* 은신처 재료: 왼쪽 위 작은 '은' 표시 */
-.collect-ho {
-  position: absolute; left: -3px; top: -5px; padding: 0 3px; border-radius: 4px; font-style: normal;
-  font-size: 9px; font-weight: 700; line-height: 13px; background: var(--info-bg); color: var(--info); border: 1px solid #2c4258;
-}
-
 /* 게임 에디션 고르기 (처음 설정 3단계·설정 창) */
 .edition-pick { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
 .edition-pick button {
@@ -1258,7 +1306,7 @@ body.map-mode .scroll-buttons { display: none; }
 /* 선택 목표·원문도 읽어야 하는 정보라 너무 흐리지 않게 */
 .objectives .optional { color: var(--text-dim); }
 /* 숫자는 폭이 같은 숫자로 (개수·번호가 흔들리지 않게) */
-.subtab b, .home-map-count, .collect-count, .loot-count, .ho-count, .goal-num, .quest-pin span {
+.subtab b, .home-map-count, .ho-count, .goal-num, .quest-pin span {
   font-variant-numeric: lining-nums tabular-nums;
 }
 /* 탭: 안 고른 탭도 읽히게, 고른 탭은 밝게 */
@@ -1352,15 +1400,14 @@ body.map-mode .scroll-buttons { display: none; }
 .kind-give.done b, .kind-give.done .fir { opacity: 0.5; }
 
 /* 아이템 칸 배지(개수·'은'·인레이드)를 칸 안쪽으로 → 테두리 주변이 정돈됨 */
-:is(.collect-count, .loot-count, .ho-count) {
+.ho-count {
   right: 2px; bottom: 2px; padding: 0 3px; border-radius: 4px;
   font-size: 11px; font-weight: 700; line-height: 14px;
   background: rgb(18 21 23 / 85%); border: none; color: var(--text);
 }
-:is(.collect-ho, .ho-fir) { left: 2px; top: 2px; border: none; border-radius: 4px; }
-.collect-ho { background: rgb(32 46 59 / 90%); color: var(--info); }
+.ho-fir { left: 2px; top: 2px; border: none; border-radius: 4px; }
 .ho-fir { background: rgb(34 48 38 / 90%); color: var(--ok); font-size: 9px; }
-:is(.collect-icon, .ho-item, .ho-total, .loot-icon) { background: var(--surface-2); border-color: var(--border); border-radius: var(--radius-sm); }
+:is(.ho-item, .ho-total) { background: var(--surface-2); border-color: var(--border); border-radius: var(--radius-sm); }
 
 /* 모은 재료: 그림만 흐리게 (개수·✓는 그대로 보이게) */
 .ho-item.got { opacity: 1; border-color: var(--ok); }
@@ -1466,7 +1513,7 @@ body.map-mode .scroll-buttons { display: none; }
 
   /* 작은 버튼: 겉모양은 그대로, 눌리는 범위만 주변으로 넓힘 */
   .quest .hide-btn::after, .settings-button::after, .settings-close::after,
-  .collect-icon::after, .loot-icon::after, .ho-item::after { content: ""; position: absolute; inset: -6px; }
+  .ho-item::after { content: ""; position: absolute; inset: -6px; }
   .ho-fix button, .settings-button, .settings-close { position: relative; }
   .ho-fix button { width: 40px; height: 40px; }
   .drawer-quest-name { min-height: 36px; }
@@ -1580,8 +1627,7 @@ body { font-variant-numeric: tabular-nums; }
   align-self: center;
   border-top: 1px solid var(--border);
 }
-.home-collect { padding: var(--space-2) var(--space-3); margin-bottom: var(--space-3); }
-.home-collect .collect-icons:last-child { margin-bottom: 0; }
+
 .home-map, .home-story-row { padding: var(--space-2) var(--space-3); }
 .home-map.active, .chapter[open] > summary {
   box-shadow: inset 3px 0 var(--accent);
@@ -1596,10 +1642,9 @@ body { font-variant-numeric: tabular-nums; }
 .objectives, .chapter-name, .chapter-next, .ho-title, .drawer-list {
   overflow-wrap: anywhere;
 }
-.prep-item b, .fir, .collect-count, .loot-count, .ho-count, .ho-fir,
-.collect-ho, .layer-toggle .layer-state { font-size: 12px; }
-.collect-count, .loot-count, .ho-count { background: var(--bg); }
-.collect-ho { background: var(--info-bg); }
+.prep-item b, .fir, .ho-count, .ho-fir,
+.layer-toggle .layer-state { font-size: 12px; }
+.ho-count { background: var(--bg); }
 .ho-fir { background: var(--ok-bg); }
 .kind-give.done b, .kind-give.done .fir,
 .finished-group .story-section, .ho-card.done { opacity: 1; }
@@ -1928,7 +1973,7 @@ html[lang="en"] .topbar .state-pill { --state-pill-w: 184px; }  /* 영어: Game 
 
 /* Brightness popup and word-safe wrapping across existing screens. */
 button, .chip, .tag, .state-pill, .tab, .subtab, .ho-stat, .fir, .ho-fir,
-.collect-count, .loot-count, .ho-count, .goal-num, .layer-state, .setup-trader-count,
+.ho-count, .goal-num, .layer-state, .setup-trader-count,
 .raid-time, .clock, .chapter-count, .ho-conds .time, .prep-item b { white-space: nowrap; }
 /* Empty-state text spans the grid instead of being squeezed into one map card. */
 .home-maps > .empty { grid-column: 1 / -1; }
@@ -2131,31 +2176,6 @@ button.home-map, button.home-story-row, button.choice-option, button.prep-item, 
 .map-bar > select { font-size: 14px; padding-right: 26px; }
 .map-bar > a.btr-tracker-link .icon { color: var(--info); }
 .map-bar > a.btr-tracker-link:hover, .map-bar > a.btr-tracker-link:focus-visible { border-color: var(--info); }
-.loot-strip .loot-label { font-size: 13px; font-weight: 600; color: var(--text-dim); margin-right: 2px; }
-.loot-strip .loot-icon { box-sizing: border-box; width: 32px; min-width: 32px; height: 32px; border-radius: 5px; border-color: var(--border-strong); }
-.loot-strip .loot-icon img { width: 28px; height: 28px; }
-/* 필요템 D안 (2026-12-04 사용자): 칸 40px, 개수는 그림을 덮지 않게 칸 밖 오른쪽 위 배지.
-   배지가 위·오른쪽으로 삐져나오므로 줄 위쪽·오른쪽에 자리를 두고, 접었을 때도 첫 줄 배지가 잘리지 않게 함 */
-.loot-strip .loot-items { gap: 12px 10px; padding: 8px 8px 0 0; }
-.loot-strip .loot-icon { width: 40px; min-width: 40px; height: 40px; }
-.loot-strip .loot-icon img { width: 36px; height: 36px; }
-.loot-strip .loot-icon:has(.loot-text) { width: auto; }
-.loot-strip .loot-count, .home-collect .collect-count {
-  top: -8px; right: -8px; bottom: auto; z-index: 1;
-  padding: 0 4px; border-radius: 8px; line-height: 15px;
-  background: var(--surface-2); border: 1px solid var(--border-strong); color: var(--text);
-}
-.loot-strip > .loot-label { line-height: 40px; margin-top: 8px; }
-.loot-strip > .loot-toggle { height: 40px; margin-top: 8px; }
-.loot-strip.collapsed .loot-items { max-height: 48px; } /* 위 배지 자리 8px + 칸 40px (border-box 라 패딩 포함) */
-/* 홈 '뭘 모아 올까?'도 지도 필요템과 같은 모양 (2026-12-04 사용자): 칸 40px, 개수는 칸 밖 오른쪽 위.
-   은신처 '은' 표시는 칸 안 왼쪽 아래에 작게 (밖에 두면 옆 칸 개수 배지와 붙어 어지러움, 2026-12-04 사용자: 아래로) */
-.home-collect .collect-icons { gap: 12px 10px; padding: 8px 8px 0 0; }
-.home-collect .collect-icon { width: 40px; min-width: 40px; height: 40px; }
-.home-collect .collect-icon:has(.collect-text) { width: auto; }
-.home-collect .collect-icon img { width: 36px; height: 36px; }
-.home-collect .collect-ho { left: 1px; top: auto; bottom: 1px; padding: 0 3px; border-radius: 4px; font-size: 10px; line-height: 13px; border: none; }
-
 /* 맵 전용 색: 색상환을 고르게 나눠 맵끼리 바로 구분되게 (2026-11-21 사용자: 흐리면 구분 안 됨). 모든 태그·필터에서 공유 */
 :root {
   --map-customs: #e3b261;

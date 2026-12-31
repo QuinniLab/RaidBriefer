@@ -126,6 +126,9 @@ def build() -> dict:
             t["fir"] = t["fir"] or item["fir"]
             t["from"].append(entry["name"])
 
+    for total in totals.values():
+        total["slot"] = tarkov_api.item_slot([total["id"]], total["name"], total["fir"], items)
+
     # 보기 좋은 순서: 지금 지을 수 있는 것 → 조건이 남은 것 → 다 지은 것, 그 안에서는 이름순
     def order(e):
         if not e["next"]:

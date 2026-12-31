@@ -13,6 +13,7 @@
 - cache/_meta.json         : 파일별 ETag(버전 표시)와 마지막 확인 시각
 """
 
+import hashlib
 import json
 import math
 import os
@@ -263,8 +264,7 @@ def _compact_cache(name: str, data):
                 for map_id, info in data["maps"].items()
             }}
     elif name in {"items_ko", "items_en"}:
-        # Translator("items")와 영어 이름 조회는 Name만 사용한다 (ShortName은 사용 안 함).
-        return {key: value for key, value in data.items() if key.endswith(" Name")}
+        return {key: value for key, value in data.items() if key.endswith((" Name", " ShortName"))}
     return data
 
 
@@ -517,7 +517,9 @@ class PartialDataError(ValueError):
 def _entry_count(name: str, data) -> int:
     """비교할 항목 수. 저장 모양(_compact_cache 뒤)으로 센다.
     tasks·maps: 퀘스트·맵 개수 / traders·hideout: 상인·시설 개수 / 번역(_ko·_en): 번역 키 개수
-    (items_ko·items_en 은 저장하는 ' Name' 키만)"""
+    (아이템은 짧은 이름이 추가돼도 기존 이름 수를 기준으로 비교)"""
+    if name in {"items_ko", "items_en"}:
+        return sum(key.endswith(" Name") for key in data)
     data = _compact_cache(name, data)
     entries = data.get(name) if name in ("tasks", "maps") else data
     return len(entries) if isinstance(entries, dict) else 0
@@ -677,6 +679,11 @@ def _update_all(force: bool, dev: str | None = None) -> str:
         for name in DATA_FILES:
             # 존재 여부만으로 판단하지 않는다. 손상 본문에는 옛 ETag를 보내지 않는다.
             etag = meta["files"].get(name, {}).get("etag") if _usable(name, dev) else None
+            # 짧은 이름을 버리던 옛 저장본도 오프라인에서는 그대로 사용한다.
+            # 다음 갱신 때만 조건 없이 받아 원격 파일이 그대로여도 짧은 이름을 채운다.
+            if etag and name in {"items_ko", "items_en"}:
+                if not any(k.endswith(" ShortName") for k in _read_saved(name, dev)):
+                    etag = None
             results[name] = _fetch_if_changed(name, etag, dev)
             if results[name][0] is not None:
                 # 일부만 온 데이터는 아무 파일도 쓰기 전에 실패 처리 → 옛 저장본·옛 ETag·확인 시각 유지 (DATA-01)
@@ -790,6 +797,23 @@ class Translator:
 
     def __call__(self, key: str) -> str:
         return self.main.get(key) or self.en.get(key) or key
+
+
+def item_slot(ids, text: str, fir: bool, items: Translator | None) -> dict:
+    """찾는 것 한 칸. 언어와 묶음 순서가 달라져도 같은 저장 키를 쓴다."""
+    ids = list(dict.fromkeys(ids or []))
+    # 묶음이 커도 체크 저장 길이 제한 안에 맞춘다. 번호가 없는 직접 작성 항목은 번역 전 원문 기준.
+    identity = ",".join(sorted(ids)) if ids else "text:" + text
+    key = ("fir:" if fir else "any:") + hashlib.sha256(identity.encode("utf-8")).hexdigest()
+    first = ids[0] if ids else None
+    name_key = f"{first} Name"
+    name = (items.main.get(name_key) or items.en.get(name_key)) if first and items else None
+    short = items.main.get(f"{first} ShortName") if first and items else None
+    english = items.en.get(name_key) if first and items else None
+    # i18n-ok: 영문 이름이 없을 때는 아이템 원문의 열쇠·키카드 낱말도 확인한다.
+    is_key = re.search(r"\b(?:keys?|keycards?|열쇠|키\s*카드)\b", english or name or text, re.I)  # i18n-ok
+    return {"key": key, "name": name, "short": short, "more": max(0, len(ids) - 1),
+            "is_key": bool(is_key)}
 
 
 def get_tasks(dev: str | None = None) -> tuple[dict, Translator]:

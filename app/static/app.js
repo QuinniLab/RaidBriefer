@@ -15,6 +15,7 @@ const FILTER_ALL = "*";  // 맵 거르기에서 '전체'를 뜻하는 값 (화�
 const state = {
   data: null,           // 서버에서 받은 퀘스트 정보
   handed: {},           // 제출 체크: { "퀘스트id|아이템": true }
+  looking_for: {},     // 찾는 것: 모드별로 직접 고정한 아이템
   goals: {},            // 해낸 목표 체크: { "퀘스트id|목표id": true } (건네주기 목표는 제출 체크를 따라감)
   hidden: {},           // 안 할 퀘스트: { "퀘스트id": true }
   list: "in_progress",  // 진행 중 / 완료 / 실패 / 숨김
@@ -841,6 +842,10 @@ function renderQuestList(list, items) {
 let questLoadRevision = 0;
 let progressMark;
 let checksLoaded = false;
+// 아직 빈 칸처럼 보이는 고정을 누르면 읽기 직후 해제될 수 있어, 저장 대기열에 넣기 전에 막는다.
+document.addEventListener("click", (event) => {
+  if (!checksLoaded && event.target.closest?.("button[data-pin]")) event.stopPropagation();
+}, true);
 let checkQueue = Promise.resolve();
 function queueChecks(task) {
   const result = checkQueue.then(task);
@@ -910,14 +915,17 @@ async function load() {
   const revision = ++questLoadRevision;
   const notice = document.getElementById("notice");
   try {
-    const res = await fetch("/api/quests");
+    // 퀘스트가 늦거나 실패해도 스토리·은신처의 고정은 따로 표시한다. 실패한 읽기도 매번 재시도한다.
+    const [, res] = await Promise.all([
+      checksLoaded ? null : loadHanded(),
+      fetch("/api/quests"),
+    ]);
     const body = await res.json();
     if (revision !== questLoadRevision) return;
     if (!res.ok) throw new Error(body.error || t("common.unknownError"));
     if (!Object.keys(QUEST_CHANGE_LABEL).every((key) => Array.isArray(body[key]))) {
       throw new Error(t("common.unknownError"));
     }
-    if (!checksLoaded) await loadHanded();
     const mark = body.prestige_since || "none";
     if (progressMark !== undefined && mark !== progressMark) await reloadProgress();
     if (revision !== questLoadRevision) return;
@@ -960,12 +968,17 @@ function showCheckError(key) {
 // 불러오기와 저장도 같은 대기열을 사용한다.
 function loadHanded() {
   return queueChecks(async () => {
-    const [handed, hidden, goals] = await Promise.all(["handed", "hidden", "goals"].map((kind) => fetch("/api/check/" + kind)));
-    if (!handed.ok || !hidden.ok || !goals.ok) throw new Error(t("quest.saveCheckFailed"));
+    const [handed, hidden, goals, pins] = await Promise.all([
+      fetch("/api/check/handed"), fetch("/api/check/hidden"), fetch("/api/check/goals"),
+      fetch("/api/check/looking_for", { headers: { "X-RB-Mode": PAGE_MODE } }),
+    ]);
+    if (!handed.ok || !hidden.ok || !goals.ok || !pins.ok) throw new Error(t("quest.saveCheckFailed"));
     state.handed = await handed.json();
     state.hidden = await hidden.json();
     state.goals = await goals.json();
+    state.looking_for = await pins.json();
     checksLoaded = true;
+    notifyChanged("looking-for-changed");
   });
 }
 
@@ -1087,7 +1100,7 @@ document.getElementById("to-bottom").addEventListener("click", () => {
   window.scrollTo({ top: document.documentElement.scrollHeight, behavior: reducedMotion() ? "instant" : "smooth" });
 });
 
-loadHanded().then(load).catch(() => { showCheckError("quest.saveCheckFailed"); load(); });
+load();
 
 // 퀘스트 받기·완료는 로그가 늘어나는 즉시 반영 (상단바가 2초마다 확인 → quest-log-changed)
 // 레이드 중(로딩 포함)에는 다시 계산하지 않고, 로비로 돌아오면 그때 한 번

@@ -57,9 +57,9 @@ def _item_id_finder():
     return find
 
 
-def _add_item_ids(node, find) -> None:
+def _add_item_ids(node, find, items) -> None:
     """챕터 안의 모든 '제출' 준비물에 아이템 id 를 붙임 (찾으면).
-    퀘스트 아이템(진행 중 그 자리에서 줍는 물건)이면 quest_item 표시 → '먹을 것'·'뭘 모아 올까?'에서 뺌.
+    퀘스트 아이템(진행 중 그 자리에서 줍는 물건)이면 quest_item 표시 → '필요템'·'찾는 것'에서 뺌.
     tarkov.dev 퀘스트 아이템 목록에 없는 고유 물건(보예보다의 녹음기 등)은 JSON 에 quest_item 을 직접 적음"""
     if isinstance(node, dict):
         if node.get("kind") == "제출" and node.get("text") and "ids" not in node:
@@ -70,11 +70,13 @@ def _add_item_ids(node, find) -> None:
                     node["quest_item"] = True
         if node.get("quest_item"):
             node["fir"] = False  # 인레이드 표시는 필드에서 주운 물건에만. 퀘스트 아이템은 NPC 와 주고받는 임무 아이템
+        if node.get("kind") == "제출" and node.get("text") and not node.get("quest_item"):
+            node["slot"] = tarkov_api.item_slot(node.get("ids"), node["text"], node.get("fir", False), items)
         for value in node.values():
-            _add_item_ids(value, find)
+            _add_item_ids(value, find, items)
     elif isinstance(node, list):
         for value in node:
-            _add_item_ids(value, find)
+            _add_item_ids(value, find, items)
 
 
 # 영어 화면: 한국어 글자 칸(title 등) 옆에 같은 이름 + "_en" 칸이 있으면 그것으로 바꿈. 단계는 en(위키 원문)
@@ -96,7 +98,9 @@ def build() -> dict:
     names = _map_names()
     try:
         find = _item_id_finder()
+        items = tarkov_api.Translator("items", lang=lang)
     except Exception:
+        items = None
         find = lambda text: []  # 아이템 정보가 없어도 스토리는 그대로
     from app import story_places
     overrides = story_places.step_maps()  # 편집자가 고친 단계별 맵 (여러 맵 체크)
@@ -120,7 +124,7 @@ def build() -> dict:
                 if step.get("id") in overrides:
                     step["map"] = overrides[step["id"]]
                 with_names(step)
-        _add_item_ids(chapter, find)  # 아이콘은 원래(한국어) 글자로 찾은 뒤
+        _add_item_ids(chapter, find, items)  # 아이콘은 원래(한국어) 글자로 찾은 뒤
         if lang != "ko":
             _use_english(chapter)  # 그다음 글자만 영어로
         chapters.append(chapter)

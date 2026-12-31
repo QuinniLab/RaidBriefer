@@ -220,8 +220,7 @@
           <p id="log-banner-text"></p>
         </div>
       </div>
-      <h2 class="home-title">{{ t('home.collectTitle') }} <small>{{ t('home.collectHint') }}</small></h2>
-      <div class="home-collect" id="home-collect"></div>
+      <div class="item-panel" id="home-collect"></div>
       <h2 class="home-title">{{ t('home.whereTitle') }}</h2>
       <div class="home-maps" id="home-maps"><p class="empty">{{ t('common.loading') }}</p></div>
       <div class="home-detail" id="home-detail"></div>
@@ -280,7 +279,7 @@
         <button type="button" class="drawer-toggle" id="drawer-toggle" aria-expanded="true" title="{{ t('map.drawerHint') }}">{{ t('map.drawer') }} <b id="drawer-count">0</b> <span class="drawer-arrow" data-icon="chevron-right" data-size="15"></span></button>
       </div>
       <!-- 필요템은 도구 줄 아래에서 모두 표시하고, 넘치면 다음 줄로 이어진다. -->
-      <div class="loot-strip" id="loot-bar" hidden></div>
+      <div class="item-panel" id="loot-bar" hidden></div>
       <!-- '이번 판' 퀘스트 고르기: 고른 것만 보는 중임을 알리고 전체 보기로 바꾸는 띠 (map.js renderPickStrip) -->
       <div class="pick-strip" id="pick-strip" hidden></div>
       <div class="map-layout">
@@ -471,7 +470,22 @@
     </div>
   </section>
 
-  <!-- 설정 창 (⚙ 버튼) -->
+  <!-- 찾는 것 고르기 -->
+  <dialog id="item-picker" aria-labelledby="picker-title">
+    <div class="picker-head">
+      <b id="picker-title">{{ t('home.pickTitle') }}</b>
+      <input type="search" id="picker-search" autofocus placeholder="{{ t('home.pickSearch') }}" aria-label="{{ t('home.pickSearch') }}">
+      <div class="picker-filters">
+        <button type="button" data-kind="all">{{ t('quest.filterAll') }}</button>
+        <button type="button" data-kind="fir">{{ t('home.pickFir') }}</button>
+        <button type="button" data-kind="any">{{ t('home.groupAny') }}</button>
+      </div>
+      <button type="button" id="picker-close" aria-label="{{ t('settings.close') }}">✕</button>
+    </div>
+    <div class="pin-error" role="alert" hidden></div>
+    <div id="picker-list"></div>
+  </dialog>
+
   <dialog class="settings whats-new" id="whats-new" aria-labelledby="whats-new-title">
     <form method="dialog" class="settings-head">
       <h2 id="whats-new-title"></h2>
@@ -487,6 +501,7 @@
     </div>
   </dialog>
 
+  <!-- 설정 창 (⚙ 버튼) -->
   <dialog class="settings" id="settings">
     <form method="dialog" class="settings-head">
       <h2>{{ t('settings.title') }}</h2>
@@ -631,6 +646,7 @@
   <script src="{{ url_for('static', filename='icons.js') }}"></script>
   <script src="{{ url_for('static', filename='app.js') }}"></script>
   <script src="{{ url_for('static', filename='story.js') }}"></script>
+  <script src="{{ url_for('static', filename='tooltip.js') }}"></script>
   <script src="{{ url_for('static', filename='home.js') }}"></script>
   <script src="{{ url_for('static', filename='topbar.js') }}"></script>
   <script src="{{ url_for('static', filename='brightness.js') }}"></script>
