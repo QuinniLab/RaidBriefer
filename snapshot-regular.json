@@ -7299,7 +7299,7 @@
     "Povodyr's Path (pmc)": "d6a3ce225d",
     "transit: Transit to Woods": "d2ce8e1c2c"
    },
-   "raid": 40,
+   "raid": 45,
    "spawns": {
     "BotZoneDepotAmbushCrate": {
      "followerPovadyr": 5
