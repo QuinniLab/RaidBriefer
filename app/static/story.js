@@ -593,13 +593,13 @@ function setStoryView(view) {
   try { localStorage.setItem("raidbriefer.story.view", storyFlow.view); } catch (_) { /* 저장 실패는 진행에 영향 없음 */ }
 }
 
-// 챕터 진행 ↔ 엔딩 분기 이동도 뒤로 가기 기록에 남김 (2026-11-21 사용자: 마우스 뒤로 버튼이 엉뚱한 곳으로 감)
+// 챕터 진행 ↔ 엔딩 분기 이동도 큰 탭과 같은 방식으로 기록
 function goStoryView(view) {
   if (storyFlow.view === view) return;
-  rememberScroll();
+  if (!IS_WEB) rememberScroll();
   setStoryView(view);
   window.scrollTo(0, 0);
-  history.pushState({ tab: "story", storyView: storyFlow.view, scroll: 0 }, "");
+  recordScreen({ tab: "story", storyView: storyFlow.view, scroll: 0 });
 }
 
 document.querySelectorAll("[data-story-view]").forEach((btn, index, buttons) => {

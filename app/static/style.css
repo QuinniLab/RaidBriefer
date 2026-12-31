@@ -2913,6 +2913,22 @@ button.goal-check:hover { border-color: var(--ok); }
 body:has(#tab-home:not([hidden])) .quinni-footer { display: block; }
 
 /* ---------- 웹 버전에서만 (html[data-web], app/server.py) ---------- */
+html[data-web], html[data-web] .web-link-path code {
+  -webkit-user-select: none;
+  user-select: none;
+}
+/* 알림의 [복사] 버튼이 쓰는 임시 글자 칸은 코드로 선택할 수 있어야 한다. */
+html[data-web] textarea[readonly] { -webkit-user-select: text; user-select: text; }
+/* 상단바와 별개로 탭 줄 오른쪽을 쓴다. 처음 설정에서는 탭 줄이 숨겨진다. */
+.web-nav { display: flex; }
+.web-nav .tabs { flex: 1; min-width: 0; }
+.web-back {
+  display: inline-flex; align-items: center; padding: 6px 16px; white-space: nowrap;
+  color: var(--accent); font-size: 14px; font-weight: 600; text-decoration: none;
+}
+.web-nav .web-back { border-left: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.setup .web-back { padding-left: 0; margin-bottom: 12px; }
+.web-back:hover, .web-back:focus-visible { text-decoration: underline; }
 html[data-web] .app-only { display: none !important; }
 html[data-web]:not([data-linked]) .log-only { display: none !important; }  /* 게임 폴더를 연결해야 보이는 것 */
 /* 게임 모드 표시가 누르는 버튼 */

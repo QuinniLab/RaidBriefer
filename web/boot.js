@@ -6,13 +6,20 @@
   const texts = BOOT.texts[(navigator.language || "").toLowerCase().startsWith("ko") ? "ko" : "en"];
   const byId = (id) => document.getElementById(id);
   document.documentElement.lang = texts.lang;
+  byId("boot-back").textContent = texts.backToSite;
   byId("boot-title").textContent = texts.loading;
   byId("boot-note").textContent = texts.firstNote;
   byId("boot-retry").textContent = texts.retry;
   byId("boot-retry").addEventListener("click", () => location.reload());
 
-  const base = location.pathname.replace(/[^/]*$/, ""); // 어느 하위 경로에 놓아도 그 자리 기준
-  const worker = new Worker(`worker.js?v=${BOOT.build}`);
+  let watchdog = null;
+  let worker;
+  try {
+    worker = new Worker(`./worker.js?v=${BOOT.build}`);
+  } catch (error) {
+    failed();
+    return;
+  }
   const waiting = new Map();
   let nextId = 0;
 
@@ -281,7 +288,6 @@
   // 작업자 안의 받기(importScripts·Pyodide)는 제한 시간을 걸 수 없어 여기서 지켜본다.
   // 첫 단계 약 6MB 를 0.3Mbps 로 받아도 되는 값
   const STEP_LIMIT_MS = 180000;
-  let watchdog = null;
   function watch() {
     clearTimeout(watchdog);
     watchdog = setTimeout(() => {
@@ -355,5 +361,5 @@
     }
   };
   watch(); // 작업자 파일 자체가 안 오는 경우까지
-  worker.postMessage({ type: "boot", base, wheels: BOOT.wheels });
+  worker.postMessage({ type: "boot", wheels: BOOT.wheels });
 })();

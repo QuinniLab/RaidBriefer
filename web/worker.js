@@ -9,12 +9,13 @@ const LOCK_NAME = "raidbriefer.web.files";
 const ROOT = "/rb";
 const FOLDERS = ["user_data", "cache"]; // 새로고침 뒤에도 남길 폴더 (user_data 먼저 저장)
 const WATCH_MS = 1000; // 윈도 앱의 로그 확인 간격과 같음. 가려진 탭에서도 작업자 타이머는 늦어지지 않음
-importScripts(`logs.js${self.location.search}`);
+const version = self.location.search; // boot.js 가 작업자 주소에 붙인 묶음 번호
+importScripts(`./logs.js${version}`);
 
 let py = null;
 let bridge = null;
-let base = "/";
 let db = null;
+let locks = null;
 let loaded = true; // 저장소를 읽었는지. 못 읽었으면 절대 쓰지 않음 (빈 기록으로 덮지 않게)
 const known = new Map(); // 경로 → {stamp, data, mtime}: 저장소와 같다고 아는 상태
 const unsaved = new Set(); // 저장에 실패해 되돌린 파일. 그 파일이 다시 저장될 때까지 SAVE-02
@@ -96,7 +97,7 @@ function snapshot(folder, out = new Map()) {
 const differs = (a, b) => !a || !b || a.mtime !== b.mtime || indexedDB.cmp(a.data, b.data) !== 0;
 
 // 탭 사이 잠금(Web Locks)이 없으면 서로 덮어쓸 수 있어 저장하지 않는다
-const canWrite = () => Boolean(db) && loaded && Boolean(navigator.locks);
+const canWrite = () => Boolean(db) && loaded && Boolean(locks);
 
 // 가상 파일 → 저장소. 바뀐 것만. 기록(user_data)과 받은 데이터(cache)는 따로 저장해서
 // 저장 공간이 모자라 데이터를 못 남겨도 기록은 남게
@@ -194,7 +195,19 @@ function withFiles(work, onLost) {
       }
       return lost ? onLost() : result;
     };
-    return navigator.locks ? navigator.locks.request(LOCK_NAME, locked) : locked();
+    if (!locks) return locked();
+    // 저장 차단으로 잠금 요청 자체가 거부되면 읽기 전용으로 계속한다. 이미 실행한 일은 반복하지 않는다.
+    let started = false;
+    try {
+      return await locks.request(LOCK_NAME, () => {
+        started = true;
+        return locked();
+      });
+    } catch (error) {
+      if (started || error.name !== "SecurityError") throw error;
+      locks = null;
+      return locked();
+    }
   };
   const result = chain.then(run);
   chain = result.catch(() => {});
@@ -252,14 +265,15 @@ async function boot(wheels) {
   importScripts(PYODIDE + "pyodide.js");
   py = await loadPyodide({ indexURL: PYODIDE });
   postMessage({ type: "progress", step: 2 });
-  await py.loadPackage([...PACKAGES, ...wheels.map((name) => new URL(`wheels/${name}`, self.location).href)],
+  await py.loadPackage([...PACKAGES, ...wheels.map((path) => new URL(path, self.location).href)],
     { messageCallback: () => {} });
   postMessage({ type: "progress", step: 3 });
   py.FS.mkdirTree(ROOT);
-  py.unpackArchive(await bytes("app.zip"), "zip", { extractDir: ROOT });
+  py.unpackArchive(await bytes(`./app.zip${version}`), "zip", { extractDir: ROOT });
   try {
     db = await openDb();
     await pull();
+    locks = navigator.locks;
   } catch (error) {
     console.error(error);
     loaded = false;
@@ -276,7 +290,7 @@ async function boot(wheels) {
 function call({ method, url, body, mode }) {
   const work = () => {
     // Pyodide 0.28 은 null 을 None 이 아닌 값으로 바꾸므로 본문이 없으면 undefined
-    const result = bridge.request(method, url, body ?? undefined, base, mode ?? "");
+    const result = bridge.request(method, url, body ?? undefined, mode ?? "");
     const [status, type, data] = result.toJs();
     result.destroy();
     return { status, contentType: type, body: data };
@@ -427,7 +441,6 @@ async function folderCommand(message) {
 let ready = null;
 onmessage = async ({ data: message }) => {
   if (message.type === "boot") {
-    base = message.base;
     ready = boot(message.wheels);
     try {
       await ready;

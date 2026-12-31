@@ -25,12 +25,31 @@ const state = {
 // 직전 목록과 미확인 변경을 분리: 재시작·재렌더 후에도 배지와 1회 강조를 유지.
 // 모드(PvE·PvP·시즌)마다 따로 저장: 한 칸을 같이 쓰면 모드를 바꿀 때마다 다른 캐릭터 목록과 비교해
 // 퀘스트·은신처 '새 알림'이 매번 쏟아졌음. 화면은 모드가 바뀌면 새로고침되므로 처음 받은 모드(data-mode)가 이 화면의 모드
+const IS_WEB = document.documentElement.hasAttribute("data-web");
+if (IS_WEB) {
+  // 브라우저 기본 끌어다 놓기와 복사 단축키를 막고 화면 조작과 [복사] 버튼은 유지한다.
+  for (const type of ["dragstart", "drop"]) {
+    document.addEventListener(type, (event) => event.preventDefault(), true);
+  }
+  document.addEventListener("selectstart", (event) => {
+    if (!event.target.matches?.("textarea[readonly]")) event.preventDefault();
+  }, true);
+  document.addEventListener("keydown", (event) => {
+    if ((event.ctrlKey || event.metaKey) && ["c", "v", "x"].includes(event.key.toLowerCase())) {
+      event.preventDefault();
+    }
+  }, true);
+}
 const PAGE_MODE = document.documentElement.dataset.mode || "pve";
-const modeKey = (base) => `${base}-${PAGE_MODE}`;
+// 같은 도메인의 다른 앱과 겹칠 수 있는 윈도 저장 이름은 웹에서만 구분한다.
+const storageKey = (key) => IS_WEB ? `raidbriefer.web.${key}` : key;
+const modeKey = (base) => storageKey(`${base}-${PAGE_MODE}`);
 // 서버가 다른 모드 목록을 준 순간(모드가 막 바뀌어 새로고침 직전)에는 기준과 비교하지 않음
 const otherModeData = (data) => !!data.view_mode && data.view_mode !== PAGE_MODE;
 try {  // 모드 구분 없던 옛 칸 (v2.0.0): 어느 모드 것인지 알 수 없어 버림 → 각 모드는 처음 볼 때 알림 없이 기준만 잡음
-  ["rb-quest-seen", "rb-quest-changes", "rb-hideout-seen", "rb-hideout-changes"].forEach((key) => localStorage.removeItem(key));
+  if (!IS_WEB) {
+    ["rb-quest-seen", "rb-quest-changes", "rb-hideout-seen", "rb-hideout-changes"].forEach((key) => localStorage.removeItem(key));
+  }
 } catch (err) { /* 저장소가 막혀도 계속 */ }
 const QUEST_SEEN_KEY = modeKey("rb-quest-seen");
 const QUEST_CHANGES_KEY = modeKey("rb-quest-changes");
@@ -231,8 +250,12 @@ function showTab(name) {
 }
 
 // ---------- 뒤로 가기 (마우스 뒤로 버튼 / 브라우저 뒤로) ----------
-// 화면을 옮길 때마다 브라우저 기록에 { 탭, 스크롤 위치 } 를 남겨 두고,
-// 뒤로 가기를 누르면 그때의 탭과 스크롤 위치로 돌아간다.
+// 윈도는 이전 탭과 스크롤 위치로 돌아간다. 웹은 뒤로 한 번에 이전 사이트로 돌아간다.
+function recordScreen(screen) {
+  if (IS_WEB) history.replaceState(screen, "");
+  else history.pushState(screen, "");
+}
+
 function currentTab() {
   const on = document.querySelector(".tab.active");
   return on ? on.dataset.tab : "home";
@@ -244,12 +267,12 @@ function rememberScroll() {
   history.replaceState({ ...(history.state || {}), tab: currentTab(), scroll: window.scrollY, ...extra }, "");
 }
 
-// 다른 화면으로 이동 (기록을 하나 남김)
+// 다른 화면으로 이동
 function goTab(name) {
-  rememberScroll();
+  if (!IS_WEB) rememberScroll();
   showTab(name);
   window.scrollTo(0, 0);
-  history.pushState({ tab: name, scroll: 0 }, "");
+  recordScreen({ tab: name, scroll: 0 });
 }
 
 window.addEventListener("popstate", (e) => {
@@ -358,7 +381,8 @@ function el(tag, className, text) {
 // 퀴니 그림 (app/static/quinni/, QuinniLab 캐릭터라 MIT 아님 → NOTICE.md). 꾸밈 그림이라 화면 읽기 프로그램은 건너뜀
 function quinniImg(pose, className) {
   const img = el("img", "quinni-img" + (className ? " " + className : ""));
-  img.src = `static/quinni/quinni-${pose}.png`; // 웹 하위 경로에서도 되게 상대 주소
+  const path = `static/quinni/quinni-${pose}.png`;
+  img.src = IS_WEB ? `./${path}?v=${window.RB_BOOT.build}` : path;
   img.alt = "";
   img.draggable = false;
   return img;
@@ -602,7 +626,7 @@ function questSourceTag(source) {
 
 // 위키는 이름 링크 대신 같은 책 아이콘과 접근성 설명을 쓴다.
 function wikiLink(url, label) {
-  if (!url) return null;
+  if (!/^https?:\/\//i.test(url)) return null;
   const link = el("a", "wiki-link");
   link.href = url;
   link.target = "_blank";
