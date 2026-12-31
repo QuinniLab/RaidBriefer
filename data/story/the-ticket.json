@@ -558,8 +558,8 @@
       "title": "펜스의 과제 (구원자)",
       "title_en": "Fence's tasks (Savior)",
       "map": null,
-      "tip": "증거를 다 넘기면 12~24시간 뒤 펜스가 연락. PvE에서는 협동 탈출 대신 '한 레이드에서 스캐브를 죽이지 않고 PMC 5명'(인터체인지, 해안선 각각). 과제를 끝내면 펜스가 Mr. Kerman 해시 코드가 담긴 플래시 드라이브를 우편으로 보냄. 태양광 발전기 1레벨은 건설 72시간(tarkov.dev 은신처 정보)이니 미리 시작. ⚠ BTR 운전수 퀘스트에서 Choose Your Friends Wisely를 끝내면 'BTR 평판 0.4' 목표가 실패하고 구원자 길이 끝나서 생존자 엔딩으로 바뀜 (The Price of Independence 쪽을 해야 함).",
-      "tip_en": "Fence contacts you 12–24 hours after you hand over all the evidence. In PvE, instead of co-op extracts, kill 5 PMCs in one raid without killing any Scavs, once on Interchange and once on Shoreline. After completing the tasks, Fence mails a flash drive containing Mr. Kerman's hash code. Solar Power level 1 takes 72 hours to build according to tarkov.dev hideout data, so start early. ⚠ Completing the BTR Driver quest Choose Your Friends Wisely fails the 'BTR reputation 0.4' objective, ends the Savior route, and switches to Survivor. You need to take The Price of Independence route.",
+      "tip": "증거를 다 넘기면 12~24시간 뒤 펜스가 연락. 인터체인지와 해안선 각각 한 레이드에서 PMC 5명 사살. 과제를 끝내면 펜스가 Mr. Kerman 해시 코드가 담긴 플래시 드라이브를 우편으로 보냄. 태양광 발전기 1레벨은 건설 72시간(tarkov.dev 은신처 정보)이니 미리 시작. ⚠ BTR 운전수 퀘스트에서 Choose Your Friends Wisely를 끝내면 'BTR 평판 0.4' 목표가 실패하고 구원자 길이 끝나서 생존자 엔딩으로 바뀜 (The Price of Independence 쪽을 해야 함).",
+      "tip_en": "Fence contacts you 12–24 hours after you hand over all the evidence. Kill 5 PMCs in one raid on Interchange and 5 in one raid on Shoreline. After completing the tasks, Fence mails a flash drive containing Mr. Kerman's hash code. Solar Power level 1 takes 72 hours to build according to tarkov.dev hideout data, so start early. ⚠ Completing the BTR Driver quest Choose Your Friends Wisely fails the 'BTR reputation 0.4' objective, ends the Savior route, and switches to Survivor. You need to take The Price of Independence route.",
       "steps": [
         {
           "id": "the-ticket-g-01",
@@ -599,35 +599,35 @@
         {
           "id": "the-ticket-g-06",
           "ko": "펜스의 과제 끝내기",
-          "en": "Complete Fence's assignments",
+          "en": "Complete Fence's assignment",
           "optional": false,
           "map": null
         },
         {
           "id": "the-ticket-g-07",
-          "ko": "펜스 평판 4.0 이상 유지하기",
-          "en": "Keep the standing with Fence above 4.0",
+          "ko": "펜스 평판 4.0 초과 유지하기",
+          "en": "Keep the reputation with Fence above 4.0",
           "optional": false,
           "map": null
         },
         {
           "id": "the-ticket-g-08",
-          "ko": "삼림 우정의 다리 협동 탈출 (PvE: 인터체인지에서 스캐브 안 죽이고 PMC 5명)",
-          "en": "Extract through the Friendship Bridge (Co-Op) on Woods",
+          "ko": "인터체인지에서 한 레이드에 PMC 5명 사살하기",
+          "en": "Eliminate 5 PMC operatives in one raid on Interchange",
           "optional": false,
           "map": "interchange"
         },
         {
           "id": "the-ticket-g-09",
-          "ko": "리저브 스캐브 랜드 협동 탈출 (PvE: 해안선에서 스캐브 안 죽이고 PMC 5명)",
-          "en": "Extract through the Scav Lands (Co-Op) on Reserve",
+          "ko": "해안선에서 한 레이드에 PMC 5명 사살하기",
+          "en": "Eliminate 5 PMC operatives in one raid on Shoreline",
           "optional": false,
           "map": "shoreline"
         },
         {
           "id": "the-ticket-g-10",
           "ko": "BTR 운전수 평판 0.4 달성하기",
-          "en": "Reach 0.4 standing with BTR Driver",
+          "en": "Reach 0.4 reputation with BTR Driver",
           "optional": false,
           "map": null,
           "when": {
@@ -1514,13 +1514,13 @@
       "route_en": "Accept the offer → agree to collect evidence → hand over 8 pieces of major evidence → Fence’s tasks → Terminal",
       "limits": [
         "⛔ Choose Your Friends Wisely 완료 시 불가 (BTR 운전수 평판 0.4 목표 실패)",
-        "펜스 평판 4.0 이상 계속 유지",
+        "펜스 평판 4.0 초과 계속 유지",
         "증거 확인 뒤에는 부가 증거 전달 불가",
         "터미널에 Alpha-1 컨테이너(증거) 필요"
       ],
       "limits_en": [
         "⛔ Unavailable after completing Choose Your Friends Wisely (the 0.4 BTR Driver reputation objective fails)",
-        "Keep Fence reputation at 4.0 or higher",
+        "Keep Fence reputation above 4.0",
         "Additional evidence cannot be handed over after evidence confirmation",
         "Bring the Alpha-1 container (evidence) to Terminal"
       ],
