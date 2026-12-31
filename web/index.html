@@ -2,14 +2,22 @@
 <html>
 <head>
   <meta charset="utf-8">
+  <!-- 화면을 다시 쓴 뒤에도 적용됨. 작업자 자체는 같은 출처에서만 시작하고, 그 안의 통신은 이 정책 밖이다. -->
+  <meta http-equiv="Content-Security-Policy" content="
+    default-src 'none'; base-uri 'self'; object-src 'none'; form-action 'none';
+    script-src 'self' 'sha256-{{BOOT_HASH}}'; worker-src 'self'; connect-src 'none';
+    style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/;
+    font-src https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/;
+    img-src 'self' data: https://assets.tarkov.dev https://maps.tarkov.dev https://static.wikia.nocookie.net/escapefromtarkov_gamepedia/;">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>RaidBriefer</title>
-  <link rel="icon" type="image/svg+xml" href="static/icons/favicon.svg">
+  <link rel="icon" type="image/svg+xml" href="./static/icons/favicon.svg?v={{BUILD}}">
   <style>
     /* 앱 화면(static/style.css)의 색을 그대로 */
     body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
            background: #121517; color: #edf0eb; font-family: system-ui, sans-serif; text-align: center; }
     main { padding: 24px; }
+    #boot-back { display: inline-block; padding: 8px; margin-bottom: 12px; color: #c8b27a; }
     h1 { margin: 0 0 8px; color: #c8b27a; font-size: 26px; }
     p { margin: 0 0 16px; color: #b7bdbb; }
     progress { width: 240px; accent-color: #c8b27a; }
@@ -26,12 +34,13 @@
 </head>
 <body>
   <main>
+    <a id="boot-back" href="https://quinnilab.dev/tarkov/raidbriefer">{{BACK_TO_SITE}}</a>
     <h1>RaidBriefer</h1>
     <p id="boot-title"></p>
     <progress id="boot-bar" max="5" value="0"></progress>
     <p id="boot-note"></p>
     <button type="button" id="boot-retry" hidden></button>
   </main>
-  <script src="boot.js?v={{BUILD}}"></script>
+  <script src="./boot.js?v={{BUILD}}"></script>
 </body>
 </html>

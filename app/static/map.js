@@ -16,7 +16,7 @@ const mapUI = {
   awayOpen: new Set(), // '다른 목표 N개'를 펼쳐 둔 퀘스트 id (그 맵을 보는 동안만, 저장 안 함)
   awayOpenMap: null,   // 위 기록이 어느 맵 것인지
 };
-const MAP_KEY_STORAGE = "tarkovhelper.map";
+const MAP_KEY_STORAGE = storageKey("tarkovhelper.map");
 const TRANSITION_MS = 1600;   // 전환 안내를 최소한 보여주는 시간
 // 레이드가 끝나고 이만큼 새 맵도 트랜짓 표시(s.transit)도 없으면 로비로. 트랜짓은 서버가 로그의 'PVE transit hop'
 // 줄(끝난 뒤 11~17초)로 알려 주므로 그때부터는 시간과 상관없이 새 맵을 기다림. 이 시간은 그 줄까지 늦을 때만 쓰는 여유
@@ -806,6 +806,92 @@ function tdCRS(view, displayRotation = 0) {
   return crs;
 }
 
+// 외부 지도에서 실제 그림에 필요한 요소와 속성만 남긴다. 링크·애니메이션·다른 이름 공간은 받지 않는다.
+const MAP_SVG_TAGS = new Set((
+  "svg g defs style symbol use path rect circle ellipse line polyline polygon text tspan title desc " +
+  "linearGradient radialGradient stop pattern clipPath mask marker filter feGaussianBlur feDropShadow"
+).split(" "));
+const MAP_SVG_ATTRS = new Set((
+  "id class viewBox preserveAspectRatio data-name data-keep-with-group d points transform " +
+  "x y dx dy x1 y1 x2 y2 cx cy r rx ry fx fy width height offset gradientUnits gradientTransform " +
+  "spreadMethod patternUnits patternContentUnits patternTransform clipPathUnits maskUnits maskContentUnits " +
+  "markerUnits markerWidth markerHeight refX refY orient stdDeviation in result"
+).split(" "));
+const MAP_SVG_PAINT = new Set((
+  "fill fill-rule fill-opacity stroke stroke-width stroke-opacity stroke-dasharray stroke-dashoffset " +
+  "stroke-miterlimit stroke-linecap stroke-linejoin color opacity filter clip-path clip-rule mask " +
+  "stop-color stop-opacity flood-color flood-opacity marker-start marker-mid marker-end vector-effect " +
+  "display visibility font-size font-weight text-anchor paint-order"
+).split(" "));
+
+// 색·숫자·그림자와 문서 안의 url(#이름)만. 이스케이프나 다른 함수로 주소를 숨길 수 없게 한다.
+function safeMapPaint(value) {
+  const plain = value.replace(/url\(\s*(["']?)#[\w.-]+\1\s*\)/gi, "")
+    .replace(/\b(?:rgba?|hsla?|drop-shadow)\(/gi, "");
+  return /^[\w#.,%+\s)-]*$/.test(plain);
+}
+
+function mapDeclarations(style) {
+  const kept = [];
+  for (const key of style) {
+    const value = style.getPropertyValue(key);
+    if (MAP_SVG_PAINT.has(key) && safeMapPaint(value)) kept.push(key + ":" + value);
+  }
+  return kept.join(";");
+}
+
+function mapStyles(text) {
+  // 문서에 붙이지 않은 스타일시트에서 일반 규칙만 읽고, 지도 밖으로 색이 번지지 않게 범위를 한정한다.
+  const sheet = new CSSStyleSheet();
+  sheet.replaceSync(text);
+  const styles = [];
+  for (const rule of sheet.cssRules) {
+    if (!(rule instanceof CSSStyleRule)) continue;
+    const selectors = rule.selectorText.split(",").map((s) => s.trim());
+    if (!selectors.every((s) => /^[\w.# -]+$/.test(s))) continue;
+    const declarations = mapDeclarations(rule.style);
+    if (declarations) styles.push(selectors.map((s) => ":where(svg.map-svg) " + s).join(",") + "{" + declarations + "}");
+  }
+  return styles.join("\n");
+}
+
+function parseMapSvg(text) {
+  const ns = "http://www.w3.org/2000/svg";
+  const xlink = "http://www.w3.org/1999/xlink";
+  if (/<!DOCTYPE/i.test(text)) throw new Error("invalid-svg");
+  const doc = new DOMParser().parseFromString(text, "image/svg+xml");
+  const root = doc.documentElement;
+  if (root.namespaceURI !== ns || root.localName !== "svg" || doc.querySelector("parsererror")) throw new Error("invalid-svg");
+
+  function clean(node) {
+    for (const attr of [...node.attributes]) {
+      const { localName: key, namespaceURI, value } = attr;
+      if (key === "href" && (!namespaceURI || namespaceURI === xlink) && /^#[\w.-]+$/.test(value)) continue;
+      if (!namespaceURI) {
+        if (MAP_SVG_ATTRS.has(key)) continue;
+        if (MAP_SVG_PAINT.has(key) && safeMapPaint(value)) continue;
+        if (key === "style") {
+          const style = mapDeclarations(node.style);
+          if (style) { node.setAttribute("style", style); continue; }
+        }
+      }
+      node.removeAttributeNode(attr);
+    }
+    if (node.localName === "style") {
+      node.textContent = mapStyles(node.textContent);
+      return;
+    }
+    for (const child of [...node.childNodes]) {
+      if (child.nodeType === Node.TEXT_NODE || child.nodeType === Node.CDATA_SECTION_NODE) continue;
+      if (child.namespaceURI === ns && MAP_SVG_TAGS.has(child.localName)) clean(child);
+      else child.remove();
+    }
+  }
+  clean(root);
+  // XML을 HTML로 다시 해석하면 거른 결과와 달라질 수 있으므로 노드로 옮긴다.
+  return document.importNode(root, true);
+}
+
 function rotateMapSvg(svg, inner, degrees) {
   if (!degrees) return;
   const [x, y, w, h] = inner.getAttribute("viewBox").trim().split(/[\s,]+/).map(Number);
@@ -1033,8 +1119,8 @@ function drawerKeyLine(quest, mapName) {
 
 // 열쇠 이름 + 위키 📖 (퀘스트 열쇠 링크와 같은 모양)
 function keyWithWiki(name, wiki) {
-  if (!wiki) return escapeHtml(name);
-  return `${escapeHtml(name)} ${keyWikiLink({ name, wiki }).outerHTML}`;
+  const link = keyWikiLink({ name, wiki });
+  return link ? `${escapeHtml(name)} ${link.outerHTML}` : escapeHtml(name);
 }
 
 // 지도 표시 공통 모양: 색 네모 + 아이콘 (2026-11-20 사용자). 퀘스트 목표만 번호 동그라미로 따로
@@ -2104,7 +2190,7 @@ async function drawMap() {
   mapUI.floor = null;       // null = 1층(기본). 숫자 = view.layers 의 몇 번째 층
   mapUI.floorAuto = false;  // 표시를 눌러 층이 바뀐 상태 (지도 빈 곳을 누르면 1층으로)
   mapUI.floorItems = [];    // [{ layer, floor }] 다른 층이면 반투명
-  mapUI.svgGroups = {};     // SVG 안의 층 그림 (id → g)
+  mapUI.svgGroups = Object.create(null);     // SVG 안의 층 그림 (id → g)
   mapUI.floorTile = null;
   mapUI.baseTile = null;
   // 표시 켜기/끄기 묶음 (왼쪽 서랍)
@@ -2136,23 +2222,19 @@ async function drawMap() {
       const res = await fetch(view.svg);
       if (!res.ok) throw new Error();
       const text = await res.text();
-      const parsed = new DOMParser().parseFromString(text, "image/svg+xml");
-      if (parsed.documentElement.localName !== "svg" || parsed.querySelector("parsererror")) throw new Error();
       if (mapUI.leaflet !== leaf) return; // 그사이 다른 맵으로 바뀜
-      svg.innerHTML = text;
-      const inner = svg.querySelector("svg");
-      if (inner) {
-        svg.setAttribute("viewBox", inner.getAttribute("viewBox"));
-        [...inner.children].filter((c) => c.nodeName === "g" && c.id).forEach((g) => {
-          const base = g.id === view.svg_layer || g.dataset.keepWithGroup === view.svg_layer;
-          if (base) g.classList.add("base-layer");
-          else g.style.display = "none";
-          mapUI.svgGroups[g.id] = g;
-        });
-        rotateMapSvg(svg, inner, displayRotation);
-        // 그림이 늦게 와도 그사이 고른 층(예: 스토리 '지도에서 보기')을 그대로 보여 줌
-        if (mapUI.floor != null) setFloor(mapUI.floor);
-      }
+      const inner = parseMapSvg(text);
+      svg.append(inner);
+      svg.setAttribute("viewBox", inner.getAttribute("viewBox"));
+      [...inner.children].filter((c) => c.localName === "g" && c.id).forEach((g) => {
+        const base = g.id === view.svg_layer || g.dataset.keepWithGroup === view.svg_layer;
+        if (base) g.classList.add("base-layer");
+        else g.style.display = "none";
+        mapUI.svgGroups[g.id] = g;
+      });
+      rotateMapSvg(svg, inner, displayRotation);
+      // 그림이 늦게 와도 그사이 고른 층(예: 스토리 '지도에서 보기')을 그대로 보여 줌
+      if (mapUI.floor != null) setFloor(mapUI.floor);
     } catch (error) {
       if (generation !== mapGeneration) return;
       box.append(el("p", "map-error", t("map.imageFailed")));
@@ -2180,7 +2262,7 @@ async function drawMap() {
   box.append(credit);
   credit.append(t("map.credit"));
   const author = el("a", "", view.author || "tarkov.dev");
-  author.href = view.author_link || "https://tarkov.dev/";
+  author.href = /^https?:\/\//i.test(view.author_link) ? view.author_link : "https://tarkov.dev/";
   author.target = "_blank";
   credit.append(author);
   if (view.svg) { // SVG 지도는 라이선스(CC BY-NC-SA 4.0) 표시
@@ -2275,7 +2357,7 @@ function highlightQuestPin() {
 }
 
 // 옛 '레이드 중 목표 임시 숨기기'(v1.5.0~v1.9.0)가 이 PC 화면 저장소에 남긴 값 지우기 → 해낸 목표 체크(app.js goalCheck)로 바뀜
-try { localStorage.removeItem("tarkovhelper.goalHides"); } catch (e) { /* 저장소를 못 써도 상관없음 */ }
+try { if (!IS_WEB) localStorage.removeItem("tarkovhelper.goalHides"); } catch (e) { /* 저장소를 못 써도 상관없음 */ }
 
 // ---------- 먹을 것 (지도 위쪽 줄에 아이콘 + 바닥 생성 위치가 있으면 지도에 ◆) ----------
 const ICON_URL = (id) => `https://assets.tarkov.dev/${id}-icon.webp`; // tarkov.dev 아이템 아이콘
@@ -2335,7 +2417,7 @@ function renderLootBar() {
   updateLootToggle();
 }
 
-const LOOT_COLLAPSE_STORAGE = "tarkovhelper.lootCollapsed";
+const LOOT_COLLAPSE_STORAGE = storageKey("tarkovhelper.lootCollapsed");
 let lootCollapsed = false;
 try { lootCollapsed = localStorage.getItem(LOOT_COLLAPSE_STORAGE) === "1"; } catch (e) { /* 무시 */ }
 
@@ -2855,7 +2937,7 @@ function renderDrawer() {
 
 // ---------- 할 일 서랍 큰 칸 접기 (2026-11-23 사용자: 스토리·퀘스트가 길어서 보기 힘듦) ----------
 // 큰 제목(스토리·공략·퀘스트·모든 맵·트랜짓)을 누르면 다음 제목 전까지 접힘. 접은 상태는 이 PC 에 기억
-const DRAWER_FOLD_STORAGE = "tarkovhelper.drawerFolded";
+const DRAWER_FOLD_STORAGE = storageKey("tarkovhelper.drawerFolded");
 const drawerFolded = (() => {
   try { return new Set(JSON.parse(localStorage.getItem(DRAWER_FOLD_STORAGE) || "[]")); } catch (e) { return new Set(); }
 })();
@@ -3284,7 +3366,7 @@ window.addEventListener("game-state", (e) => onGameState(e.detail));
 const ME_SHOW_MS = 30000;   // shot_watch.py SHOW_SECONDS 와 같게 (CSS me-fade 도 30s)
 const ME_PIN_Z = 2000;      // 모든 표시 위 (펼친 퀘스트 핀 1000 보다도 위)
 const ME_WAVE_MS = 3000;    // 막 찍은 위치만 파동 (다시 그릴 때는 없음). 파동 세 번이 약 3초
-const SHOT_HINT_STORAGE = "tarkovhelper.shotHint";
+const SHOT_HINT_STORAGE = storageKey("tarkovhelper.shotHint");
 const SHOT_HINT_TIMES = 3;  // 안내는 처음 몇 번의 레이드만. 한 번이라도 찍어 봤으면 다시 안 띄움
 const SHOT_HINT_MS = 12000;
 const mapMe = { pos: null, marker: null, timer: null, moveTo: false, hintKey: "map.shotHint", hintSince: null, hintUntil: 0, hintTimer: null };
@@ -3522,9 +3604,10 @@ const LAYER_INFO = {
   bitcoin: { label: t("map.layerBitcoin"), mark: "mk:bitcoin:bitcoin", on: true },
   keySpawns: { label: t("map.layerKeySpawns"), mark: "mk:keyspawn:key", on: true },      // 열쇠·키카드가 바닥에 생기는 곳
 };
-const LAYER_STORAGE = "tarkovhelper.layers";
+const LAYER_STORAGE = storageKey("tarkovhelper.layers");
+const LAYER_DRAWER_STORAGE = storageKey("tarkovhelper.layerDrawer");
 // 위치 편집 도구는 표시 켬/끔을 따로 기억하고, 기본은 모두 끔 (2026-11-25 사용자: 필요한 것만 꺼내 쓰게)
-const EDIT_LAYER_STORAGE = "tarkovhelper.layers.edit";
+const EDIT_LAYER_STORAGE = storageKey("tarkovhelper.layers.edit");
 const readLayerState = (name) => {
   try { return JSON.parse(localStorage.getItem(name) || "{}"); } catch (e) { return {}; }
 };
@@ -3599,7 +3682,7 @@ function setLayerDrawer(open) {
   mapUI.layerDrawerOpen = open;
   document.querySelector(".map-layout").classList.toggle("layers-closed", !open);
   document.getElementById("layer-toggle-btn").setAttribute("aria-expanded", open);
-  try { localStorage.setItem("tarkovhelper.layerDrawer", open ? "1" : "0"); } catch (e) { /* 무시 */ }
+  try { localStorage.setItem(LAYER_DRAWER_STORAGE, open ? "1" : "0"); } catch (e) { /* 무시 */ }
   document.getElementById("layer-drawer").inert = !open;
   if (changed && mapUI.leaflet) fitFull(mapUI.leaflet, false);
   const list = document.getElementById("layer-list");
@@ -4039,6 +4122,6 @@ document.getElementById("layer-toggle-btn").addEventListener("click", () => {
 renderLayerDrawer();
 (() => {
   let open = false;
-  try { open = localStorage.getItem("tarkovhelper.layerDrawer") === "1"; } catch (e) { /* 무시 */ }
+  try { open = localStorage.getItem(LAYER_DRAWER_STORAGE) === "1"; } catch (e) { /* 무시 */ }
   setLayerDrawer(open);
 })();

@@ -16,7 +16,7 @@ from pathlib import Path
 assert sys.platform == "emscripten", "web/bridge.py 는 브라우저에서만 씀"  # i18n-ok 개발용 오류
 
 import requests
-from js import XMLHttpRequest, navigator
+from js import XMLHttpRequest, location, navigator
 
 from app import alerts, editor, game_state, i18n, map_views, map_watch, paths, progress, quest_log, raid_pick, report_log, settings, shot_watch, tarkov_api
 
@@ -165,6 +165,18 @@ from app import server  # noqa: E402  (위에서 바꿔 끼운 뒤에 불러옴)
 
 server.app.config["RB_WEB"] = True  # 화면을 웹에 맞춰 그림
 _client = server.app.test_client()
+
+
+@server.app.context_processor
+def _web_assets():
+    """화면의 정적 파일과 아이콘은 현재 폴더 기준으로, 작업자와 같은 묶음 번호를 붙여 읽는다."""
+    def url_for(endpoint, **values):
+        path = server.app.url_for(endpoint, **values)
+        if endpoint in ("static", "favicon"):
+            return f".{path}{location.search}"
+        return path
+
+    return {"url_for": url_for}
 
 
 def boot_urls() -> str:
@@ -386,12 +398,12 @@ def unlink(forget: bool) -> None:
     server._invalidate_quests_cache()
 
 
-def request(method: str, url: str, body, script_name: str, mode: str = ""):
+def request(method: str, url: str, body, mode: str = ""):
     """화면의 fetch 하나를 Flask 에 넘긴다 → (상태 번호, 내용 종류, 내용)"""
     _run_needed_jobs()
     response = _client.open(url, method=method, data=body, headers={"X-RB-Mode": mode} if mode else None,
                             content_type="application/json" if body is not None else None,
-                            environ_overrides={"SCRIPT_NAME": script_name.rstrip("/"), "REMOTE_ADDR": "127.0.0.1"})
+                            environ_overrides={"REMOTE_ADDR": "127.0.0.1"})
     try:
         return response.status_code, response.headers.get("Content-Type", ""), response.get_data()
     finally:

@@ -2,13 +2,15 @@
 
 실행:          .venv\\Scripts\\python.exe -X utf8 tools\\build_web.py
 로컬에서 보기: .venv\\Scripts\\python.exe -X utf8 tools\\build_web.py --serve
-               → http://localhost:8774/tarkov/raidbriefer/app/  (끝내려면 Ctrl+C)
+               → http://localhost:8774/RaidBriefer/  (끝내려면 Ctrl+C)
 
 파이썬(Pyodide)은 켤 때 jsDelivr 에서 받고, Flask 등은 여기서 받아 함께 올린다 (버전·지문 고정).
 """
 
+import base64
 import gzip
 import hashlib
+import html
 import io
 import json
 import shutil
@@ -23,7 +25,7 @@ ROOT = Path(__file__).resolve().parent.parent
 WEB = ROOT / "web"
 OUT = ROOT / "dist" / "web"
 WHEEL_CACHE = ROOT / "build" / "web_wheels"
-BASE_PATH = "/tarkov/raidbriefer/app/"
+BASE_PATH = "/RaidBriefer/"
 PORT = 8774
 
 # Pyodide 0.28.3 에 없는 것 (있는 것은 web/worker.js 의 PACKAGES). Windows 개발 환경과 같은 버전
@@ -45,7 +47,7 @@ WHEELS = {
 # 파이썬이 읽는 파일만 (data/site.json 은 홈페이지용이라 넣지 않음)
 APP_FILES = ("app/*.py", "app/i18n/*.json", "app/templates/*.html", "data/corrections.json",
              "data/ko_overrides.json", "data/release_notes.json", "data/story/*.json", "data/guides/*.json")
-BOOT_KEYS = ("loading", "firstNote", "loadFailed", "retry", "reading")
+BOOT_KEYS = ("backToSite", "loading", "firstNote", "loadFailed", "retry", "reading")
 
 
 def wheel(name: str) -> bytes:
@@ -86,28 +88,41 @@ def boot_texts() -> dict:
 def build() -> None:
     if OUT.exists():
         shutil.rmtree(OUT)  # 이 도구가 만든 폴더만 (dist 의 exe 묶음은 건드리지 않음)
-    (OUT / "wheels").mkdir(parents=True)
-    packed = app_zip()
-    (OUT / "app.zip").write_bytes(packed)
-    for name in WHEELS:
-        (OUT / "wheels" / name).write_bytes(wheel(name))
+    OUT.mkdir(parents=True)
+    (OUT / "app.zip").write_bytes(app_zip())
+    # Pyodide 가 주소 끝의 .whl 이름으로 패키지를 알아보므로 지문은 폴더에 붙인다.
+    wheels = []
+    for name, (_, digest) in WHEELS.items():
+        path = Path("wheels") / digest[:12] / name
+        (OUT / path).parent.mkdir(parents=True, exist_ok=True)
+        (OUT / path).write_bytes(wheel(name))
+        wheels.append("./" + path.as_posix())
     shutil.copytree(ROOT / "app" / "static", OUT / "static")
     # 화면의 아이콘 주소(favicon.ico·svg)는 윈도에서는 서버가 답하는 것 → 같은 이름의 파일로 놓음
     shutil.copyfile(ROOT / "app" / "static" / "icons" / "RaidBriefer.ico", OUT / "favicon.ico")
     shutil.copyfile(ROOT / "app" / "static" / "icons" / "favicon.svg", OUT / "favicon.svg")
     for name in ("LICENSE", "NOTICE.md"):
         shutil.copyfile(ROOT / name, OUT / name)
-    sources = b"".join((WEB / n).read_bytes() for n in ("boot.js", "worker.js", "logs.js", "index.html"))
-    build_id = hashlib.sha256(packed + sources).hexdigest()[:12]
     for name in ("boot.js", "worker.js", "logs.js"):
         text = (WEB / name).read_text(encoding="utf-8")
-        if name == "worker.js":  # 새로 올리면 옛 저장본(브라우저 캐시)을 쓰지 않게
-            text = text.replace('bytes("app.zip")', f'bytes("app.zip?v={build_id}")')
         (OUT / name).write_text(text, encoding="utf-8", newline="\n")
-    boot = {"build": build_id, "wheels": list(WHEELS), "texts": boot_texts()}
+    # 그림이나 CSS 만 바뀌어도 모든 화면 파일이 새 주소를 쓰도록 완성된 파일 기준으로 계산한다.
     page = (WEB / "index.html").read_text(encoding="utf-8")
+    digest = hashlib.sha256(page.encode("utf-8"))
+    for path in sorted(OUT.rglob("*")):
+        if path.is_file():
+            digest.update(path.relative_to(OUT).as_posix().encode("utf-8"))
+            digest.update(hashlib.sha256(path.read_bytes()).digest())
+    build_id = digest.hexdigest()[:12]
+    boot = {"build": build_id, "wheels": wheels, "texts": boot_texts()}
+    # 스크립트를 못 읽는 브라우저에서도 돌아갈 수 있게 링크 글자를 미리 넣는다.
+    page = page.replace("{{BACK_TO_SITE}}", html.escape(boot["texts"]["en"]["backToSite"]))
     page = page.replace("{{BOOT}}", json.dumps(boot, ensure_ascii=False).replace("<", "\\u003c"))
-    (OUT / "index.html").write_text(page.replace("{{BUILD}}", build_id), encoding="utf-8", newline="\n")
+    # 상대 주소가 틀리면 외부 JS도 못 읽으므로, 주소 보정과 시작 정보가 든 첫 스크립트만 해시로 허용한다.
+    page = page.replace("{{BUILD}}", build_id)
+    script = page.split("<script>", 1)[1].split("</script>", 1)[0]
+    boot_hash = base64.b64encode(hashlib.sha256(script.encode("utf-8")).digest()).decode("ascii")
+    (OUT / "index.html").write_text(page.replace("{{BOOT_HASH}}", boot_hash), encoding="utf-8", newline="\n")
     total = sum(path.stat().st_size for path in OUT.rglob("*") if path.is_file())
     print(f"dist/web 만들기 끝: {total / 1e6:.1f} MB, 묶음 번호 {build_id}")
 

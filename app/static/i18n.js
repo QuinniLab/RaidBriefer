@@ -1,6 +1,12 @@
 // 화면 글자 사전 (언어별). 서버가 페이지에 window.I18N 으로 사전을 넣어 줌 (app/i18n/<언어>.json)
 // 사용: t("home.collectTitle"), 값 넣기: t("home.mapTodo", { name: "세관" }) → "세관에서 할 일"
 
+// 웹에서는 인라인 스크립트와 onload 없이 사전과 글꼴을 적용한다.
+if (document.documentElement.hasAttribute("data-web")) {
+  window.I18N = JSON.parse(document.getElementById("web-i18n").textContent);
+  document.getElementById("web-font").media = "all";
+}
+
 function t(key, values) {
   let text = key.split(".").reduce((node, part) => (node && typeof node === "object" ? node[part] : undefined), window.I18N);
   if (typeof text !== "string") {

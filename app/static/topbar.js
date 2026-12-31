@@ -2,8 +2,6 @@
 // - 서버의 /api/state 를 2초마다 물어봄 (서버가 게임 로그를 지켜보고 있음)
 // - 시계는 1초마다 다시 계산
 
-// 웹 버전: 게임 폴더·로그가 없음 (app/server.py 가 html 에 data-web 을 붙임)
-const IS_WEB = document.documentElement.hasAttribute("data-web");
 // 웹에서 게임 폴더를 연결하지 않음 = 퀘스트를 직접 고르는 화면 (연결하면 html 에 data-linked)
 const isManualOnly = () => IS_WEB && !document.documentElement.hasAttribute("data-linked");
 
