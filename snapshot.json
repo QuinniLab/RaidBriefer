@@ -7511,24 +7511,30 @@
    ],
    "btr": [],
    "extract_ids": [
+    "East Gate",
+    "Exit_E10_coop",
     "Nakatani_stairs_free_exit",
     "Sandbox_VExit",
     "Scav_coop_exit",
     "Sniper_exit",
     "Unity_free_exit",
+    "ex_groundzero_pmc_underground_vent",
     "groundzero_secret_adaptation"
    ],
    "extracts": [
-    "Emercom Checkpoint (?)",
-    "Mira Ave (Flare) (?)",
-    "Nakatani Basement Stairs (?)",
-    "Police Cordon V-Ex (?)",
-    "Scav Checkpoint (Co-op) (?)",
-    "Tartowers Sales Office (?)"
+    "Emercom Checkpoint (shared)",
+    "Meat Truck Hatch (shared)",
+    "Mira Ave (Flare) (pmc)",
+    "Nakatani Basement Stairs (shared)",
+    "Pinewood Basement (Co-Op) (shared)",
+    "Police Cordon V-Ex (pmc)",
+    "Scav Bunker (scav)",
+    "Scav Checkpoint (Co-op) (shared)",
+    "Tartowers Sales Office (pmc)"
    ],
    "locks": [
-    6,
-    "c24491e669"
+    4,
+    "ac329c3a9a"
    ],
    "loot": [
     309,
@@ -7542,13 +7548,16 @@
    ],
    "name": "Ground Zero 21+",
    "pos": {
-    "Emercom Checkpoint (?)": "64005302e1",
-    "Mira Ave (Flare) (?)": "8da9f2306f",
-    "Nakatani Basement Stairs (?)": "635e500904",
-    "Police Cordon V-Ex (?)": "db5ab21db2",
-    "Scav Checkpoint (Co-op) (?)": "d13ce53fd5",
-    "Tartowers Sales Office (?)": "b9364353ca",
-    "transit: Transit to Streets of Tarkov": "224b734a47"
+    "Emercom Checkpoint (shared)": "296a26e3a6",
+    "Meat Truck Hatch (shared)": "1b37192dd9",
+    "Mira Ave (Flare) (pmc)": "9382d77565",
+    "Nakatani Basement Stairs (shared)": "4715ac299d",
+    "Pinewood Basement (Co-Op) (shared)": "63cd71ed3a",
+    "Police Cordon V-Ex (pmc)": "0c495f43da",
+    "Scav Bunker (scav)": "d3c2b7e24c",
+    "Scav Checkpoint (Co-op) (shared)": "3b013b44fc",
+    "Tartowers Sales Office (pmc)": "8e8ea4b378",
+    "transit: Transit to Streets of Tarkov": "a8e4d19e2e"
    },
    "raid": 30,
    "spawns": {
@@ -7600,8 +7609,8 @@
     "Helicopter (pmc)"
    ],
    "locks": [
-    11,
-    "8aa553277d"
+    12,
+    "12d170e12c"
    ],
    "loot": [
     201,
@@ -7702,8 +7711,8 @@
     "UN Checkpoint (pmc)"
    ],
    "locks": [
-    15,
-    "f06f6b764b"
+    87,
+    "072ed70571"
    ],
    "loot": [
     862,
@@ -7780,7 +7789,16 @@
     "bossPartisan",
     "bossZryachiy"
    ],
-   "btr": [],
+   "btr": [
+    "Construction Site",
+    "Northern Checkpoint",
+    "Road to Lighthouse",
+    "Southern Road",
+    "UN Checkpoint",
+    "Village Crossroads",
+    "WTP Building 1 Parking",
+    "WTP Building 2 Parking"
+   ],
    "extract_ids": [
     "Alpinist_light",
     "Coastal_South_Road",
@@ -7833,6 +7851,14 @@
    "name": "Lighthouse",
    "pos": {
     "Armored Train (shared)": "9cf41c0ce7",
+    "BTR: Construction Site": "550cbab051",
+    "BTR: Northern Checkpoint": "e05f31c3ab",
+    "BTR: Road to Lighthouse": "046cd26afa",
+    "BTR: Southern Road": "56316cb776",
+    "BTR: UN Checkpoint": "a5f3cf1066",
+    "BTR: Village Crossroads": "0402042495",
+    "BTR: WTP Building 1 Parking": "78e5247fea",
+    "BTR: WTP Building 2 Parking": "9701caf80f",
     "Hideout Under the Landing Stage (scav)": "fa6a7758fb",
     "Industrial Zone Gates (scav)": "67ee8a7d4e",
     "Mountain Pass (pmc)": "6a6ffdd4b1",
@@ -7898,19 +7924,19 @@
     "factory_secret_ark"
    ],
    "extracts": [
-    "Camera Bunker Door (?)",
-    "Cellars (?)",
-    "Courtyard Gate (?)",
-    "Gate 0 (?)",
-    "Gate 3 (?)",
-    "Gate 3 (?)",
-    "Med Tent Gate (?)",
-    "Office Window (?)",
-    "Smugglers' Passage (?)"
+    "Camera Bunker Door (scav)",
+    "Cellars (pmc)",
+    "Courtyard Gate (pmc)",
+    "Gate 0 (pmc)",
+    "Gate 3 (pmc)",
+    "Gate 3 (scav)",
+    "Med Tent Gate (pmc)",
+    "Office Window (scav)",
+    "Smugglers' Passage (pmc)"
    ],
    "locks": [
     4,
-    "efe125caa0"
+    "c728de05ab"
    ],
    "loot": [
     200,
@@ -7925,18 +7951,18 @@
    ],
    "name": "Night Factory",
    "pos": {
-    "Camera Bunker Door (?)": "92eaa4c323",
-    "Cellars (?)": "95923d4fac",
-    "Courtyard Gate (?)": "d8d3e2854d",
-    "Gate 0 (?)": "f4e9565ee3",
-    "Gate 3 (?)": "4fd25cc634",
-    "Gate 3 (?) #2": "f7b8a5fcc4",
-    "Med Tent Gate (?)": "027e0265e5",
-    "Office Window (?)": "e76e09b822",
-    "Smugglers' Passage (?)": "bed36fad4c",
-    "transit: Transit to Customs": "df893401c5",
-    "transit: Transit to The Lab": "66486274d8",
-    "transit: Transit to Woods": "0631a74379"
+    "Camera Bunker Door (scav)": "8cc70a7699",
+    "Cellars (pmc)": "1849d5be43",
+    "Courtyard Gate (pmc)": "56285a4906",
+    "Gate 0 (pmc)": "06d8d5e344",
+    "Gate 3 (pmc)": "0505d0f0b2",
+    "Gate 3 (scav)": "ad1effd97c",
+    "Med Tent Gate (pmc)": "a17c5d210f",
+    "Office Window (scav)": "b32aa5bceb",
+    "Smugglers' Passage (pmc)": "a2e362717e",
+    "transit: Transit to Customs": "78ca8cf370",
+    "transit: Transit to The Lab": "860ab4dda1",
+    "transit: Transit to Woods": "ecf19910ae"
    },
    "raid": 25,
    "spawns": {
@@ -8101,8 +8127,8 @@
     "UN Checkpoint (pmc)"
    ],
    "locks": [
-    33,
-    "20c271a8a4"
+    37,
+    "3209fe4ba2"
    ],
    "loot": [
     682,
@@ -8257,8 +8283,8 @@
     "Ventilation Shaft (scav)"
    ],
    "locks": [
-    56,
-    "60900740e8"
+    59,
+    "526bfb1f91"
    ],
    "loot": [
     1518,
@@ -8547,11 +8573,27 @@
     "bossWedgeLab"
    ],
    "btr": [],
-   "extract_ids": [],
-   "extracts": [],
+   "extract_ids": [
+    "lab_Elevator_Cargo",
+    "lab_Elevator_Main",
+    "lab_Elevator_Med",
+    "lab_Hangar_Gate",
+    "lab_Parking_Gate",
+    "lab_Under_Storage_Collector",
+    "lab_Vent"
+   ],
+   "extracts": [
+    "Cargo Elevator (shared)",
+    "Hangar Gate (pmc)",
+    "Main Elevator (shared)",
+    "Medical Block Elevator (shared)",
+    "Parking Gate (pmc)",
+    "Sewage Conduit (pmc)",
+    "Ventilation Shaft (pmc)"
+   ],
    "locks": [
-    0,
-    "97d170e155"
+    17,
+    "05d52dcf87"
    ],
    "loot": [
     451,
@@ -8565,7 +8607,16 @@
     "pmcUSEC"
    ],
    "name": "The Lab (Dark)",
-   "pos": {},
+   "pos": {
+    "Cargo Elevator (shared)": "7cbd5163df",
+    "Hangar Gate (pmc)": "e3a7471139",
+    "Main Elevator (shared)": "55a351a3a2",
+    "Medical Block Elevator (shared)": "119f1273c7",
+    "Parking Gate (pmc)": "ed1ed0131f",
+    "Sewage Conduit (pmc)": "073f379c84",
+    "Ventilation Shaft (pmc)": "198d1c709e",
+    "transit: Transit to Streets of Tarkov": "a171cdba57"
+   },
    "raid": 35,
    "spawns": {
     "BotZoneArmory": {
@@ -8593,7 +8644,9 @@
      "bossWedgeLab": 6
     }
    },
-   "transits": []
+   "transits": [
+    "Transit to Streets of Tarkov"
+   ]
   },
   "the-labyrinth": {
    "access": [
@@ -8613,8 +8666,8 @@
     "The Way Up (pmc)"
    ],
    "locks": [
-    8,
-    "1c15e6a727"
+    11,
+    "f00e7cc037"
    ],
    "loot": [
     170,
@@ -8695,8 +8748,8 @@
     "ZB-016 (pmc)"
    ],
    "locks": [
-    4,
-    "423f6bd399"
+    5,
+    "4b72f6583d"
    ],
    "loot": [
     385,
@@ -8952,7 +9005,7 @@
       "night-factory"
      ],
      "optional": false,
-     "pos": "f7f5813338",
+     "pos": "b6448943c8",
      "spots": 2,
      "text": "Stash the package in the break room on the 2nd floor near Gate 3 on Factory",
      "type": "plantQuestItem"
@@ -9005,7 +9058,7 @@
       "night-factory"
      ],
      "optional": true,
-     "pos": "469d8aa0ee",
+     "pos": "3a28fe4bfe",
      "spots": 2,
      "text": "Gain access to the locked room in the office hallway on the third floor on Factory",
      "type": "visit"
@@ -9119,7 +9172,7 @@
       "woods"
      ],
      "optional": true,
-     "pos": "419913c344",
+     "pos": "325c14fbbd",
      "spots": 1,
      "text": "Locate the locked bunker on Woods",
      "type": "visit"
@@ -9170,7 +9223,7 @@
       "night-factory"
      ],
      "optional": false,
-     "pos": "f24c016cf5",
+     "pos": "8eae8ba0ec",
      "spots": 2,
      "text": "Locate the dead messenger and obtain his letter on Factory",
      "type": "findQuestItem"
@@ -9397,11 +9450,12 @@
      "keys": [],
      "ko": true,
      "maps": [
-      "factory"
+      "factory",
+      "night-factory"
      ],
      "optional": false,
-     "pos": "760ad53d8e",
-     "spots": 1,
+     "pos": "a94b0fa9c0",
+     "spots": 2,
      "text": "Stash a Gas analyzer in the med lab on Daytime Factory",
      "type": "plantItem"
     },
@@ -9414,11 +9468,12 @@
      "keys": [],
      "ko": true,
      "maps": [
-      "factory"
+      "factory",
+      "night-factory"
      ],
      "optional": true,
-     "pos": "ec2beb151a",
-     "spots": 1,
+     "pos": "ad97c9a24b",
+     "spots": 2,
      "text": "Locate the room with gas analyzers on Factory",
      "type": "visit"
     }
@@ -11769,7 +11824,7 @@
       "shoreline"
      ],
      "optional": false,
-     "pos": "a588e4617c",
+     "pos": "a519949abf",
      "spots": 1,
      "text": "Locate and obtain the key to the closed premises of the Health Resort on Shoreline",
      "type": "findQuestItem"
@@ -12022,7 +12077,7 @@
       "shoreline"
      ],
      "optional": false,
-     "pos": "4a90294afe",
+     "pos": "9a512cd72e",
      "spots": 1,
      "text": "Obtain the SAS disk from the first crashed drone",
      "type": "findQuestItem"
@@ -12407,7 +12462,7 @@
       "shoreline"
      ],
      "optional": false,
-     "pos": "b4f2d02f4a",
+     "pos": "7a7a0b1a9f",
      "spots": 1,
      "text": "Locate and obtain the data in Health Resort east wing computer room on Shoreline",
      "type": "findQuestItem"
@@ -12781,7 +12836,7 @@
       "shoreline"
      ],
      "optional": false,
-     "pos": "dcae766b85",
+     "pos": "d9019d3ef3",
      "spots": 1,
      "text": "Locate and obtain any information on Artyom’s work on Shoreline",
      "type": "findQuestItem"
@@ -13073,7 +13128,7 @@
       "woods"
      ],
      "optional": false,
-     "pos": "4274085c99",
+     "pos": "495876056c",
      "spots": 1,
      "text": "Take a sample of the blood",
      "type": "findQuestItem"
@@ -13170,7 +13225,7 @@
       "night-factory"
      ],
      "optional": false,
-     "pos": "0193e414ec",
+     "pos": "d7811ec80d",
      "spots": 4,
      "text": "Locate the drop spot on night-time Factory",
      "type": "visit"
@@ -13192,7 +13247,7 @@
       "night-factory"
      ],
      "optional": false,
-     "pos": "0193e414ec",
+     "pos": "d7811ec80d",
      "spots": 4,
      "text": "Stash any Gunpowder in the designated spot",
      "type": "plantItem"
@@ -13406,7 +13461,7 @@
       "night-factory"
      ],
      "optional": false,
-     "pos": "29f6b6aeac",
+     "pos": "127103373c",
      "spots": 4,
      "text": "Fix the first control board with a Toolset on Factory",
      "type": "plantItem"
@@ -13426,7 +13481,7 @@
       "night-factory"
      ],
      "optional": false,
-     "pos": "e7d693db6f",
+     "pos": "103502cc55",
      "spots": 4,
      "text": "Fix the second control board with a Toolset on Factory",
      "type": "plantItem"
@@ -14071,7 +14126,7 @@
       "night-factory"
      ],
      "optional": false,
-     "pos": "886393a78f",
+     "pos": "db5904d857",
      "spots": 2,
      "text": "Locate the first Factory extraction",
      "type": "visit"
@@ -14089,7 +14144,7 @@
       "night-factory"
      ],
      "optional": false,
-     "pos": "cf0ce14194",
+     "pos": "f4fd1cb569",
      "spots": 2,
      "text": "Locate the second Factory extraction",
      "type": "visit"
@@ -14107,7 +14162,7 @@
       "night-factory"
      ],
      "optional": false,
-     "pos": "ca404e6341",
+     "pos": "79082aad17",
      "spots": 2,
      "text": "Locate the third Factory extraction",
      "type": "visit"
@@ -14125,7 +14180,7 @@
       "night-factory"
      ],
      "optional": false,
-     "pos": "434f08fdf5",
+     "pos": "aa1844945d",
      "spots": 2,
      "text": "Locate the fourth Factory extraction",
      "type": "visit"
@@ -14657,7 +14712,7 @@
       "interchange"
      ],
      "optional": false,
-     "pos": "015ff21ef3",
+     "pos": "2c7c59b3a1",
      "spots": 1,
      "text": "Locate and obtain the OLI cargo manifests on Interchange",
      "type": "findQuestItem"
@@ -14676,7 +14731,7 @@
       "interchange"
      ],
      "optional": false,
-     "pos": "f31a2c4e85",
+     "pos": "c14dfb5d8c",
      "spots": 1,
      "text": "Locate and obtain the IDEA cargo manifests on Interchange",
      "type": "findQuestItem"
@@ -16275,7 +16330,7 @@
       "5af04c0b86f774138708f78e"
      ],
      "keys": [],
-     "ko": true,
+     "ko": false,
      "maps": [
       "woods"
      ],
@@ -16311,12 +16366,12 @@
       "5af04e0a86f7743a532b79e2"
      ],
      "keys": [],
-     "ko": true,
+     "ko": false,
      "maps": [
       "woods"
      ],
      "optional": false,
-     "pos": "3b5c383d66",
+     "pos": "d9df49f014",
      "spots": 1,
      "text": "Locate and obtain the single-axis fiber optic gyroscope on Woods",
      "type": "findQuestItem"
@@ -17656,7 +17711,7 @@
      "optional": false,
      "pos": "97d170e155",
      "spots": 0,
-     "text": "Survive and extract from Woods or Interchange with the \"Survived\" exit status",
+     "text": "Survive and extract from Woods or Interchange with the \"Survived\" exit status (Without dying)",
      "type": "extract"
     },
     {
@@ -17674,7 +17729,7 @@
      "optional": false,
      "pos": "97d170e155",
      "spots": 0,
-     "text": "Survive and extract from Shoreline or Reserve with the \"Survived\" exit status",
+     "text": "Survive and extract from Shoreline or Reserve with the \"Survived\" exit status (Without dying)",
      "type": "extract"
     },
     {
@@ -17693,7 +17748,7 @@
      "optional": false,
      "pos": "97d170e155",
      "spots": 0,
-     "text": "Survive and extract from Factory or Customs with the \"Survived\" exit status",
+     "text": "Survive and extract from Factory or Customs with the \"Survived\" exit status (Without dying)",
      "type": "extract"
     },
     {
@@ -17712,7 +17767,7 @@
      "optional": false,
      "pos": "97d170e155",
      "spots": 0,
-     "text": "Survive and extract from The Lab or Lighthouse with the \"Survived\" exit status",
+     "text": "Survive and extract from The Lab or Lighthouse with the \"Survived\" exit status (Without dying)",
      "type": "extract"
     },
     {
@@ -17727,7 +17782,7 @@
      "optional": false,
      "pos": "97d170e155",
      "spots": 0,
-     "text": "Eliminate any target",
+     "text": "Eliminate any target (Without dying)",
      "type": "shoot"
     },
     {
@@ -17746,7 +17801,7 @@
      "optional": false,
      "pos": "97d170e155",
      "spots": 0,
-     "text": "Survive and extract from Ground Zero or Streets of Tarkov with the \"Survived\" exit status",
+     "text": "Survive and extract from Ground Zero or Streets of Tarkov with the \"Survived\" exit status (Without dying)",
      "type": "extract"
     }
    ],
@@ -19132,7 +19187,7 @@
      "optional": false,
      "pos": "97d170e155",
      "spots": 0,
-     "text": "Hand over the found in raid item: Bottle of YXMC water",
+     "text": "Hand over the found in raid item: Bottle of YMXC water",
      "type": "giveItem"
     },
     {
@@ -19370,7 +19425,7 @@
      "optional": false,
      "pos": "97d170e155",
      "spots": 0,
-     "text": "Hand over the found in raid item: Glorious E lightweight armored mask",
+     "text": "Hand over the found in raid item: Glorious E mask",
      "type": "giveItem"
     },
     {
@@ -19481,7 +19536,7 @@
       "woods"
      ],
      "optional": false,
-     "pos": "103b0c1943",
+     "pos": "2f21da7999",
      "spots": 1,
      "text": "Obtain Jaeger's encrypted message",
      "type": "findQuestItem"
@@ -21713,7 +21768,7 @@
       "shoreline"
      ],
      "optional": false,
-     "pos": "ce094cdb11",
+     "pos": "11185ab402",
      "spots": 1,
      "text": "Locate and obtain Sanitar's ophthalmoscope on Shoreline",
      "type": "findQuestItem"
@@ -22234,11 +22289,12 @@
      ],
      "ko": true,
      "maps": [
-      "the-lab"
+      "the-lab",
+      "the-lab-dark"
      ],
      "optional": false,
-     "pos": "ff8adccccf",
-     "spots": 1,
+     "pos": "23931875a9",
+     "spots": 2,
      "text": "Locate Sanitar's workplace in The Lab",
      "type": "visit"
     },
@@ -24092,7 +24148,7 @@
      "optional": false,
      "pos": "97d170e155",
      "spots": 0,
-     "text": "Hand over the found in raid item: Dogtag BEAR (Prestige 1 or higher)",
+     "text": "Hand over the item: Dogtag BEAR (Level 20 or higher)",
      "type": "giveItem"
     },
     {
@@ -24135,7 +24191,7 @@
      "optional": false,
      "pos": "97d170e155",
      "spots": 0,
-     "text": "Hand over the found in raid item: Dogtag USEC (Prestige 1 or higher)",
+     "text": "Hand over the item: Dogtag USEC (Level 20 or higher)",
      "type": "giveItem"
     },
     {
@@ -24903,7 +24959,7 @@
       "lighthouse"
      ],
      "optional": false,
-     "pos": "8c8804f12c",
+     "pos": "d7875aa48a",
      "spots": 1,
      "text": "Locate and obtain the informant's briefcase on Lighthouse",
      "type": "findQuestItem"
@@ -25221,7 +25277,7 @@
      "optional": false,
      "pos": "58f229ecaf",
      "spots": 3,
-     "text": "Locate and mark the first BRDM with an MS2000 Marker on Lighthouse",
+     "text": "Locate and mark any of the BRDM cars with an MS2000 Marker on Lighthouse",
      "type": "mark"
     },
     {
@@ -25240,7 +25296,7 @@
      "optional": false,
      "pos": "f7c243e965",
      "spots": 3,
-     "text": "Locate and mark the first Stryker with an MS2000 Marker on Lighthouse",
+     "text": "Locate and mark any of the Stryker vehicles with an MS2000 Marker on Lighthouse",
      "type": "mark"
     }
    ],
@@ -25465,7 +25521,7 @@
       "lighthouse"
      ],
      "optional": false,
-     "pos": "178977ed4b",
+     "pos": "9cb4010b37",
      "spots": 1,
      "text": "Find and obtain the message for Jaeger",
      "type": "findQuestItem"
@@ -26040,11 +26096,12 @@
      ],
      "ko": false,
      "maps": [
-      "the-lab"
+      "the-lab",
+      "the-lab-dark"
      ],
      "optional": false,
-     "pos": "06ce66caf5",
-     "spots": 1,
+     "pos": "2ae86f22d5",
+     "spots": 2,
      "text": "Place a WI-FI Camera inside the quarantine zone in The Lab",
      "type": "plantItem"
     }
@@ -26373,7 +26430,7 @@
       "streets-of-tarkov"
      ],
      "optional": false,
-     "pos": "a81eee2b37",
+     "pos": "0c85386cea",
      "spots": 1,
      "text": "Obtain the financial records on Streets of Tarkov",
      "type": "findQuestItem"
@@ -26717,7 +26774,7 @@
      "optional": false,
      "pos": "0556527282",
      "spots": 1,
-     "text": "Locate the debtor on Streets of tarkov",
+     "text": "Locate the debtor on Streets of Tarkov",
      "type": "visit"
     },
     {
@@ -27514,8 +27571,8 @@
       "lighthouse"
      ],
      "optional": false,
-     "pos": "e03b810513",
-     "spots": 1,
+     "pos": "b302a52a86",
+     "spots": 2,
      "text": "Obtain the V3 Flash drive on Lighthouse",
      "type": "findQuestItem"
     },
@@ -27973,14 +28030,14 @@
      "id": "6397ae22e301557ae24cbfe7",
      "items": [],
      "keys": [],
-     "ko": true,
+     "ko": false,
      "maps": [
       "reserve"
      ],
      "optional": false,
      "pos": "97d170e155",
      "spots": 0,
-     "text": "Locate and neutralize Glukhar or his guards on Reserve (In one raid)",
+     "text": "Locate and neutralize Glukhar",
      "type": "shoot"
     },
     {
@@ -28010,14 +28067,14 @@
       "624c0b3340357b5f566e8766"
      ],
      "keys": [],
-     "ko": true,
+     "ko": false,
      "maps": [
       "reserve"
      ],
      "optional": false,
      "pos": "083c4b2bb5",
      "spots": 1,
-     "text": "Shoot a yellow signal flare at the radar station on Reserve (In one raid)",
+     "text": "Shoot a yellow signal flare at the radar station",
      "type": "useItem"
     },
     {
@@ -28034,7 +28091,7 @@
      "optional": false,
      "pos": "97d170e155",
      "spots": 0,
-     "text": "Survive and extract from Reserve through Cliff Descent (In one raid)",
+     "text": "Survive and extract from Reserve through Cliff Descent",
      "type": "extract"
     }
    ],
@@ -28058,14 +28115,14 @@
      "id": "639914b61c712b1e1d4dafcb",
      "items": [],
      "keys": [],
-     "ko": true,
+     "ko": false,
      "maps": [
       "woods"
      ],
      "optional": false,
      "pos": "3f3c3889ce",
      "spots": 1,
-     "text": "Eliminate PMC operatives on Woods",
+     "text": "Eliminate PMC operatives around the mountain area on Woods",
      "type": "shoot"
     },
     {
@@ -28077,14 +28134,14 @@
       "6389c8c5dbfd5e4b95197e6b"
      ],
      "keys": [],
-     "ko": true,
+     "ko": false,
      "maps": [
       "woods"
      ],
      "optional": false,
      "pos": "641a6dd827",
      "spots": 1,
-     "text": "Hide the TerraGroup \"Blue Folders\" materials inside the black SUV at the USEC camp on Woods",
+     "text": "Hide the TerraGroup \"Blue Folders\" materials inside the black SUV in the USEC camp on Woods",
      "type": "plantItem"
     },
     {
@@ -28096,14 +28153,14 @@
       "6389c8c5dbfd5e4b95197e6b"
      ],
      "keys": [],
-     "ko": true,
+     "ko": false,
      "maps": [
       "woods"
      ],
      "optional": false,
      "pos": "0cdd4e2808",
      "spots": 1,
-     "text": "Hide the TerraGroup \"Blue Folders\" materials in the crates near the satellite antenna at the USEC camp on Woods",
+     "text": "Hide the TerraGroup \"Blue Folders\" materials in the crates near the satellite antenna in the USEC camp on Woods",
      "type": "plantItem"
     }
    ],
@@ -28134,14 +28191,14 @@
       "5cadfbf7ae92152ac412eeef"
      ],
      "keys": [],
-     "ko": true,
+     "ko": false,
      "maps": [
       "interchange"
      ],
      "optional": false,
      "pos": "21121049db",
      "spots": 1,
-     "text": "Eliminate any target inside the ULTRA Mall with an ASh-12 assault rifle on Interchange",
+     "text": "Eliminate any target around the Kiba Arms store while using an ASh-12 on Interchange",
      "type": "shoot"
     },
     {
@@ -28156,14 +28213,14 @@
       "5ad5d7d286f77450166e0a89",
       "5addaffe86f77470b455f900"
      ],
-     "ko": true,
+     "ko": false,
      "maps": [
       "interchange"
      ],
      "optional": false,
      "pos": "ae45898125",
      "spots": 1,
-     "text": "Stash a Salty Dog beef sausage inside the Kiba Arms store on Interchange",
+     "text": "Stash a Salty Dog beef sausage inside the Kiba Arms store",
      "type": "plantItem"
     },
     {
@@ -28184,7 +28241,7 @@
      "optional": false,
      "pos": "00a02cf1cb",
      "spots": 1,
-     "text": "Stash a Bottle of Fierce Hatchling moonshine inside the Saferoom Exfil on Interchange",
+     "text": "Stash a Bottle of Fierce Hatchling moonshine inside the secret secure hideout",
      "type": "plantItem"
     },
     {
@@ -28198,14 +28255,14 @@
      "keys": [
       "5e42c83786f7742a021fdf3c"
      ],
-     "ko": true,
+     "ko": false,
      "maps": [
       "interchange"
      ],
      "optional": false,
      "pos": "3e54a57e2f",
      "spots": 1,
-     "text": "Stash a Toilet paper inside the secret container stash on Interchange",
+     "text": "Stash a Toilet paper inside the secret container stash",
      "type": "plantItem"
     },
     {
@@ -28249,7 +28306,7 @@
      "id": "639adf3edbf1d842d260cda6",
      "items": [],
      "keys": [],
-     "ko": true,
+     "ko": false,
      "maps": [
       "reserve",
       "the-lab",
@@ -28258,7 +28315,7 @@
      "optional": false,
      "pos": "97d170e155",
      "spots": 0,
-     "text": "Eliminate any target in The Lab",
+     "text": "Eliminate Raiders",
      "type": "shoot"
     },
     {
@@ -28270,13 +28327,14 @@
      "keys": [
       "5c1e2d1f86f77431e9280bee"
      ],
-     "ko": true,
+     "ko": false,
      "maps": [
-      "the-lab"
+      "the-lab",
+      "the-lab-dark"
      ],
      "optional": false,
-     "pos": "60b833cb60",
-     "spots": 1,
+     "pos": "0f08c00bfa",
+     "spots": 2,
      "text": "Search the weapon testing area in The Lab",
      "type": "visit"
     },
@@ -28289,13 +28347,14 @@
      "keys": [
       "5c1d0f4986f7744bb01837fa"
      ],
-     "ko": true,
+     "ko": false,
      "maps": [
-      "the-lab"
+      "the-lab",
+      "the-lab-dark"
      ],
      "optional": false,
-     "pos": "9cf8f71965",
-     "spots": 1,
+     "pos": "4c5c3c85a3",
+     "spots": 2,
      "text": "Search the human experiment room in The Lab",
      "type": "visit"
     },
@@ -28308,7 +28367,7 @@
       "6398a4cfb5992f573c6562b3"
      ],
      "keys": [],
-     "ko": true,
+     "ko": false,
      "maps": [
       "the-lab",
       "the-lab-dark"
@@ -28328,7 +28387,7 @@
       "6398a4cfb5992f573c6562b3"
      ],
      "keys": [],
-     "ko": true,
+     "ko": false,
      "maps": [
       "lighthouse"
      ],
@@ -28483,14 +28542,14 @@
      "id": "6397ac912e519e69d2139b26",
      "items": [],
      "keys": [],
-     "ko": true,
+     "ko": false,
      "maps": [
       "streets-of-tarkov"
      ],
      "optional": false,
      "pos": "97d170e155",
      "spots": 0,
-     "text": "Eliminate Sniper Scavs from over 200 meters away",
+     "text": "Eliminate Sniper Scavs from over 350 meters away",
      "type": "shoot"
     }
    ],
@@ -28514,14 +28573,14 @@
      "id": "63bd64552803ffbfad0e3e48",
      "items": [],
      "keys": [],
-     "ko": true,
+     "ko": false,
      "maps": [
       "streets-of-tarkov"
      ],
      "optional": false,
      "pos": "525570dd05",
      "spots": 1,
-     "text": "Locate the armored convoy holding the cargo on Streets of Tarkov",
+     "text": "Locate the transport holding the cargo on Streets of Tarkov",
      "type": "visit"
     },
     {
@@ -28531,14 +28590,14 @@
      "id": "639ae7423174277743234bb7",
      "items": [],
      "keys": [],
-     "ko": true,
+     "ko": false,
      "maps": [
       "streets-of-tarkov"
      ],
      "optional": false,
      "pos": "97d170e155",
      "spots": 0,
-     "text": "Eliminate PMC operatives on Streets of Tarkov",
+     "text": "Secure the area from hostile PMC operatives",
      "type": "shoot"
     },
     {
@@ -28550,7 +28609,7 @@
       "5991b51486f77447b112d44f"
      ],
      "keys": [],
-     "ko": true,
+     "ko": false,
      "maps": [
       "streets-of-tarkov"
      ],
@@ -28570,14 +28629,14 @@
       "624c0b3340357b5f566e8766"
      ],
      "keys": [],
-     "ko": true,
+     "ko": false,
      "maps": [
       "streets-of-tarkov"
      ],
      "optional": false,
      "pos": "6ca3289c9b",
      "spots": 1,
-     "text": "Launch a yellow flare near the armored convoy",
+     "text": "Launch a yellow flare near the armored convoy to confirm that the job is done",
      "type": "useItem"
     },
     {
@@ -28712,7 +28771,7 @@
      "optional": false,
      "pos": "97d170e155",
      "spots": 0,
-     "text": "Modify an HK 416A5 to comply with the given specifications",
+     "text": "Modify a black HK 416A5 to comply with the given specifications",
      "type": "buildWeapon"
     }
    ],
@@ -30380,7 +30439,7 @@
      "optional": false,
      "pos": "3d19c3d08d",
      "spots": 2,
-     "text": "Mark any ATM on Klimov Street with an MS2000 Marker on Streets of Tarkov",
+     "text": "Mark any ATM inside Unity Credit Bank on Klimov Street with an MS2000 Marker on Streets of Tarkov",
      "type": "mark"
     },
     {
@@ -30578,7 +30637,7 @@
       "ground-zero-21"
      ],
      "optional": false,
-     "pos": "eaf2157945",
+     "pos": "c0f407263f",
      "spots": 2,
      "text": "Locate the Emercom station on Ground Zero",
      "type": "visit"
@@ -30676,7 +30735,7 @@
       "ground-zero-21"
      ],
      "optional": false,
-     "pos": "766d18712e",
+     "pos": "5291a03aec",
      "spots": 2,
      "text": "Locate the Utyos machine gun on Ground Zero",
      "type": "visit"
@@ -30694,7 +30753,7 @@
       "ground-zero-21"
      ],
      "optional": false,
-     "pos": "9b19341e1d",
+     "pos": "a91686e1f3",
      "spots": 2,
      "text": "Locate the AGS grenade launcher on Ground Zero",
      "type": "visit"
@@ -30742,8 +30801,8 @@
       "ground-zero-21"
      ],
      "optional": false,
-     "pos": "7bc8e5263e",
-     "spots": 3,
+     "pos": "56c01045d4",
+     "spots": 2,
      "text": "Locate the liquor store on Ground Zero",
      "type": "visit"
     },
@@ -30759,11 +30818,12 @@
      "ko": true,
      "maps": [
       "ground-zero",
-      "ground-zero-21"
+      "ground-zero-21",
+      "lighthouse"
      ],
      "optional": false,
-     "pos": "6721eba22d",
-     "spots": 2,
+     "pos": "161610bb91",
+     "spots": 3,
      "text": "Locate and obtain the wine bottle in the store",
      "type": "findQuestItem"
     },
@@ -30839,7 +30899,7 @@
       "ground-zero-21"
      ],
      "optional": false,
-     "pos": "c8ee0855ed",
+     "pos": "8061de7011",
      "spots": 2,
      "text": "Access the lab scientist's office on Ground Zero",
      "type": "visit"
@@ -30857,7 +30917,7 @@
       "ground-zero-21"
      ],
      "optional": true,
-     "pos": "349319dd5a",
+     "pos": "e8a7a5541b",
      "spots": 2,
      "text": "Locate the USEC group at the parking lot of the TerraGroup complex",
      "type": "visit"
@@ -30875,7 +30935,7 @@
       "ground-zero-21"
      ],
      "optional": true,
-     "pos": "ae7c2884e6",
+     "pos": "d0751a10b4",
      "spots": 2,
      "text": "Locate the lab scientist in the TerraGroup complex",
      "type": "visit"
@@ -32894,12 +32954,12 @@
       "59faff1d86f7746c51718c9c"
      ],
      "keys": [],
-     "ko": true,
+     "ko": false,
      "maps": [],
      "optional": false,
      "pos": "97d170e155",
      "spots": 0,
-     "text": "Hand over the item: Physical Bitcoin",
+     "text": "Hand over Physical Bitcoin",
      "type": "giveItem"
     }
    ],
@@ -33201,11 +33261,12 @@
      "keys": [],
      "ko": true,
      "maps": [
-      "factory"
+      "factory",
+      "night-factory"
      ],
      "optional": false,
-     "pos": "76c09a96f6",
-     "spots": 1,
+     "pos": "41106b23fd",
+     "spots": 2,
      "text": "Install a WI-FI Camera at the office corridor on Factory",
      "type": "plantItem"
     },
@@ -33578,11 +33639,12 @@
      "keys": [],
      "ko": false,
      "maps": [
-      "factory"
+      "factory",
+      "night-factory"
      ],
      "optional": false,
-     "pos": "750ddc6484",
-     "spots": 1,
+     "pos": "290094df64",
+     "spots": 2,
      "text": "Stash a Golden rooster figurine at Prapor's WI-FI Camera on Factory",
      "type": "plantItem"
     }
@@ -33805,8 +33867,8 @@
       "night-factory"
      ],
      "optional": false,
-     "pos": "b58e0ebccd",
-     "spots": 9,
+     "pos": "802195f29d",
+     "spots": 10,
      "text": "Eliminate any target in basement tunnel network on Factory",
      "type": "shoot"
     }
@@ -33886,7 +33948,7 @@
       "night-factory"
      ],
      "optional": false,
-     "pos": "b2d9b43a26",
+     "pos": "49ffd1899e",
      "spots": 6,
      "text": "Locate and mark any of the heat exchangers with an MS2000 Marker on Factory",
      "type": "mark"
@@ -33920,7 +33982,7 @@
       "night-factory"
      ],
      "optional": false,
-     "pos": "a95fdfe825",
+     "pos": "4889944f97",
      "spots": 2,
      "text": "Install a WI-FI Camera in the first crane's cockpit on Factory",
      "type": "plantItem"
@@ -33940,7 +34002,7 @@
       "night-factory"
      ],
      "optional": false,
-     "pos": "5670d7d19f",
+     "pos": "3abd727ae1",
      "spots": 2,
      "text": "Install a WI-FI Camera in the second crane's cockpit on Factory",
      "type": "plantItem"
@@ -33960,7 +34022,7 @@
       "night-factory"
      ],
      "optional": false,
-     "pos": "bcd2df76eb",
+     "pos": "44909944ba",
      "spots": 2,
      "text": "Install a WI-FI Camera in the third crane's cockpit on Factory",
      "type": "plantItem"
@@ -34135,11 +34197,12 @@
      "keys": [],
      "ko": true,
      "maps": [
-      "the-lab"
+      "the-lab",
+      "the-lab-dark"
      ],
      "optional": false,
-     "pos": "23931875a9",
-     "spots": 2,
+     "pos": "0650e54253",
+     "spots": 4,
      "text": "Stash the blood sample in Sanitar's office in The Lab",
      "type": "plantQuestItem"
     }
@@ -34223,7 +34286,7 @@
       "ground-zero-21"
      ],
      "optional": false,
-     "pos": "07a0119d3a",
+     "pos": "f2a8336e96",
      "spots": 2,
      "text": "Scout the intersection of Mira Ave and the overpass on Ground Zero (In one raid)",
      "type": "visit"
@@ -34241,7 +34304,7 @@
       "ground-zero-21"
      ],
      "optional": false,
-     "pos": "8d99b6d058",
+     "pos": "6b058ac26d",
      "spots": 2,
      "text": "Locate the passage leading to Streets of Tarkov on Ground Zero (In one raid)",
      "type": "visit"
@@ -34374,7 +34437,7 @@
       "night-factory"
      ],
      "optional": false,
-     "pos": "05d972b38f",
+     "pos": "cb9aaff37e",
      "spots": 2,
      "text": "Stash the package at the laboratory storage room on Factory",
      "type": "plantQuestItem"
@@ -34547,11 +34610,12 @@
      "keys": [],
      "ko": true,
      "maps": [
-      "the-lab"
+      "the-lab",
+      "the-lab-dark"
      ],
      "optional": false,
-     "pos": "da81368ff0",
-     "spots": 1,
+     "pos": "1d10afb02f",
+     "spots": 2,
      "text": "Scout the server room in The Lab (In one raid)",
      "type": "visit"
     },
@@ -34579,11 +34643,12 @@
      "keys": [],
      "ko": true,
      "maps": [
-      "the-lab"
+      "the-lab",
+      "the-lab-dark"
      ],
      "optional": true,
-     "pos": "c9847b2250",
-     "spots": 1,
+     "pos": "31219f0e1a",
+     "spots": 2,
      "text": "Locate the passage leading to Streets of Tarkov in The Lab (In one raid)",
      "type": "visit"
     },
@@ -34596,11 +34661,12 @@
      "keys": [],
      "ko": true,
      "maps": [
-      "the-lab"
+      "the-lab",
+      "the-lab-dark"
      ],
      "optional": false,
-     "pos": "038bd27bd5",
-     "spots": 1,
+     "pos": "c3cfcd8eb4",
+     "spots": 2,
      "text": "Scout the hazard dome in The Lab (In one raid)",
      "type": "visit"
     },
@@ -34613,11 +34679,12 @@
      "keys": [],
      "ko": true,
      "maps": [
-      "the-lab"
+      "the-lab",
+      "the-lab-dark"
      ],
      "optional": false,
-     "pos": "861ac29445",
-     "spots": 1,
+     "pos": "85475a59fd",
+     "spots": 2,
      "text": "Scout the control room in The Lab (In one raid)",
      "type": "visit"
     }
@@ -34665,7 +34732,7 @@
       "ground-zero-21"
      ],
      "optional": false,
-     "pos": "988f3727bd",
+     "pos": "10dcce4d11",
      "spots": 2,
      "text": "Locate the Claymore mine on Ground Zero",
      "type": "visit"
@@ -34695,7 +34762,7 @@
       "night-factory"
      ],
      "optional": false,
-     "pos": "65983966f6",
+     "pos": "ead58ba553",
      "spots": 2,
      "text": "Locate a good tripwire installation spot in the breach room on Factory",
      "type": "visit"
@@ -34824,7 +34891,7 @@
       "ground-zero-21"
      ],
      "optional": false,
-     "pos": "118f4f4fe6",
+     "pos": "d6d2278e7a",
      "spots": 2,
      "text": "Install a WI-FI Camera at the high rise where one die-hard guy kicked ass on Ground Zero",
      "type": "plantItem"
@@ -34844,7 +34911,7 @@
       "ground-zero-21"
      ],
      "optional": false,
-     "pos": "27e06f5b10",
+     "pos": "cd814bb563",
      "spots": 2,
      "text": "Install a WI-FI Camera at the computer with a joke for programmers on Ground Zero",
      "type": "plantItem"
@@ -34864,7 +34931,7 @@
       "ground-zero-21"
      ],
      "optional": false,
-     "pos": "7412a79465",
+     "pos": "d8653b6286",
      "spots": 2,
      "text": "Install a WI-FI Camera at the little chair surrounded by big black chairs on Ground Zero",
      "type": "plantItem"
@@ -35074,7 +35141,7 @@
       "night-factory"
      ],
      "optional": false,
-     "pos": "efde118b88",
+     "pos": "3e201dbf86",
      "spots": 2,
      "text": "Install a WI-FI Camera in the room where the firefighter burned the books to become happy on Factory",
      "type": "plantItem"
@@ -35094,7 +35161,7 @@
       "night-factory"
      ],
      "optional": false,
-     "pos": "65c2752bd3",
+     "pos": "cc305aaeb3",
      "spots": 2,
      "text": "Install a WI-FI Camera at the place where some valve technicians couldn't finish their third project on Factory",
      "type": "plantItem"
@@ -35114,7 +35181,7 @@
       "night-factory"
      ],
      "optional": false,
-     "pos": "1864aed1b4",
+     "pos": "bff4e4b777",
      "spots": 2,
      "text": "Install a WI-FI Camera at the dangerous Russian chocolate beauty on Factory",
      "type": "plantItem"
@@ -35136,7 +35203,7 @@
       "night-factory"
      ],
      "optional": false,
-     "pos": "715ce445ca",
+     "pos": "bc4abdc75d",
      "spots": 2,
      "text": "Install a WI-FI Camera in the conspiracy theorist's room on Factory",
      "type": "plantItem"
@@ -35156,7 +35223,7 @@
       "night-factory"
      ],
      "optional": false,
-     "pos": "0d3cc423f7",
+     "pos": "e1435f1322",
      "spots": 2,
      "text": "Install a WI-FI Camera near where someone thought he'd get transported to the magic school on Factory",
      "type": "plantItem"
@@ -35176,7 +35243,7 @@
       "night-factory"
      ],
      "optional": false,
-     "pos": "585f07248c",
+     "pos": "53b278e3a2",
      "spots": 2,
      "text": "Install a WI-FI Camera at the mother of all strategy games on Factory",
      "type": "plantItem"
@@ -35196,7 +35263,7 @@
       "night-factory"
      ],
      "optional": false,
-     "pos": "168a207c80",
+     "pos": "21b4bdcf27",
      "spots": 2,
      "text": "Install a WI-FI Camera at the stairway to the skies on Factory",
      "type": "plantItem"
@@ -51825,7 +51892,7 @@
       "ground-zero-21"
      ],
      "optional": false,
-     "pos": "90eae70c4d",
+     "pos": "e74e7219e8",
      "spots": 2,
      "text": "Locate the Knossos LLC senior manager's car on Ground Zero",
      "type": "visit"
@@ -51892,7 +51959,7 @@
       "ground-zero-21"
      ],
      "optional": false,
-     "pos": "ace0b9e5b2",
+     "pos": "adbfd2e177",
      "spots": 2,
      "text": "Investigate the courtyard park by TerraGroup HQ on Ground Zero",
      "type": "visit"
@@ -52145,7 +52212,7 @@
      "optional": false,
      "pos": "97d170e155",
      "spots": 0,
-     "text": "Go to Woods or Streets of Tarkov",
+     "text": "Go to Woods, Lighthouse or Streets of Tarkov",
      "type": "visit"
     },
     {
@@ -52568,7 +52635,7 @@
       "the-labyrinth"
      ],
      "optional": false,
-     "pos": "c8c35c456b",
+     "pos": "66b6c01768",
      "spots": 1,
      "text": "Stash a Cultist knife in the third special place inside The Labyrinth",
      "type": "plantItem"
@@ -53414,7 +53481,7 @@
       "ground-zero-21"
      ],
      "optional": false,
-     "pos": "1b94ae2682",
+     "pos": "4c2d009321",
      "spots": 2,
      "text": "Plant TP-200 TNT bricks on the second floor of the cafe on Ground Zero",
      "type": "plantItem"
@@ -55288,7 +55355,7 @@
      "optional": false,
      "pos": "0506ce3793",
      "spots": 1,
-     "text": "Launch a yellow signal flare at the train station on Lighthouse",
+     "text": "Launch a yellow signal flare at the train station on Lighthouse (In one raid)",
      "type": "useItem"
     },
     {
@@ -55305,7 +55372,7 @@
      "optional": false,
      "pos": "abd21c2a3a",
      "spots": 1,
-     "text": "Eliminate any target at the train station territory on Lighthouse",
+     "text": "Eliminate any target at the train station territory on Lighthouse (In one raid)",
      "type": "shoot"
     }
    ],
@@ -56138,11 +56205,12 @@
      "keys": [],
      "ko": true,
      "maps": [
-      "the-lab"
+      "the-lab",
+      "the-lab-dark"
      ],
      "optional": false,
-     "pos": "8c5a474dcb",
-     "spots": 2,
+     "pos": "2420bc5a9e",
+     "spots": 4,
      "text": "Stash the Hard drive with false data in the server room near the weapon testing area in The Lab (In one raid)",
      "type": "plantQuestItem"
     },
